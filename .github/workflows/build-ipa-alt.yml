@@ -1,0 +1,348 @@
+name: Build ePhone IPA Alt Queue
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - "freebuff/**"
+    paths:
+      - "ePhone/**"
+      - "Engine/**"
+      - "Core/**"
+      - "scripts/**"
+      - "project.yml"
+      - ".github/workflows/build-ipa-alt.yml"
+
+concurrency:
+  group: ipa-alt-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  engine-tests:
+    name: Engine tests (Linux, ASan + UBSan)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show compiler
+        run: clang --version
+
+      - name: Run CPU, bus and engine tests
+        env:
+          CC: clang
+          SANITIZE: "1"
+          ASAN_OPTIONS: detect_leaks=1:halt_on_error=1
+          UBSAN_OPTIONS: print_stacktrace=1:halt_on_error=1
+        run: bash scripts/test-engine.sh
+
+      - name: Run tar.gz extractor tests
+        run: python3 scripts/test_tar_gz.py
+
+      - name: Job summary
+        if: success()
+        run: echo "CPU, bus and full-engine tests passed with AddressSanitizer and UndefinedBehaviorSanitizer. The streaming tar.gz extractor tests passed too." >> "$GITHUB_STEP_SUMMARY"
+
+  build:
+    name: Build ad-hoc IPA
+    needs: engine-tests
+    runs-on: macos-15-intel
+    timeout-minutes: 360
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show toolchain
+        run: |
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+
+      - name: Install XcodeGen
+        timeout-minutes: 10
+        run: |
+          set -euo pipefail
+          XCODEGEN_VERSION=2.49.1
+          curl -fL --retry 3 -o "$RUNNER_TEMP/xcodegen.zip" \
+            "https://github.com/yonaskolb/XcodeGen/releases/download/${XCODEGEN_VERSION}/xcodegen.zip"
+          unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP"
+          "$RUNNER_TEMP/xcodegen/bin/xcodegen" --version
+          echo "$RUNNER_TEMP/xcodegen/bin" >> "$GITHUB_PATH"
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Resolve Swift packages
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3; do
+            if xcodebuild -resolvePackageDependencies \
+              -project ePhone.xcodeproj \
+              -scheme ePhone; then
+              exit 0
+            fi
+            echo "Swift package resolution failed on attempt $attempt; clearing SPM cache and retrying."
+            rm -rf "$HOME/Library/Caches/org.swift.swiftpm/repositories"
+            sleep 5
+          done
+          exit 1
+
+      - name: Run ZIP CRC tests
+        run: python3 scripts/test_zip_crc.py
+
+      - name: Extract QEMU core from the official IPA
+        env:
+          OFFICIAL_IPA_URL: https://github.com/ePhone-ios/ePhone/releases/download/v2.2.6-build.73/ePhone-2.2.6-adhoc.ipa
+          OFFICIAL_IPA_SHA256: f2cf1bb9675dbfc1b227998ad352f775c9800d461a3e043788244496707f4ffd
+        run: |
+          set -euo pipefail
+          mkdir -p CoreArtifact official-ipa
+          curl -fL --retry 3 -o "$RUNNER_TEMP/ePhone-official.ipa" "$OFFICIAL_IPA_URL"
+          printf '%s  %s\n' "$OFFICIAL_IPA_SHA256" "$RUNNER_TEMP/ePhone-official.ipa" | shasum -a 256 -c -
+          unzip -q "$RUNNER_TEMP/ePhone-official.ipa" -d official-ipa
+          APP_PATH="official-ipa/Payload/ePhone.app"
+          test -d "$APP_PATH"
+          for core in \
+            libqemu-system-aarch64.dylib \
+            libqemu-system-x86_64.dylib \
+            libqemu-system-aarch64-jit.dylib \
+            libqemu-system-x86_64-jit.dylib; do
+            test -f "$APP_PATH/Frameworks/$core"
+            cp "$APP_PATH/Frameworks/$core" CoreArtifact/
+          done
+          test -d "$APP_PATH/pcbios"
+          cp -R "$APP_PATH/pcbios" CoreArtifact/pcbios
+          test -f "$APP_PATH/edk2-aarch64-code.fd"
+          cp "$APP_PATH/edk2-aarch64-code.fd" CoreArtifact/edk2-aarch64-code.fd
+          test -f CoreArtifact/pcbios/bios-256k.bin
+          test -f CoreArtifact/pcbios/vgabios-stdvga.bin
+          ls -lh CoreArtifact
+
+      - name: Archive the app
+        id: archive
+        run: |
+          set -o pipefail
+          mkdir -p build
+          xcodebuild archive \
+            -project ePhone.xcodeproj \
+            -scheme ePhone \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath build/ePhone.xcarchive \
+            -derivedDataPath build/DerivedData \
+            -quiet \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            ONLY_ACTIVE_ARCH=NO 2>&1 | tee build/xcodebuild.log
+
+      - name: Show compiler errors
+        if: failure()
+        run: |
+          echo "### Compiler errors" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          grep -E "error:" build/xcodebuild.log | sort -u | head -80 | tee -a "$GITHUB_STEP_SUMMARY" || true
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Embed the QEMU cores
+        run: |
+          set -euo pipefail
+          APP_PATH="build/ePhone.xcarchive/Products/Applications/ePhone.app"
+          test -d "$APP_PATH"
+          test -f CoreArtifact/libqemu-system-aarch64.dylib
+          test -f CoreArtifact/libqemu-system-x86_64.dylib
+          test -f CoreArtifact/libqemu-system-aarch64-jit.dylib
+          test -f CoreArtifact/libqemu-system-x86_64-jit.dylib
+          test -f CoreArtifact/pcbios/bios-256k.bin
+          test -f CoreArtifact/pcbios/vgabios-stdvga.bin
+          mkdir -p "$APP_PATH/Frameworks" "$APP_PATH/pcbios"
+          cp CoreArtifact/libqemu-system-aarch64.dylib "$APP_PATH/Frameworks/"
+          cp CoreArtifact/libqemu-system-x86_64.dylib "$APP_PATH/Frameworks/"
+          cp CoreArtifact/libqemu-system-aarch64-jit.dylib "$APP_PATH/Frameworks/"
+          cp CoreArtifact/libqemu-system-x86_64-jit.dylib "$APP_PATH/Frameworks/"
+          /usr/bin/codesign --force --sign - --timestamp=none "$APP_PATH/Frameworks/libqemu-system-aarch64.dylib"
+          /usr/bin/codesign --force --sign - --timestamp=none "$APP_PATH/Frameworks/libqemu-system-x86_64.dylib"
+          /usr/bin/codesign --force --sign - --timestamp=none "$APP_PATH/Frameworks/libqemu-system-aarch64-jit.dylib"
+          /usr/bin/codesign --force --sign - --timestamp=none "$APP_PATH/Frameworks/libqemu-system-x86_64-jit.dylib"
+          # QEMU cannot be initialised twice in one loaded image. Extra copies
+          # of each core (interpreter and JIT) let the bridge load a fresh
+          # copy for every boot without copying: 3 ARM64 and 2 x86 boots per
+          # core type. After that the bridge copies the bundled core to its
+          # temporary folder and loads that copy. The interpreter copies use
+          # the base name and are the default fallback; the JIT copies use
+          # -jit.
+          cp CoreArtifact/libqemu-system-aarch64.dylib "$APP_PATH/Frameworks/libqemu-system-aarch64-copy2.dylib"
+          cp CoreArtifact/libqemu-system-aarch64.dylib "$APP_PATH/Frameworks/libqemu-system-aarch64-copy3.dylib"
+          cp CoreArtifact/libqemu-system-x86_64.dylib "$APP_PATH/Frameworks/libqemu-system-x86_64-copy2.dylib"
+          cp CoreArtifact/libqemu-system-aarch64-jit.dylib "$APP_PATH/Frameworks/libqemu-system-aarch64-jit-copy2.dylib"
+          cp CoreArtifact/libqemu-system-aarch64-jit.dylib "$APP_PATH/Frameworks/libqemu-system-aarch64-jit-copy3.dylib"
+          cp CoreArtifact/libqemu-system-x86_64-jit.dylib "$APP_PATH/Frameworks/libqemu-system-x86_64-jit-copy2.dylib"
+          /usr/bin/codesign --force --sign - --timestamp=none "$APP_PATH/Frameworks/libqemu-system-aarch64-copy2.dylib"
+          /usr/bin/codesign --force --sign - --timestamp=none "$APP_PATH/Frameworks/libqemu-system-aarch64-copy3.dylib"
+          /usr/bin/codesign --force --sign - --timestamp=none "$APP_PATH/Frameworks/libqemu-system-x86_64-copy2.dylib"
+          /usr/bin/codesign --force --sign - --timestamp=none "$APP_PATH/Frameworks/libqemu-system-aarch64-jit-copy2.dylib"
+          /usr/bin/codesign --force --sign - --timestamp=none "$APP_PATH/Frameworks/libqemu-system-aarch64-jit-copy3.dylib"
+          /usr/bin/codesign --force --sign - --timestamp=none "$APP_PATH/Frameworks/libqemu-system-x86_64-jit-copy2.dylib"
+          echo "ARM64 and x86 interpreter and JIT QEMU cores embedded, with fresh copies for repeat boots."
+          cp CoreArtifact/pcbios/* "$APP_PATH/pcbios/"
+          test -f "$APP_PATH/pcbios/bios-256k.bin"
+          test -f "$APP_PATH/pcbios/vgabios-stdvga.bin"
+          echo "x86 pcbios files embedded."
+          if [ -f CoreArtifact/edk2-aarch64-code.fd ]; then
+            cp CoreArtifact/edk2-aarch64-code.fd "$APP_PATH/"
+            echo "AArch64 UEFI firmware embedded."
+          fi
+
+      - name: Ad-hoc sign with get-task-allow
+        run: |
+          set -euo pipefail
+          APP_PATH="build/ePhone.xcarchive/Products/Applications/ePhone.app"
+          ENTITLEMENTS="ePhone/Support/ePhone.entitlements"
+          test -d "$APP_PATH"
+          if [ ! -f "$ENTITLEMENTS" ]; then
+            mkdir -p "$(dirname "$ENTITLEMENTS")"
+            cat > "$ENTITLEMENTS" <<'PLIST'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>get-task-allow</key>
+            <true/>
+          </dict>
+          </plist>
+          PLIST
+          fi
+          /usr/bin/codesign --force --sign - --timestamp=none --entitlements "$ENTITLEMENTS" "$APP_PATH"
+          /usr/bin/codesign -d --entitlements :- "$APP_PATH" > build/entitlements.plist 2>/dev/null
+          echo "Entitlements in the signed app:"
+          cat build/entitlements.plist
+          grep -q "get-task-allow" build/entitlements.plist
+
+      - name: Package the IPA
+        run: |
+          APP_PATH="build/ePhone.xcarchive/Products/Applications/ePhone.app"
+          test -d "$APP_PATH"
+          rm -rf build/Payload
+          mkdir -p build/Payload
+          cp -R "$APP_PATH" build/Payload/
+          cd build
+          rm -f ePhone-adhoc.ipa
+          zip -qry ePhone-adhoc.ipa Payload
+          ls -lh ePhone-adhoc.ipa
+
+      - name: Verify the IPA payload
+        run: |
+          set -euo pipefail
+          unzip -l build/ePhone-adhoc.ipa | grep -q "Payload/ePhone.app/ePhone"
+          unzip -l build/ePhone-adhoc.ipa | grep -q "Payload/ePhone.app/Info.plist"
+          unzip -l build/ePhone-adhoc.ipa | grep -q "Payload/ePhone.app/_CodeSignature/CodeResources"
+          unzip -l build/ePhone-adhoc.ipa | grep -q "Payload/ePhone.app/Frameworks/libqemu-system-aarch64.dylib"
+          unzip -l build/ePhone-adhoc.ipa | grep -q "Payload/ePhone.app/Frameworks/libqemu-system-aarch64-copy2.dylib"
+          unzip -l build/ePhone-adhoc.ipa | grep -q "Payload/ePhone.app/Frameworks/libqemu-system-aarch64-copy3.dylib"
+          unzip -l build/ePhone-adhoc.ipa | grep -q "Payload/ePhone.app/Frameworks/libqemu-system-x86_64.dylib"
+          unzip -l build/ePhone-adhoc.ipa | grep -q "Payload/ePhone.app/Frameworks/libqemu-system-x86_64-copy2.dylib"
+          unzip -l build/ePhone-adhoc.ipa | grep -q "Payload/ePhone.app/Frameworks/libqemu-system-aarch64-jit.dylib"
+          unzip -l build/ePhone-adhoc.ipa | grep -q "Payload/ePhone.app/Frameworks/libqemu-system-aarch64-jit-copy2.dylib"
+          unzip -l build/ePhone-adhoc.ipa | grep -q "Payload/ePhone.app/Frameworks/libqemu-system-aarch64-jit-copy3.dylib"
+          unzip -l build/ePhone-adhoc.ipa | grep -q "Payload/ePhone.app/Frameworks/libqemu-system-x86_64-jit.dylib"
+          unzip -l build/ePhone-adhoc.ipa | grep -q "Payload/ePhone.app/Frameworks/libqemu-system-x86_64-jit-copy2.dylib"
+          unzip -l build/ePhone-adhoc.ipa | grep -q "Payload/ePhone.app/pcbios/bios-256k.bin"
+          unzip -l build/ePhone-adhoc.ipa | grep -q "Payload/ePhone.app/pcbios/vgabios-stdvga.bin"
+          unzip -l build/ePhone-adhoc.ipa | grep -q "Payload/ePhone.app/edk2-aarch64-code.fd"
+          echo "The IPA contains the interpreter and JIT QEMU cores for ARM64 and x86 with repeat-boot copies, pcbios and the AArch64 UEFI firmware."
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: ePhone-adhoc-ipa-alt
+          path: build/ePhone-adhoc.ipa
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Job summary
+        run: |
+          APP_SIZE=$(du -sh build/Payload/ePhone.app | cut -f1)
+          IPA_SIZE=$(du -h build/ePhone-adhoc.ipa | cut -f1)
+          {
+            echo "### ePhone IPA built"
+            echo ""
+            echo "- App bundle: $APP_SIZE"
+            echo "- Ad-hoc IPA: $IPA_SIZE"
+            echo "- Artifact: \`ePhone-adhoc-ipa\`"
+            echo "- The app is ad-hoc signed with \`get-task-allow\`. The entitlements are printed in the signing step."
+            echo "- Re-sign the IPA with AltStore, SideStore or Sideloadly using a development certificate. Distribution certificates do not include get-task-allow."
+            echo "- The IPA always includes the QEMU core and UEFI firmware; the build fails without them."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  release:
+    name: GitHub Release
+    needs: build
+    if: false # 备用队列只产出 artifact，Release 由主工作流处理
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download the IPA artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ePhone-adhoc-ipa-alt
+          path: dist
+
+      - name: Build the release notes
+        id: notes
+        run: |
+          set -euo pipefail
+          python3 scripts/release_notes.py \
+            --ipa dist/ePhone-adhoc.ipa \
+            --out build/release-notes.md \
+            --github-output "$GITHUB_OUTPUT" \
+            --commit "$GITHUB_SHA" \
+            --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+
+      - name: Create or update the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ steps.notes.outputs.tag }}
+          TITLE: ${{ steps.notes.outputs.title }}
+          ASSET: ${{ steps.notes.outputs.asset }}
+          DIGEST: ${{ steps.notes.outputs.sha256 }}
+        run: |
+          set -euo pipefail
+          mkdir -p build
+          cp dist/ePhone-adhoc.ipa "build/$ASSET"
+          printf '%s  %s\n' "$DIGEST" "$ASSET" > build/SHA256.txt
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists. Updating it."
+            gh release edit "$TAG" --title "$TITLE" --notes-file build/release-notes.md
+          else
+            echo "Creating draft release $TAG."
+            gh release create "$TAG" --draft --target "$GITHUB_SHA" \
+              --title "$TITLE" --notes-file build/release-notes.md
+          fi
+          # Upload the files while a new release is a draft, so a cancelled
+          # run never publishes a release with no IPA.
+          gh release upload "$TAG" "build/$ASSET" build/SHA256.txt --clobber
+          gh release edit "$TAG" --draft=false --latest
+          gh release view "$TAG" --json tagName,name,isDraft,isPrerelease,url,assets \
+            --jq '{tag: .tagName, name: .name, draft: .isDraft, prerelease: .isPrerelease, url: .url, assets: [.assets[] | {name, size}]}'
+
+      - name: Job summary
+        if: success()
+        run: |
+          {
+            echo "### GitHub Release"
+            echo ""
+            echo "- Tag: \`${{ steps.notes.outputs.tag }}\`"
+            echo "- Asset: \`${{ steps.notes.outputs.asset }}\` (${{ steps.notes.outputs.bytes }} bytes)"
+            echo "- SHA-256: \`${{ steps.notes.outputs.sha256 }}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
