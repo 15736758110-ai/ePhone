@@ -77,9 +77,18 @@ jobs:
 
       - name: Resolve Swift packages
         run: |
-          xcodebuild -resolvePackageDependencies \
-            -project ePhone.xcodeproj \
-            -scheme ePhone
+          set -euo pipefail
+          for attempt in 1 2 3; do
+            if xcodebuild -resolvePackageDependencies \
+              -project ePhone.xcodeproj \
+              -scheme ePhone; then
+              exit 0
+            fi
+            echo "Swift package resolution failed on attempt $attempt; clearing SPM cache and retrying."
+            rm -rf "$HOME/Library/Caches/org.swift.swiftpm/repositories"
+            sleep 5
+          done
+          exit 1
 
       - name: Run ZIP CRC tests
         run: python3 scripts/test_zip_crc.py
