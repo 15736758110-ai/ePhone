@@ -1,0 +1,27 @@
+name: zh-translate
+on:
+  workflow_dispatch:
+jobs:
+  translate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      models: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Translate UI strings
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 tools/translate_github_models.py
+      - name: Upload translations
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zh-translations
+          path: |
+            translations.auto.json
+            translation-report.json
+          if-no-files-found: error
