@@ -32,7 +32,7 @@ struct DeviceProfile {
     private static let knownModels: [String: (name: String, chip: String)] = [
         "iPhone8,1": ("iPhone 6s", "Apple A9"),
         "iPhone8,2": ("iPhone 6s Plus", "Apple A9"),
-        "iPhone8,4": ("iPhone SE (1st generation)", "Apple A9"),
+        "iPhone8,4": ("iPhone SE( 第1代) 互联网档案馆", "Apple A9"),
         "iPhone9,1": ("iPhone 7", "Apple A10 Fusion"),
         "iPhone9,3": ("iPhone 7", "Apple A10 Fusion"),
         "iPhone9,2": ("iPhone 7 Plus", "Apple A10 Fusion"),
@@ -43,14 +43,14 @@ struct DeviceProfile {
         "iPhone10,5": ("iPhone 8 Plus", "Apple A11 Bionic"),
         "iPhone10,3": ("iPhone X", "Apple A11 Bionic"),
         "iPhone10,6": ("iPhone X", "Apple A11 Bionic"),
-        "iPhone11,2": ("iPhone XS", "Apple A12 Bionic"),
-        "iPhone11,4": ("iPhone XS Max", "Apple A12 Bionic"),
-        "iPhone11,6": ("iPhone XS Max", "Apple A12 Bionic"),
-        "iPhone11,8": ("iPhone XR", "Apple A12 Bionic"),
+        "iPhone11,2": ("iPhone XS 手机", "Apple A12 Bionic"),
+        "iPhone11,4": ("iPhone XS 马克斯", "Apple A12 Bionic"),
+        "iPhone11,6": ("iPhone XS 马克斯", "Apple A12 Bionic"),
+        "iPhone11,8": ("iPhone XR 手机", "Apple A12 Bionic"),
         "iPhone12,1": ("iPhone 11", "Apple A13 Bionic"),
         "iPhone12,3": ("iPhone 11 Pro", "Apple A13 Bionic"),
         "iPhone12,5": ("iPhone 11 Pro Max", "Apple A13 Bionic"),
-        "iPhone12,8": ("iPhone SE (2nd generation)", "Apple A13 Bionic"),
+        "iPhone12,8": ("iPhone SE( 第2代) (中文(简体) ).", "Apple A13 Bionic"),
         "iPhone13,1": ("iPhone 12 mini", "Apple A14 Bionic"),
         "iPhone13,2": ("iPhone 12", "Apple A14 Bionic"),
         "iPhone13,3": ("iPhone 12 Pro", "Apple A14 Bionic"),
@@ -59,7 +59,7 @@ struct DeviceProfile {
         "iPhone14,5": ("iPhone 13", "Apple A15 Bionic"),
         "iPhone14,2": ("iPhone 13 Pro", "Apple A15 Bionic"),
         "iPhone14,3": ("iPhone 13 Pro Max", "Apple A15 Bionic"),
-        "iPhone14,6": ("iPhone SE (3rd generation)", "Apple A15 Bionic"),
+        "iPhone14,6": ("iPhone SE(第3代)", "Apple A15 Bionic"),
         "iPhone14,7": ("iPhone 14", "Apple A15 Bionic"),
         "iPhone14,8": ("iPhone 14 Plus", "Apple A15 Bionic"),
         "iPhone15,2": ("iPhone 14 Pro", "Apple A16 Bionic"),
@@ -95,10 +95,10 @@ struct DeviceProfile {
             name = known.name
             chip = known.chip
         } else if identifier.hasPrefix("iPhone") {
-            name = "iPhone (\(identifier))"
+            name = "iPhone (\(identifier))."
             chip = nil
         } else if identifier.hasPrefix("iPad") {
-            name = "iPad (\(identifier))"
+            name = "iPad (\(identifier))."
             chip = nil
         } else {
             name = "\(UIDevice.current.model) (\(identifier))"

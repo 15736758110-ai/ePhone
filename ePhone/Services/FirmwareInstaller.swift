@@ -18,13 +18,13 @@ enum InstallerError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .noPayloadFound(let detail):
-            return "No usable firmware payload was found. \(detail)"
+            return "未找到可用的固件内容。\(detail)"
         case .bootImageUnreadable(let detail):
-            return "The Android boot image could not be read: \(detail)"
+            return "无法读取 Android 启动图像:\(detail)"
         case .manifestWriteFailed(let detail):
-            return "The device manifest was not written: \(detail)"
+            return "设备清单没有写入:\(detail)"
         case .diskCreationFailed(let detail):
-            return "The virtual disk was not created: \(detail)"
+            return "未创建虚拟磁盘:\(detail)"
         }
     }
 }
@@ -183,7 +183,7 @@ struct FirmwareInstaller {
         var located: [String: URL] = [:]
         for name in required {
             guard let file = files.first(where: { $0.lastPathComponent.lowercased() == name.lowercased() }) else {
-                throw InstallerError.noPayloadFound("The OpenHarmony package is missing \(name). Use the full upstream arm64 phone tar.gz.")
+                throw InstallerError.noPayloadFound("OpenHarmony包丢失\(name). 使用全上游臂64手机tar.gz.")
             }
             located[name] = file
         }
@@ -208,7 +208,7 @@ struct FirmwareInstaller {
         for name in required {
             guard let source = located[name] else { continue }
             try adopt(source, as: name)
-            log("OpenHarmony disk: \(name)")
+            log("打开磁盘:\(name)")
         }
 
         let bootArguments = "default_boot_device=a003e00.virtio_mmio sn=ephone0001 ip=dhcp loglevel=4 console=ttyAMA0,115200 init=/bin/init ohos.boot.hardware=virt root=/dev/ram0 rw ohos.required_mount.system=/dev/block/vde@/usr@ext4@ro,barrier=1@wait,required ohos.required_mount.vendor=/dev/block/vdd@/vendor@ext4@ro,barrier=1@wait,required ohos.required_mount.sys_prod=/dev/block/vdc@/sys_prod@ext4@rw,barrier=1@wait,required ohos.required_mount.chip_prod=/dev/block/vdb@/chip_prod@ext4@rw,barrier=1@wait,required ohos.required_mount.data=/dev/block/vda@/data@ext4@nosuid,nodev,noatime,barrier=1,data=ordered,noauto_da_alloc@wait,reservedsize=104857600"
@@ -222,18 +222,18 @@ struct FirmwareInstaller {
         ]
 
         var notes = [
-            "OpenHarmony 7.0 arm64 phone image from harmony-contrib/ohos-qemu. ePhone checks its SHA-256 and uses its own kernel, ramdisk and six disks.",
-            "The VM boots with the upstream TCG recipe: virt machine, cortex-a57, up to 4 cores (never more than the iPhone has), user-mode network, virtio-gpu and PCI tablet and keyboard.",
-            "ePhone sets up OpenHarmony across the six disks. The first boot takes extra time under the interpreter; StikDebug JIT speeds it up.",
-            "The userdata image is the data disk. The storage slider does not resize it."
+            "OpenHarmony 7.0 arm64 来自和谐的连接/ohos-qemu.ePhone检查其SHA-256的手机系统镜像,并使用自己的内核,ramdisk和六盘.",
+            "具有上游TCG配方的VM启动:virt机器,cortex-a57,最多4个核心(比iPhone拥有的更远),用户-mode网络,virtio-gpu和PCI平板电脑和键盘.",
+            "ePhone在六盘上设置了OpenHarmony. 第一个启动在解释器下需要额外时间;StikDebugJIT加速.",
+            "用户数据图像是数据磁盘. 存储滑块不会调整大小。"
         ]
         if instance.brand != .huawei {
-            notes.insert("This preset targets the Mate body. The guest system is OpenHarmony, not HarmonyOS.", at: 0)
+            notes.insert("这个预设目标为Mate身体. 嘉宾系统是OpenHarmony,而不是HarmonyOS.", at: 0)
         }
         if catalogItem == nil {
-            notes.insert("Local OpenHarmony import detected from the package files.", at: 0)
+            notes.insert("从软件包文件中检测到本地的 OpenHarmony 导入。", at: 0)
         }
-        log("OpenHarmony: Image, ramdisk.img and six raw disks are ready.")
+        log("OpenHarmony:图像,ramdisk.img和6个原始磁盘已经准备好.")
 
         return DeviceManifest(primaryDisk: "updater.img",
                               userDataDisk: nil,
@@ -278,9 +278,9 @@ struct FirmwareInstaller {
         guard let payload = largest(files,
                                     extensions: payloadExtensions,
                                     excludingNames: ["boot.img", "kernel", "ramdisk.img"]) else {
-            throw InstallerError.noPayloadFound("The archive does not contain an .img or .bin system image.")
+            throw InstallerError.noPayloadFound("归档不包含.img或.bin系统镜像.")
         }
-        log("System payload: \(payload.lastPathComponent)")
+        log("系统有效载荷:\(payload.lastPathComponent)")
 
         let systemDestination = directory.appendingPathComponent("system.img")
         if payload.standardizedFileURL != systemDestination.standardizedFileURL {
@@ -292,21 +292,21 @@ struct FirmwareInstaller {
             // to copy for a payload on another volume.
             do {
                 try FileManager.default.moveItem(at: payload, to: systemDestination)
-                log("Moved the system image to system.img")
+                log("将系统镜像移动到system.img")
             } catch {
                 try FileManager.default.copyItem(at: payload, to: systemDestination)
                 try? FileManager.default.removeItem(at: payload)
-                log("Copied the system image to system.img")
+                log("将系统镜像复制到system.img")
             }
         }
 
         if AndroidSparseImage.isSparse(systemDestination) {
-            log("The system image is sparse. Converting it to raw...")
+            log("系统镜像稀少. 正在转换为原始...")
             let rawTemporary = directory.appendingPathComponent("system-raw.img")
             try AndroidSparseImage.convert(systemDestination, to: rawTemporary)
             try FileManager.default.removeItem(at: systemDestination)
             try FileManager.default.moveItem(at: rawTemporary, to: systemDestination)
-            log("Sparse image converted to raw.")
+            log("Sparse 图像转换为原始。")
         }
 
         var kernelName: String?
@@ -325,7 +325,7 @@ struct FirmwareInstaller {
             }
             kernelName = "kernel"
             bootArguments = bootImage.commandLine
-            log("Extracted kernel and ramdisk from \(bootImageURL.lastPathComponent).")
+            log("从\(bootImageURL.lastPathComponent)中提取出内核和ramdisk.")
         } else {
             if let kernel = files.first(where: {
                 let name = $0.lastPathComponent.lowercased()
@@ -339,7 +339,7 @@ struct FirmwareInstaller {
                     try FileManager.default.copyItem(at: kernel, to: destination)
                 }
                 kernelName = "kernel"
-                log("Using the kernel file from the archive.")
+                log("使用存档的内核文件。")
             }
             if let ramdisk = files.first(where: {
                 let name = $0.lastPathComponent.lowercased()
@@ -353,18 +353,18 @@ struct FirmwareInstaller {
                     try FileManager.default.copyItem(at: ramdisk, to: destination)
                 }
                 ramdiskName = "ramdisk.img"
-                log("Using the ramdisk from the archive.")
+                log("使用存档的ramdisk。")
             }
         }
 
         let userDataURL = directory.appendingPathComponent("userdata.qcow2")
         let userDataSize = Int64(max(instance.storageGB, 2)) * gigabyte
         try DiskImageFactory.createQCOW2Disk(at: userDataURL, virtualSizeBytes: userDataSize)
-        log("Created userdata.qcow2 (\(instance.storageGB) GB virtual).")
+        log("创建了userdata.qcow2(\(instance.storageGB)GB虚拟).")
 
         var notes: [String] = []
         if kernelName == nil {
-            notes.append("No boot.img, kernel or ramdisk was found in this archive. Use a preset with a boot image, or add a Treble boot image.")
+            notes.append("在这个档案中找不到boot.img,内核或ramdisk. 使用带有启动图像的预设,或者添加Treble启动图像.")
         }
         if bootArguments == nil {
             bootArguments = "console=ttyAMA0 androidboot.hardware=ranchu androidboot.selinux=permissive"
@@ -397,10 +397,10 @@ struct FirmwareInstaller {
                                          vda: URL,
                                          log: (String) -> Void) throws -> DeviceManifest {
         guard let vdb = files.first(where: { $0.lastPathComponent.lowercased() == "vdb.qcow2" }) else {
-            throw InstallerError.noPayloadFound("The Android VM has vda.qcow2 but no vdb.qcow2 data disk.")
+            throw InstallerError.noPayloadFound("Android VM拥有vda.qcow2,但没有vdb.qcow2数据磁盘.")
         }
         guard let varsSource = files.first(where: { $0.lastPathComponent.lowercased() == "efi_vars.fd" }) else {
-            throw InstallerError.noPayloadFound("The Android VM has no efi_vars.fd UEFI variable store.")
+            throw InstallerError.noPayloadFound("Android VM没有efi_vars.fdUEFI可变商店.")
         }
 
         func adopt(_ source: URL, as name: String) throws -> String {
@@ -413,7 +413,7 @@ struct FirmwareInstaller {
                 try FileManager.default.moveItem(at: source, to: destination)
             }
             guard FileManager.default.fileExists(atPath: destination.path) else {
-                throw InstallerError.noPayloadFound("The Android \(name) file is missing after extraction.")
+                throw InstallerError.noPayloadFound("Android\(name)文件在提取后丢失.")
             }
             return name
         }
@@ -423,7 +423,7 @@ struct FirmwareInstaller {
         let firmwareVars = try adopt(varsSource, as: "efi_vars.fd")
 
         guard let firmware = Bundle.main.url(forResource: "edk2-aarch64-code", withExtension: "fd") else {
-            throw InstallerError.noPayloadFound("The UEFI firmware is missing. Reinstall the app with the QEMU core.")
+            throw InstallerError.noPayloadFound("UEFI固件不见了 使用QEMU核心安装应用程序.")
         }
         let firmwareDestination = directory.appendingPathComponent("edk2-aarch64-code.fd")
         if !FileManager.default.fileExists(atPath: firmwareDestination.path) {
@@ -431,12 +431,12 @@ struct FirmwareInstaller {
         }
 
         var notes = [
-            "LineageOS 24 for QEMU starts from the bundled UEFI firmware. No Google apps are included.",
-            "The VM starts from its own disks and the bundled UEFI firmware. The first boot takes extra time under the interpreter; StikDebug JIT speeds it up.",
-            "The image's own data disk is used; the storage setting does not resize it."
+            "QEMU的LineageOS 24从捆绑的UEFI固件开始. 不包括谷歌应用程序.",
+            "VM从自己的磁盘和捆绑的UEFI固件开始. 第一只启动在解释器下需要额外时间;StikDebugJIT加速.",
+            "图像本身的数据磁盘被使用;存储设置不会调整其大小."
         ]
-        log("Android VM: \(primaryDisk), \(userDataDisk), \(firmwareVars).")
-        log("Attached the bundled UEFI firmware.")
+        log("Android 虚拟机:\(primaryDisk),\(userDataDisk),\(firmwareVars).")
+        log("附上捆绑的UEFI固件.")
 
         return DeviceManifest(primaryDisk: primaryDisk,
                               userDataDisk: userDataDisk,
@@ -471,17 +471,17 @@ struct FirmwareInstaller {
             let name = $0.lastPathComponent.lowercased()
             return name == "image" || name.hasPrefix("vmlinuz")
         }) else {
-            throw InstallerError.noPayloadFound("The QuantumOS package is missing Image (the kernel). Use the QuantumOS 1.0 ZIP.")
+            throw InstallerError.noPayloadFound("量子OS包缺少图像(内核). 使用量子OS 1.0 ZIP.")
         }
         guard let initrdSource = files.first(where: {
             let name = $0.lastPathComponent.lowercased()
             return name.hasPrefix("initrd") || name.hasPrefix("initramfs")
         }) else {
-            throw InstallerError.noPayloadFound("The QuantumOS package is missing initrd.img.")
+            throw InstallerError.noPayloadFound("量子OS包丢失initrd.img.")
         }
         guard let payload = files.first(where: { $0.lastPathComponent.lowercased() == "system.img" })
             ?? largest(files, extensions: ["img", "raw", "qcow2"], excludingNames: ["initrd.img", "initramfs.img"]) else {
-            throw InstallerError.noPayloadFound("The QuantumOS package is missing system.img.")
+            throw InstallerError.noPayloadFound("量子OS包丢失system.img.")
         }
 
         func adopt(_ source: URL, to name: String, move: Bool) throws {
@@ -502,16 +502,16 @@ struct FirmwareInstaller {
         try adopt(kernelSource, to: "kernel", move: false)
         try adopt(initrdSource, to: "initrd.img", move: false)
         try adopt(payload, to: "system.img", move: true)
-        log("QuantumOS: kernel, initrd.img and system.img are ready.")
+        log("量子OS:内核,initrd.img和system.img都准备好了.")
 
         let notes = [
-            "Xubit is the brand. QuantumOS 1.0 is its free phone system (GPL-3.0-or-later), with its own custom kernel, shell, built-in apps and local store.",
-            "QuantumOS boots its own kernel directly. No UEFI or other third-party boot firmware is used. ePhone shows the Xubit boot screen until the shell draws Home.",
-            "The 512 MB disk is fixed and holds /home, so notes, the theme and installed add-ons persist. The image uses 2 cores. RAM is set by the guest RAM slider between 512 MB and 2 GB, limited to the memory headroom iOS gives the app.",
-            "The kernel file (kernel) and initramfs (initrd.img) are normal files in the device folder. Replace them or rebuild the image from QuantumOS/ in the ePhone repository. There is no locked bootloader.",
-            "QuantumOS opens its Home screen with the built-in apps and touch input ready. The first boot takes extra time under the interpreter; StikDebug JIT speeds it up."
+            "舒比特是这个品牌. QuantumOS 1.0是它的免费手机系统(GPL-3.0-or-later),有自己的自定义内核,外壳,内置的apps和当地商店.",
+            "量子OS直接给自己的内核穿靴. 没有使用UEFI或其他第三方启动固件。 ePhone显示Xubit的启动屏幕,直到 shell绘制 Home.",
+            "512MB磁盘是固定的,并持有/home,所以注释,主题和安装的加载持续. 图像使用2个核心.RAM由客户机内存滑轮设定在512MB和2GB之间,仅限于可用内存空间iOS给应用.",
+            "内核文件(内核)和initramfs(initrd.img)是设备文件夹中的普通文件. 在ePhone寄存器中替换它们或重建来自QuantumOS/的图像. 没有锁定的装货机。",
+            "量子OS以内置的应用程序打开其Home屏幕,并可以触摸输入. 第一个启动在解释器下需要额外时间;StikDebugJIT加速."
         ]
-        log("QuantumOS: attached its own kernel, initramfs and root disk. No UEFI firmware is used.")
+        log("量子OS:附着自己的内核,initramfs和根磁盘. 没有使用UEFI固件.")
 
         return DeviceManifest(primaryDisk: "system.img",
                               userDataDisk: nil,
@@ -544,7 +544,7 @@ struct FirmwareInstaller {
         guard let payload = largest(files,
                                     extensions: ["qcow2", "img", "raw"],
                                     excludingNames: []) else {
-            throw InstallerError.noPayloadFound("The Ubuntu Touch download does not contain a disk image (.qcow2 or .img).")
+            throw InstallerError.noPayloadFound("Ubuntu Touch下载不包含磁盘镜像(.qcow2或.img).")
         }
         let diskName = payload.pathExtension.lowercased() == "qcow2" ? "ubuntu-touch.qcow2" : "ubuntu-touch.img"
         let disk = directory.appendingPathComponent(diskName)
@@ -561,12 +561,12 @@ struct FirmwareInstaller {
             }
         }
         try? FileManager.default.setAttributes([.posixPermissions: 0o644], ofItemAtPath: disk.path)
-        log("Ubuntu Touch x86-64: \(diskName) is ready for the x86 core.")
+        log("Ubuntu Touch x86-64:\(diskName)已准备好用于x86核.")
         let notes = [
-            "Ubuntu Touch (UBports) x86-64 QEMU image. The image is free software, and ePhone hosts this compressed copy so the Linux tile sets up in one tap with one download (about 1.2 GB) that streams out to a 5 GB disk on the phone.",
-            "The image is a complete PC disk with its own kernel, initrd, bootloader and root filesystem. ePhone runs it on the x86 core with the PC machine, SeaBIOS, an IDE disk, USB tablet and keyboard input and an e1000 network card. No other boot file is needed.",
-            "RAM comes from the phone's Guest RAM setting (1 to 2 GB, limited by the memory headroom iOS gives ePhone). The first boot takes extra time under the interpreter; StikDebug JIT speeds it up.",
-            "Ubuntu Touch uses its own display and the OpenStore for apps. Tap and type through the ePhone display and the USB tablet and keyboard."
+            "Ubuntu Touch (UBports) x86-64QEMU图像. 图像是免费软件,ePhone主机是这个压缩的拷贝,所以Linux卡片设置在一次点击中,有一个下载(约1.2GB),流到手机上的5GB磁盘.",
+            "该图像是一个完整的PC磁盘,拥有自己的内核,initrd,bootloader和root文件系统. ePhone用PC机,SeaBIOS,一台IDE磁盘,USB平板电脑和键盘输入以及一台e1000网络卡在x86核心上运行. 不需要其他启动文件。",
+            "RAM来自手机的GuestRAM设置(1-2GB),受可用内存空间iOS给ePhone的限制. 第一只启动在解译器下需要额外时间;StikDebugJIT加速.",
+            "Ubuntu Touch使用自己的显示器和OpenStore用于应用. 通过 ePhone 显示器和 USB 平板电脑和键盘进行磁带和打字."
         ]
         return DeviceManifest(primaryDisk: diskName,
                               userDataDisk: nil,
@@ -602,9 +602,9 @@ struct FirmwareInstaller {
             ?? primaryImages.first
         guard let payload = payload else {
             if images.isEmpty {
-                throw InstallerError.noPayloadFound("The LuneOS emulator ZIP does not contain a .vmdk disk.")
+                throw InstallerError.noPayloadFound("LuneOS模拟器ZIP不包含.vmdk磁盘.")
             }
-            throw InstallerError.noPayloadFound("The LuneOS emulator ZIP has only split .vmdk extents and no disk descriptor.")
+            throw InstallerError.noPayloadFound("LuneOS模拟器ZIP只拆分了.vmdk范围,没有磁盘描述符.")
         }
         let diskName = "luneos.vmdk"
         let disk = directory.appendingPathComponent(diskName)
@@ -625,11 +625,11 @@ struct FirmwareInstaller {
         for file in files where file.pathExtension.lowercased() == "ovf" {
             try? FileManager.default.removeItem(at: file)
         }
-        log("LuneOS x86-64: \(diskName) is ready for the x86 core.")
+        log("LuneOS x86-64:\(diskName)为x86核心准备.")
         let notes = [
-            "LuneOS (the community webOS build from webOS-ports) x86-64 emulator disk, from the project's own GitHub release. ePhone checks the SHA-256 and unpacks the .vmdk disk; nothing is locked and the image is free software.",
-            "ePhone sets up the VMDK as an IDE disk for the x86 core with the PC machine, SeaBIOS, USB tablet and keyboard input, an e1000 network card and the virtio-gpu display.",
-            "RAM comes from the phone's Guest RAM setting (1 to 2 GB, limited by the memory headroom iOS gives ePhone). The first boot takes extra time under the interpreter; StikDebug JIT speeds it up."
+            "LuneOS(社区webOS构建自WebOS-ports)x86-64模拟磁盘,来自该项目自己的GitHub发行. ePhone检查了SHA-256并解开.vmdk磁盘;没有锁,图像是自由软件.",
+            "ePhone将VMDK设置为x86核心的IDE磁盘,使用PC机,SeaBIOS,USB平板电脑和键盘输入,e1000网络卡和virtio-gpu显示.",
+            "RAM来自手机的GuestRAM设置(1-2GB),受可用内存空间iOS给ePhone的限制. 第一只启动在解译器下需要额外时间;StikDebugJIT加速."
         ]
         return DeviceManifest(primaryDisk: diskName,
                               userDataDisk: nil,
@@ -668,12 +668,12 @@ struct FirmwareInstaller {
         let candidates = files + ArchiveExtractor.files(in: folder)
         if let installer = candidates.first(where: { $0.pathExtension.lowercased() == "bin" && !$0.hasDirectoryPath }) {
             let innerZip = folder.appendingPathComponent("simulator.zip")
-            log("BlackBerry 10: pulling the simulator ZIP out of the installer...")
+            log("BlackBerry 10:将模拟器ZIP从安装器中拉出...")
             _ = try ArchiveExtractor.extractEntry(archive: installer,
                                                   matchingSuffix: "BlackBerry10Simulator-BB10_3_1.zip",
                                                   to: innerZip,
                                                   progress: { _ in })
-            log("BlackBerry 10: unpacking the simulator disk...")
+            log("BlackBerry 10:解开模拟磁盘...")
             _ = try ArchiveExtractor.extract(archive: innerZip, to: folder, progress: { _ in })
             try? FileManager.default.removeItem(at: innerZip)
             try? FileManager.default.removeItem(at: installer)
@@ -688,21 +688,21 @@ struct FirmwareInstaller {
             ?? primaryCandidates.first
         guard let descriptor = descriptor else {
             if vmds.isEmpty {
-                throw InstallerError.noPayloadFound("The BlackBerry 10 simulator package does not contain a .vmdk disk.")
+                throw InstallerError.noPayloadFound("BlackBerry 10模拟器包不包含.vmdk磁盘.")
             }
-            throw InstallerError.noPayloadFound("The BlackBerry 10 package has only split .vmdk extents and no disk descriptor. Import the full simulator ZIP with its .vmdk descriptor.")
+            throw InstallerError.noPayloadFound("BlackBerry 10 套件只拆分 .vmdk 范围,没有磁盘描述符. 以 .vmdk 描述符导入完整的模拟器 ZIP。")
         }
         // Make sure the disk files are writable for QEMU.
         for disk in vmds {
             try? FileManager.default.setAttributes([.posixPermissions: 0o644], ofItemAtPath: disk.path)
         }
         let relative = relativePath(of: descriptor, in: directory)
-        log("BlackBerry 10: \(descriptor.lastPathComponent) is ready for the x86 core.")
+        log("BlackBerry 10:\(descriptor.lastPathComponent)为x86核心准备.")
         let notes = [
-            "BlackBerry's own BlackBerry 10 Device Simulator for Linux (BB10 10.3.1 build 2576, 2015), the real BlackBerry 10 OS image released for app testing, from a community Internet Archive copy. ePhone checks the MD5. BlackBerry 10 is discontinued and the vendor's terms apply.",
-            "ePhone extracts the simulator ZIP from the installer on the phone and deletes the installer and the intermediate ZIP, so only the VMware disk stays under blackberry/. A simulator ZIP or its .vmdk disk imported on the tile is set up the same way. ePhone sets up the VMDK as an IDE disk for the x86 core with the PC machine, SeaBIOS, USB tablet and keyboard input and an e1000 network card.",
-            "The simulator disk is sparse: it starts at about 1.9 GB and can grow to its 8 GB virtual size as BlackBerry 10 writes to it. Keep free space on the iPhone for it.",
-            "RAM comes from the phone's Guest RAM setting (1 to 2 GB, limited by the memory headroom iOS gives ePhone). The first boot takes extra time under the interpreter; StikDebug JIT speeds it up."
+            "BlackBerry自己的BlackBerry 10设备模拟器为Linux(BB10 10.3.1 build 2576, 2015),真实的BlackBerry 10 OS图像发布用于应用测试,来自社区 互联网档案馆 ePhone检查MD5. BlackBerry 10停用,适用卖主条款.",
+            "ePhone从手机安装器中提取模拟器ZIP并删除安装器和中间的ZIP,因此只有VMware磁盘留在黑莓/.下. 在卡片上导入的模拟器ZIP或其.vmdk磁盘的设置方式相同. ePhone将VMDK设置为x86核心的IDE磁盘,配有PC机,SeaBIOS,USB平板电脑和键盘输入以及e1000网络卡.",
+            "模拟器磁盘是稀有的:它从大约1.9GB开始,随着BlackBerry 10的写作,可以成长到它的8GB虚拟尺寸. 为它保留iPhone上的自由空间.",
+            "RAM来自手机的GuestRAM设置(1-2GB),受可用内存空间iOS给ePhone的限制. 第一只启动在解译器下需要额外时间;StikDebugJIT加速."
         ]
         return DeviceManifest(primaryDisk: relative,
                               userDataDisk: nil,
@@ -762,7 +762,7 @@ struct FirmwareInstaller {
             try FileManager.default.copyItem(at: source, to: destination)
             try? FileManager.default.removeItem(at: source)
         }
-        log("Moved \(source.lastPathComponent) to \(destination.lastPathComponent).")
+        log("将\(source.lastPathComponent)移至\(destination.lastPathComponent).")
     }
 
     /// Builds the manifest for a guest that boots the kernel and ramdisk from a
@@ -786,11 +786,11 @@ struct FirmwareInstaller {
             try bootImage.ramdisk.write(to: ramdiskURL, options: .atomic)
             ramdiskName = "ramdisk.img"
         }
-        log("Extracted kernel and ramdisk from \(bootImageName).")
+        log("从\(bootImageName)中提取出内核和ramdisk.")
         let userDataURL = directory.appendingPathComponent("userdata.qcow2")
         let userDataSize = Int64(max(instance.storageGB, 2)) * gigabyte
         try DiskImageFactory.createQCOW2Disk(at: userDataURL, virtualSizeBytes: userDataSize)
-        log("Created userdata.qcow2 (\(instance.storageGB) GB virtual).")
+        log("创建了userdata.qcow2(\(instance.storageGB)GB虚拟).")
         var bootArguments = bootImage.commandLine.trimmingCharacters(in: .whitespacesAndNewlines)
         if bootArguments.isEmpty {
             bootArguments = "console=ttyAMA0 androidboot.hardware=ranchu androidboot.selinux=permissive"
@@ -824,23 +824,23 @@ struct FirmwareInstaller {
         let folder = directory.appendingPathComponent(FirmwareCatalog.alcatelFirefoxOS.plainFolder)
         let candidates = files + ArchiveExtractor.files(in: folder)
         guard let boot = parseBootImage(files: candidates) else {
-            throw InstallerError.noPayloadFound("The Firefox OS firmware does not contain a readable boot.img.")
+            throw InstallerError.noPayloadFound("Firefox OS固件不包含可读的boot.img.")
         }
         guard let systemSource = candidates.first(where: { $0.lastPathComponent.lowercased() == "system.img" && !$0.hasDirectoryPath })
             ?? largest(candidates, extensions: ["img"], excludingNames: ["boot.img", "recovery.img", "userdata.img"]) else {
-            throw InstallerError.noPayloadFound("The Firefox OS firmware does not contain system.img.")
+            throw InstallerError.noPayloadFound("Firefox OS固件不包含system.img.")
         }
         let systemDestination = directory.appendingPathComponent("system.img")
-        progress?(0.1, "Reading boot.img and system.img")
+        progress?(0.1, "读取boot.img和system.img")
         try adoptDisk(systemSource, to: systemDestination, log: log)
         if AndroidSparseImage.isSparse(systemDestination) {
-            log("The system image is sparse. Converting it to raw...")
+            log("系统镜像稀少. 正在转换为原始...")
             let raw = directory.appendingPathComponent("system-raw.img")
             try? FileManager.default.removeItem(at: raw)
             try AndroidSparseImage.convert(systemDestination, to: raw)
             try FileManager.default.removeItem(at: systemDestination)
             try FileManager.default.moveItem(at: raw, to: systemDestination)
-            log("Sparse image converted to raw.")
+            log("Sparse 图像转换为原始。")
         }
         // Only the boot files stay. recovery.img, the flash tools and the
         // unpacked folder are not needed after the boot files are adopted.
@@ -848,11 +848,11 @@ struct FirmwareInstaller {
             try? FileManager.default.removeItem(at: folder)
         }
         let notes = [
-            "Firefox OS 1.3 stock firmware for the Alcatel One Touch Fire (hamachi), from a community Internet Archive copy of the 2015 Venezuela stock ROM. ePhone checks the archive MD5 and is not the vendor. Mozilla discontinued Firefox OS and the vendor's firmware terms apply.",
-            "The kernel and ramdisk come from boot.img. The 188 MB system.img is the primary disk and userdata.qcow2 holds app data. The phone boots on the ARM engine with the cortex-a15 CPU and 2 cores.",
-            "Guest RAM comes from the Guest RAM slider (512 MB to 4 GB, limited by the memory headroom iOS gives ePhone). The first boot takes extra time under the interpreter; StikDebug JIT speeds it up."
+            "Firefox OS 1.3 为Alcatel One Touch Fire (hamachi)的原厂固件,来自社区 互联网档案馆的存檔,存档日期2015 Venezuela stockROM. ePhone检查归档的MD5,不是卖家. Mozilla停止Firefox OS,供应商的固件条款适用.",
+            "内核和拉盘来自boot.img.MBsystem.img是主磁盘,userdata.qcow2持有应用数据. ARM引擎上的手机靴带有皮层-a15CPU和2个核心.",
+            "客户机内存来自客户机内存滑轮(512MB到4GB),受可用内存空间iOS给ePhone的限制. 首个启动在解译器下需要额外时间;StikDebugJIT加速."
         ]
-        progress?(0.9, "Writing the boot manifest")
+        progress?(0.9, "写入启动清单")
         return try directBootManifest(instance: instance,
                                       bootImage: boot.image,
                                       bootImageName: boot.url.lastPathComponent,
@@ -880,16 +880,16 @@ struct FirmwareInstaller {
         let folder = directory.appendingPathComponent(FirmwareCatalog.amazonFireOS.plainFolder)
         let candidates = files + ArchiveExtractor.files(in: folder)
         guard let boot = parseBootImage(files: candidates) else {
-            throw InstallerError.noPayloadFound("The Fire OS update does not contain a readable boot.img.")
+            throw InstallerError.noPayloadFound("Fire OS更新不包含可读boot.img.")
         }
         guard let transferList = candidates.first(where: { $0.lastPathComponent.lowercased() == "system.transfer.list" && !$0.hasDirectoryPath }) else {
-            throw InstallerError.noPayloadFound("The Fire OS update does not contain system.transfer.list.")
+            throw InstallerError.noPayloadFound("Fire OS更新不包含系统. transfer.list.")
         }
         guard let brotli = candidates.first(where: { $0.lastPathComponent.lowercased() == "system.new.dat.br" && !$0.hasDirectoryPath }) else {
-            throw InstallerError.noPayloadFound("The Fire OS update does not contain system.new.dat.br.")
+            throw InstallerError.noPayloadFound("Fire OS更新不包含系统. new.dat.br.")
         }
         let systemDestination = directory.appendingPathComponent("system.img")
-        log("Amazon: rebuilding system.img from system.transfer.list and system.new.dat.br...")
+        log("亚马逊:从系统. transfer.list and system. new.dat.br重建system.img...")
         try buildSystemImage(transferList: transferList,
                              brotliData: brotli,
                              destination: systemDestination,
@@ -902,11 +902,11 @@ struct FirmwareInstaller {
             try? FileManager.default.removeItem(at: folder)
         }
         let notes = [
-            "Fire OS 8.3.3.8 for the Fire HD 10 (13th Gen), the real block update (1.4 GB) from Amazon's update server. ePhone checks the SHA-256 and is not the vendor. Amazon's terms apply.",
-            "ePhone unpacks the update on the phone: the kernel and ramdisk come from boot.img, and system.img is rebuilt from system.transfer.list and the Brotli system data. userdata.qcow2 holds app data. The phone boots on the ARM engine with the cortex-a57 CPU and 2 cores.",
-            "Guest RAM comes from the Guest RAM slider (512 MB to 4 GB, limited by the memory headroom iOS gives ePhone). The first boot takes extra time under the interpreter; StikDebug JIT speeds it up."
+            "Fire OS 8.3.3.8 for the Fire HD 10 (13th Gen),来自亚马逊更新服务器的真实块更新(1.4GB). ePhone检查了SHA-256,不是卖家. 亚马逊条款适用.",
+            "ePhone解开手机更新:内核和ramdisk来自boot.img,system.img从系统重建. Transfer. 列表和 Brotli 系统数据。userdata.qcow2持有应用数据. ARM发动机上的手机靴带有皮层-a57CPU和2个核心.",
+            "客户机内存来自客户机内存滑轮(512MB到4GB),受可用内存空间iOS给ePhone的限制. 首个启动在解译器下需要额外时间;StikDebugJIT加速."
         ]
-        progress?(0.9, "Writing the boot manifest")
+        progress?(0.9, "写入启动清单")
         return try directBootManifest(instance: instance,
                                       bootImage: boot.image,
                                       bootImageName: boot.url.lastPathComponent,
@@ -930,11 +930,11 @@ struct FirmwareInstaller {
         let lines = text.split(whereSeparator: { $0 == "\n" || $0 == "\r" }).map { $0.trimmingCharacters(in: .whitespaces) }
         guard lines.count >= 2, let version = Int(lines[0]), let totalBlocks = UInt64(lines[1]),
               version >= 1, version <= 4, totalBlocks > 0 else {
-            throw InstallerError.diskCreationFailed("system.transfer.list has an unsupported header.")
+            throw InstallerError.diskCreationFailed("system.transfer.list有一个不支持的标题.")
         }
         var index = version >= 2 ? 4 : 2
         guard index <= lines.count else {
-            throw InstallerError.diskCreationFailed("system.transfer.list is too short.")
+            throw InstallerError.diskCreationFailed("系统 传输列表太短。")
         }
         var commands: [TransferCommand] = []
         while index < lines.count {
@@ -948,11 +948,11 @@ struct FirmwareInstaller {
             // single-token range set used by v1 to v4 full updates.
             if name.first?.isNumber == true { continue }
             guard ["new", "zero", "erase"].contains(name), parts.count >= 2 else {
-                throw InstallerError.diskCreationFailed("system.transfer.list uses the unsupported command \"\(name)\".")
+                throw InstallerError.diskCreationFailed("system.transfer.list使用不支持的命令\"\(name)\".")
             }
             let numbers = parts[1].split(separator: ",").compactMap { UInt64($0) }
             guard numbers.count >= 1, numbers.count == Int(numbers[0]) + 1, numbers.count % 2 == 1 else {
-                throw InstallerError.diskCreationFailed("system.transfer.list has a damaged block range.")
+                throw InstallerError.diskCreationFailed("system. transfer.list的块范围损坏。")
             }
             var ranges: [(UInt64, UInt64)] = []
             var cursor = 1
@@ -976,7 +976,7 @@ struct FirmwareInstaller {
         do {
             text = try String(contentsOf: transferList, encoding: .utf8)
         } catch {
-            throw InstallerError.diskCreationFailed("system.transfer.list could not be read: \(error.localizedDescription)")
+            throw InstallerError.diskCreationFailed("系统. transfer.list 无法读取:\(error.localizedDescription)")
         }
         let parsed = try parseTransferList(text)
         let blockSize: UInt64 = 4096
@@ -989,21 +989,21 @@ struct FirmwareInstaller {
             }
         }
         guard newBlocks > 0, maxEnd <= 64 * 1024 * 64 else {
-            throw InstallerError.diskCreationFailed("system.transfer.list describes an empty or oversized system image.")
+            throw InstallerError.diskCreationFailed("system.transfer.list描述了一个空的或超大小的系统镜像.")
         }
         let outputSize = maxEnd * blockSize
         let free = AppPaths.freeSpaceBytes()
         if free > 0, free < Int64(outputSize) {
             throw ArchiveError.noSpaceNeeded(requiredBytes: Int64(outputSize), freeBytes: free)
         }
-        log("Fire OS system image: \(parsed.commands.count) block commands, \(maxEnd) blocks (\(ByteCountFormatter.string(fromByteCount: Int64(outputSize), countStyle: .file))).")
+        log("Fire OS系统镜像:\(parsed.commands.count)区块命令,\(maxEnd)区块(\(ByteCountFormatter.string(fromByteCount: Int64(outputSize), countStyle: .file))).")
 
         let manager = FileManager.default
         if manager.fileExists(atPath: destination.path) {
             try manager.removeItem(at: destination)
         }
         guard manager.createFile(atPath: destination.path, contents: nil, attributes: nil) else {
-            throw InstallerError.diskCreationFailed("system.img could not be created.")
+            throw InstallerError.diskCreationFailed("无法创建system.img。")
         }
         let output: FileHandle
         do {
@@ -1034,7 +1034,7 @@ struct FirmwareInstaller {
                         if isCancelled?() == true { throw ArchiveError.cancelled }
                         let wanted = Int(min(remaining, 1_048_576))
                         guard let chunk = try reader.readUpTo(wanted) else {
-                            throw InstallerError.diskCreationFailed("system.new.dat.br ended before the transfer list was complete.")
+                            throw InstallerError.diskCreationFailed("system.new.dat.br 在转移列表完成前结束.")
                         }
                         try output.write(contentsOf: chunk)
                         remaining -= UInt64(chunk.count)
@@ -1044,18 +1044,18 @@ struct FirmwareInstaller {
                     if now.timeIntervalSince(lastReported) >= 0.25 {
                         lastReported = now
                         let fraction = Double(copiedBlocks) / Double(newBlocks)
-                        progress?(min(0.85, 0.1 + fraction * 0.75), "Rebuilding system.img · \(Int(fraction * 100))%")
+                        progress?(min(0.85, 0.1 + fraction * 0.75), "重建system.img——\(Int(fraction * 100))%")
                     }
                 }
             }
         } catch let error as ArchiveError {
             throw error
         } catch {
-            throw InstallerError.diskCreationFailed("system.img could not be written: \(error.localizedDescription)")
+            throw InstallerError.diskCreationFailed("无法写入system.img:\(error.localizedDescription)")
         }
         try output.truncate(atOffset: outputSize)
         finished = true
-        log("Fire OS system image rebuilt.")
+        log("Fire OS系统镜像重建.")
     }
 
     // MARK: - Plain files
@@ -1069,17 +1069,17 @@ struct FirmwareInstaller {
         let folder = catalogItem?.plainFolder ?? ""
         let root = folder.isEmpty ? directory : directory.appendingPathComponent(folder)
         guard FileManager.default.fileExists(atPath: root.path) else {
-            throw InstallerError.noPayloadFound("The download was not unpacked. Expected firmware files under \(folder.isEmpty ? "the device folder" : folder)/.")
+            throw InstallerError.noPayloadFound("下载没有解开。\(folder.isEmpty ? "the device folder" : folder)/.下的预期固件文件")
         }
         let plain = ArchiveExtractor.files(in: root)
         guard !plain.isEmpty else {
-            throw InstallerError.noPayloadFound("The \(folder)/ folder has no files after unpacking.")
+            throw InstallerError.noPayloadFound("\(folder)/ 文件夹打开后没有文件。")
         }
-        log("\(instance.brand.displayName): \(plain.count) firmware file(s) under \(folder)/.")
+        log("\(instance.brand.displayName):\(plain.count)固件文件,位于\(folder)/.之下.")
         let systemName = catalogItem?.guestSystem ?? instance.brand.platformLine
         let notes: [String] = [
-            "\(systemName) from \(catalogItem?.title ?? instance.brand.displayName). ePhone checks the download checksum before unpacking it.",
-            "Everything stays editable: \(folder)/ holds the unpacked system files."
+            "\(systemName)来自\(catalogItem?.title ?? instance.brand.displayName). ePhone在解包前检查下载校验值.",
+            "一切都可以编辑:\(folder)/ 持有无包装的系统文件."
         ]
         return DeviceManifest(primaryDisk: "\(folder)/\(plain.first?.lastPathComponent ?? "")",
                               userDataDisk: nil,
@@ -1108,9 +1108,9 @@ struct FirmwareInstaller {
         guard let payload = largest(files,
                                     extensions: ["qcow2", "img", "raw"],
                                     excludingNames: ["userdata.qcow2"]) else {
-            throw InstallerError.noPayloadFound("The archive does not contain a .qcow2 or .img Linux disk.")
+            throw InstallerError.noPayloadFound("归档不包含.qcow2或.img Linux磁盘.")
         }
-        log("Linux disk: \(payload.lastPathComponent)")
+        log("Linux 磁盘:\(payload.lastPathComponent)")
 
         // Keep the real format in the file name. QEMU chooses its disk driver
         // from this extension, and a raw .img renamed to .qcow2 will not boot.
@@ -1124,7 +1124,7 @@ struct FirmwareInstaller {
             // Move, do not copy: a 6 GB phone disk should not need a second
             // 6 GB while the installer is still running.
             try FileManager.default.moveItem(at: payload, to: systemDestination)
-            log("Moved the Linux disk to \(diskName)")
+            log("将 Linux 磁盘移至\(diskName)")
         }
 
         // An imported Linux disk boots through the UEFI firmware that ships
@@ -1138,21 +1138,21 @@ struct FirmwareInstaller {
             }
             if FileManager.default.fileExists(atPath: destination.path) {
                 biosName = "edk2-aarch64-code.fd"
-                notes.append("This Linux disk uses UEFI. The first boot can take several minutes, especially without JIT.")
-                notes.append("The app adds a QEMU user-mode network card (guest 10.0.2.15, host 10.0.2.2), a virtio tablet and a virtio keyboard, so the guest can be used with touch and has no network setup step.")
-                notes.append("RAM comes from the phone's Guest RAM setting, capped by the memory headroom iOS gives ePhone. Change it in Settings (RAM tuning) at any time.")
-                log("Attached the UEFI firmware.")
+                notes.append("此 Linux 磁盘使用UEFI。 第一只启动需要几分钟,尤其是没有JIT.")
+                notes.append("该应用增加了QEMU用户-mode网络卡(客机为10.0.2.15,主机为10.0.2.2),Virtio平板电脑和Virtio键盘,因此客机可用触摸,没有网络设置步骤.")
+                notes.append("RAM来自手机的GuestRAM设置,由可用内存空间iOS给ePhone封顶. 随时在设置(内存调优)中更改.")
+                log("附有UEFI固件.")
             } else {
-                throw InstallerError.noPayloadFound("The UEFI firmware copy failed. Reinstall the app with the QEMU core.")
+                throw InstallerError.noPayloadFound("UEFI固件复制失败。 使用QEMU核心安装应用程序.")
             }
         } else {
-            throw InstallerError.noPayloadFound("The UEFI firmware is missing. Reinstall the app with the QEMU core.")
+            throw InstallerError.noPayloadFound("UEFI固件不见了 使用QEMU核心安装应用程序.")
         }
 
         let userDataURL = directory.appendingPathComponent("userdata.qcow2")
         let userDataSize = Int64(max(instance.storageGB, 1)) * gigabyte
         try DiskImageFactory.createQCOW2Disk(at: userDataURL, virtualSizeBytes: userDataSize)
-        log("Created userdata.qcow2 (\(instance.storageGB) GB virtual).")
+        log("创建了userdata.qcow2(\(instance.storageGB)GB虚拟).")
 
         return DeviceManifest(primaryDisk: diskName,
                               userDataDisk: "userdata.qcow2",
@@ -1182,15 +1182,15 @@ struct FirmwareInstaller {
         let nandURL = directory.appendingPathComponent("nand.img")
         let nandSize = Int64(max(instance.storageGB, 4)) * gigabyte
         try DiskImageFactory.createSparseRawDisk(at: nandURL, sizeBytes: nandSize)
-        log("Created nand.img (\(instance.storageGB) GB sparse NAND).")
+        log("创建了nand.img(\(instance.storageGB)GB稀疏的NAND).")
 
-        var notes = ["The IPSW restore plan is not a bootable NAND. A real IPSW restore is required before Boot."]
+        var notes = ["IPSW的修复计划不是一个可以启动的NAND. 在Boot之前需要真正的IPSW恢复."]
         notes.append(contentsOf: plan.notes)
         if plan.components["LLB"] == nil {
-            notes.append("LLB was not found in the IPSW. Check the BuildManifest paths.")
+            notes.append("在IPSW中找不到LLB. 检查 BuildManifest 路径。")
         }
         if plan.rootFilesystemDMG == nil {
-            notes.append("The root filesystem DMG was not found in the IPSW.")
+            notes.append("IPSW中找不到根文件系统 DMG。")
         }
 
         return DeviceManifest(primaryDisk: "nand.img",
@@ -1242,13 +1242,13 @@ struct FirmwareInstaller {
                             components[key] = relativePath(of: file, in: directory)
                         }
                     }
-                    log("Read BuildManifest.plist: \(components.count) components mapped.")
+                    log("读取BuildManifest.plist:\(components.count)组件映射.")
                 }
             } else {
-                notes.append("BuildManifest.plist is present but could not be decoded.")
+                notes.append("BuildManifest.plist存在,但无法解码.")
             }
         } else {
-            notes.append("No BuildManifest.plist in the IPSW.")
+            notes.append("IPSW里没有BuildManifest.plist.")
         }
 
         let dmg = largest(files, extensions: ["dmg"], excludingNames: [])
@@ -1264,7 +1264,7 @@ struct FirmwareInstaller {
         encoder.dateEncodingStrategy = .iso8601
         let data = try encoder.encode(plan)
         try data.write(to: directory.appendingPathComponent("restore-plan.json"), options: .atomic)
-        log("Wrote restore-plan.json (LLB / iBoot / kernelcache / DMG).")
+        log("编写restore-plan.json(LLB / iBoot / 内核切片 / DMG).")
         return plan
     }
 
@@ -1276,7 +1276,7 @@ struct FirmwareInstaller {
                                             files: [URL],
                                             log: (String) -> Void) throws -> DeviceManifest {
         guard let payload = largest(files, extensions: ["vhd", "vhdx"], excludingNames: []) else {
-            throw InstallerError.noPayloadFound("The archive does not contain a .vhd or .vhdx disk. A raw .img is not a Windows disk.")
+            throw InstallerError.noPayloadFound("存档不包含.vhd或.vhdx磁盘. 生的 .img 不是 Windows 磁盘。")
         }
 
         let isVHDX = payload.pathExtension.lowercased() == "vhdx"
@@ -1298,7 +1298,7 @@ struct FirmwareInstaller {
         // QEMU must open the Windows disk read-write. A file imported from
         // Files can keep a read-only mode, so make the copied disk writable.
         try? FileManager.default.setAttributes([.posixPermissions: 0o644], ofItemAtPath: osDisk.path)
-        log("Attached the Windows Phone disk as \(osDiskName).")
+        log("随附Windows Phone磁盘为\(osDiskName).")
 
         // The Windows Phone tile has one preset: Windows 10 Mobile 14393 is
         // x86. The x86 core supplies SeaBIOS, std VGA and the e1000 option ROM
@@ -1306,15 +1306,15 @@ struct FirmwareInstaller {
         // is the only boot file. A 32-bit ARM Windows VHD is a PC-only recipe
         // (it needs a TrustZone-patched QEMU build), so it is refused clearly.
         guard catalogItem?.guestArchitecture == .x86 else {
-            throw InstallerError.noPayloadFound("Windows Phone uses the x86 Windows 10 Mobile preset. A 32-bit ARM VHD is a PC recipe and is not supported on this tile.")
+            throw InstallerError.noPayloadFound("Windows Phone使用x86 Windows 10移动预设. 一个32位的ARM VHD是一个PC配方,在这个卡片上不支持.")
         }
         let notes = [
-            "Windows 10 Mobile build 14393 (x86) from a community Internet Archive ZIP of Microsoft's emulator disk. ePhone does not host the file. Microsoft's licence applies.",
-            "ePhone runs it on the x86 core with q35, Core 2 Duo, 2 cores, 1536 MB RAM by default (1 to 2 GB in the slider), an IDE disk, std VGA, USB tablet and an e1000 network card.",
-            "It boots to the Windows 10 Mobile Start screen (1024 × 768). The first boot takes extra time under the interpreter; StikDebug JIT speeds it up.",
-            "The VHD is dynamic: it starts at 2.9 GB with a 10 GB virtual size. Windows writes grow it, so keep free space for it. The storage slider does not resize it."
+            "Windows 10 Mobile building 14393 (x86) from a community 互联网档案馆 微软模拟磁盘的ZIP. ePhone 不托管文件。 微软的许可申请.",
+            "ePhone以q35,Core 2 Duo,2个核心,1536MBRAM默认运行于x86核心上(1至2个GB在滑动器中),一个IDE磁盘,std VGA,USB平板电脑和一个e1000网络卡.",
+            "它向Windows 10 Mobile Start屏幕(1024 × 768)穿靴. 第一个启动在解释器下需要额外时间;StikDebugJIT加速.",
+            "VHD是动态的:它开始于2.9GB,虚拟尺寸为10GB. Windows写作时会长出它,因此保持它的空闲空间. 存储滑块不会调整大小。"
         ]
-        log("Windows x86: \(osDiskName) is ready for the x86 core (q35).")
+        log("Windows x86:\(osDiskName)为x86核心(q35)准备.")
         return DeviceManifest(primaryDisk: osDiskName,
                               userDataDisk: nil,
                               snapshotDisk: nil,
@@ -1392,7 +1392,7 @@ private final class BrotliReader {
         let status = compression_stream_init(&stream, COMPRESSION_STREAM_DECODE, COMPRESSION_BROTLI)
         guard status == COMPRESSION_STATUS_OK else {
             try? handle.close()
-            throw InstallerError.diskCreationFailed("The Brotli decoder could not start.")
+            throw InstallerError.diskCreationFailed("布罗特利解码器无法启动。")
         }
         initialized = true
     }
@@ -1437,7 +1437,7 @@ private final class BrotliReader {
         do {
             chunk = try handle.read(upToCount: 1_048_576) ?? Data()
         } catch {
-            throw InstallerError.diskCreationFailed("system.new.dat.br could not be read: \(error.localizedDescription)")
+            throw InstallerError.diskCreationFailed("无法读取 system.new.dat.br:\(error.localizedDescription)")
         }
         let isEOF = chunk.isEmpty
         let flags: Int32 = isEOF ? Int32(COMPRESSION_STREAM_FINALIZE.rawValue) : 0
@@ -1469,7 +1469,7 @@ private final class BrotliReader {
                         return
                     }
                     if status == COMPRESSION_STATUS_ERROR {
-                        throw InstallerError.diskCreationFailed("system.new.dat.br is damaged or not Brotli data.")
+                        throw InstallerError.diskCreationFailed("system.new.dat.br 损坏与否 Brotli数据.")
                     }
                     if stream.src_size == 0 { break }
                 }

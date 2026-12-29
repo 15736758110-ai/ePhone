@@ -20,19 +20,19 @@ enum AndroidImageError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .bootImageTooSmall:
-            return "The boot image is too small to contain an Android header."
+            return "启动图像太小,无法包含一个Android头部."
         case .bootImageBadMagic:
-            return "The file is not an Android boot image."
+            return "文件不是Android的启动图像。"
         case .bootImageBadGeometry(let detail):
-            return "The boot image geometry is not valid: \(detail)"
+            return "启动图像几何无效:\(detail)"
         case .sparseBadHeader:
-            return "The Android sparse image header is not valid."
+            return "Android 稀疏图像头头无效."
         case .sparseBadChunk(let detail):
-            return "The Android sparse chunk is not valid: \(detail)"
+            return "Android 稀疏块无效:\(detail)"
         case .cannotWrite(let detail):
-            return "Cannot write the converted image: \(detail)"
+            return "无法写入已转换的图像:\(detail)"
         case .cancelled:
-            return "Setup was cancelled."
+            return "配置已取消。"
         }
     }
 }
@@ -83,7 +83,7 @@ struct AndroidBootImage {
             guard data.count >= 1580 else { throw AndroidImageError.bootImageTooSmall }
             let headerSize = Int(readUInt32(data, 20))
             guard headerSize >= 1580, headerSize <= data.count else {
-                throw AndroidImageError.bootImageBadGeometry("header size \(headerSize)")
+                throw AndroidImageError.bootImageBadGeometry("标题大小\(headerSize)")
             }
             pageSize = 4096
             kernelSize = Int(readUInt32(data, 8))
@@ -106,13 +106,13 @@ struct AndroidBootImage {
         }
 
         guard pageSize >= 512, pageSize <= 65_536, pageSize.isPowerOfTwo else {
-            throw AndroidImageError.bootImageBadGeometry("page size \(pageSize)")
+            throw AndroidImageError.bootImageBadGeometry("页面大小\(pageSize)")
         }
         let maxImage = 512 * 1024 * 1024
         guard kernelSize >= 0, kernelSize < maxImage,
               ramdiskSize >= 0, ramdiskSize < maxImage,
               secondSize >= 0, secondSize < maxImage else {
-            throw AndroidImageError.bootImageBadGeometry("component sizes are out of range")
+            throw AndroidImageError.bootImageBadGeometry("组件大小超出范围")
         }
 
         let kernelOffset = pageSize
@@ -122,7 +122,7 @@ struct AndroidBootImage {
         guard kernelOffset + kernelSize <= data.count,
               ramdiskOffset + ramdiskSize <= data.count,
               secondOffset + secondSize <= data.count else {
-            throw AndroidImageError.bootImageBadGeometry("the file is shorter than the header says")
+            throw AndroidImageError.bootImageBadGeometry("文件比信头说的短")
         }
 
         let kernel = data.subdata(in: kernelOffset..<(kernelOffset + kernelSize))
@@ -227,7 +227,7 @@ enum AndroidSparseImage {
         if let values = try? targetDirectory.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey]),
            let available = values.volumeAvailableCapacityForImportantUsage,
            available > 0, available < expectedSize {
-            throw AndroidImageError.cannotWrite("only \(available / 1_048_576) MB is free; the raw image needs \(expectedSize / 1_048_576) MB")
+            throw AndroidImageError.cannotWrite("只有\(available / 1_048_576)MB是免费的;原始镜像需要\(expectedSize / 1_048_576)MB")
         }
         try FileManager.default.createDirectory(at: targetDirectory,
                                                 withIntermediateDirectories: true)
@@ -235,7 +235,7 @@ enum AndroidSparseImage {
             try FileManager.default.removeItem(at: destination)
         }
         guard FileManager.default.createFile(atPath: destination.path, contents: nil, attributes: nil) else {
-            throw AndroidImageError.cannotWrite("the file was not created")
+            throw AndroidImageError.cannotWrite("文件未创建")
         }
 
         do {
@@ -250,31 +250,31 @@ enum AndroidSparseImage {
             if isCancelled?() == true { throw AndroidImageError.cancelled }
             guard let chunkHeader = try handle.read(upToCount: chunkHeaderSize),
                   chunkHeader.count == chunkHeaderSize else {
-                throw AndroidImageError.sparseBadChunk("chunk \(chunkIndex) is truncated")
+                throw AndroidImageError.sparseBadChunk("\(chunkIndex)块被切换")
             }
             let type = readU16(chunkHeader, 0)
             let chunkBlocks = Int(readU32(chunkHeader, 4))
             let totalSize = Int(readU32(chunkHeader, 8))
             guard totalSize >= chunkHeaderSize else {
-                throw AndroidImageError.sparseBadChunk("chunk \(chunkIndex) has an invalid size")
+                throw AndroidImageError.sparseBadChunk("块\(chunkIndex)大小无效")
             }
             let payloadSize = totalSize - chunkHeaderSize
             let chunkBytes = Int64(chunkBlocks) * Int64(blockSize)
             guard chunkBytes >= 0, written + chunkBytes <= expectedSize else {
-                throw AndroidImageError.sparseBadChunk("the chunks are larger than the declared image")
+                throw AndroidImageError.sparseBadChunk("块大于已声明的图像")
             }
 
             switch type {
             case chunkRaw:
                 guard chunkBlocks > 0, Int64(payloadSize) == chunkBytes else {
-                    throw AndroidImageError.sparseBadChunk("raw chunk \(chunkIndex) has an invalid size")
+                    throw AndroidImageError.sparseBadChunk("原始块\(chunkIndex)大小无效")
                 }
                 var remaining = payloadSize
                 while remaining > 0 {
                     if isCancelled?() == true { throw AndroidImageError.cancelled }
                     let wanted = min(remaining, 1_048_576)
                     guard let data = try handle.read(upToCount: wanted), !data.isEmpty else {
-                        throw AndroidImageError.sparseBadChunk("raw chunk \(chunkIndex) is truncated")
+                        throw AndroidImageError.sparseBadChunk("原块\(chunkIndex)已切换")
                     }
                     try output.write(contentsOf: data)
                     remaining -= data.count
@@ -283,7 +283,7 @@ enum AndroidSparseImage {
             case chunkFill:
                 guard chunkBlocks > 0, payloadSize == 4,
                       let pattern = try handle.read(upToCount: 4), pattern.count == 4 else {
-                    throw AndroidImageError.sparseBadChunk("fill chunk \(chunkIndex) has an invalid pattern")
+                    throw AndroidImageError.sparseBadChunk("填充块\(chunkIndex)模式无效")
                 }
                 let patternBytes = [UInt8](pattern)
                 var fillBlock = Data(capacity: 1_048_576)
@@ -300,7 +300,7 @@ enum AndroidSparseImage {
                 written += chunkBytes
             case chunkDontCare:
                 guard chunkBlocks > 0, payloadSize == 0 else {
-                    throw AndroidImageError.sparseBadChunk("don't-care chunk \(chunkIndex) has an invalid size")
+                    throw AndroidImageError.sparseBadChunk("不关心块\(chunkIndex)大小无效")
                 }
                 // Leaving a hole keeps the block offset; unwritten space in a
                 // raw file reads as zeros.
@@ -312,7 +312,7 @@ enum AndroidSparseImage {
                     try handle.seek(toOffset: handle.offsetInFile + UInt64(payloadSize))
                 }
             default:
-                throw AndroidImageError.sparseBadChunk("unknown chunk type \(type)")
+                throw AndroidImageError.sparseBadChunk("未知块类型\(type)")
             }
             progress?(min(1.0, Double(written) / Double(expectedSize)))
         }

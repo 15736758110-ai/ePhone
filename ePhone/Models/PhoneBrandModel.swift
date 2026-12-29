@@ -28,7 +28,7 @@ enum PhoneArchitecture: String, Codable, CaseIterable {
         case .x86:
             return "qemu-system-x86_64"
         case .armQemuIOS:
-            return "ePhone ARMv6"
+            return "ePhoneARMv6"
         }
     }
 
@@ -62,7 +62,7 @@ enum PhoneArchitecture: String, Codable, CaseIterable {
     var displayName: String {
         switch self {
         case .armQemuIOS:
-            return "ARMv6 (ePhone engine)"
+            return "ARMv6(ePhone引擎)"
         case .aarch64:
             return "ARM64"
         case .arm32:
@@ -149,21 +149,21 @@ enum PhoneBrand: String, Codable, CaseIterable, Identifiable {
     /// Platform line shown under the brand name.
     var platformLine: String {
         switch self {
-        case .quantumOS: return "QuantumOS 1.0"
-        case .iphone: return "iPhone OS 3.1.3"
+        case .quantumOS: return "量子OS 1.0"
+        case .iphone: return "iPhone OS 3.1.3."
         case .linux: return "Ubuntu Touch"
         case .xiaomi: return "HyperOS 2 GSI"
-        case .samsung: return "One UI 8 GSI"
+        case .samsung: return "One UI 8个GSI"
         case .huawei: return "OpenHarmony 7.0"
         case .amazon: return "Fire OS 8"
         case .oneplus: return "OxygenOS 16 GSI"
         case .palm: return "webOS"
-        case .oppo: return "ColorOS 16 GSI"
-        case .tecno: return "HiOS 15 GSI"
+        case .oppo: return "颜色 16 GSI"
+        case .tecno: return ". Hios 15 GSI."
         case .infinix: return "XOS 14 GSI"
-        case .alcatel: return "Firefox OS 1.3"
-        case .blackberry: return "BlackBerry 10"
-        case .android: return "Pixel / LineageOS 24"
+        case .alcatel: return "火狐OS 1.3"
+        case .blackberry: return "黑莓10号"
+        case .android: return "像素/LineageOS 24"
         case .windowsPhone: return "Windows 10 Mobile"
         }
     }
@@ -210,7 +210,7 @@ enum PhoneBrand: String, Codable, CaseIterable, Identifiable {
         case .aarch64:
             return nil
                 case .armQemuIOS:
-            return "The iPhone tile uses the S5LBox S5L8900 engine and does not need a QEMU core."
+            return "iPhone瓦采用S5LBox S5L8900引擎,不需要QEMU核心."
         case .arm32:
             return nil
         case .x86:
@@ -228,22 +228,22 @@ enum PhoneBrand: String, Codable, CaseIterable, Identifiable {
 
     var defaultPresetName: String {
         switch self {
-        case .quantumOS: return "Xubit / QuantumOS 1.0 (Built-in)"
-        case .iphone: return "iPhone 3G · iPhone OS 3.1.3 (7E18, S5LBox engine)"
-        case .android: return "Pixel / LineageOS 24 (QEMU VM)"
-        case .linux: return "Linux / Ubuntu Touch (x86-64 QEMU image)"
-        case .xiaomi: return "Redmi / HyperOS 2 GSI (one tap setup)"
-        case .samsung: return "Galaxy / One UI 8 GSI (one tap setup)"
-        case .huawei: return "Mate / OpenHarmony 7.0 (QEMU phone)"
-        case .amazon: return "Fire / Fire OS 8"
-        case .oneplus: return "OnePlus / OxygenOS 16 GSI (one tap setup)"
-        case .palm: return "Palm / LuneOS (webOS, x86-64 emulator)"
-        case .oppo: return "OPPO / ColorOS GSI (one tap setup)"
-        case .tecno: return "Tecno / HiOS GSI (one tap setup)"
-        case .infinix: return "Infinix / XOS GSI (one tap setup)"
-        case .alcatel: return "Alcatel One Touch Fire / Firefox OS"
-        case .blackberry: return "BlackBerry 10 Simulator (x86 VM)"
-        case .windowsPhone: return "Windows 10 Mobile 14393 (x86)"
+        case .quantumOS: return "Xubit / QuantumOS 1.0（内置）"
+        case .iphone: return "iPhone 3G → iPhone OS 3.1.3 (7E18, S5LBox 引擎) 互联网档案馆"
+        case .android: return "像素 / 线性 OS 24 (QEMUVM)"
+        case .linux: return "Linux / Ubuntu Touch (x86-64QEMU图像)"
+        case .xiaomi: return "Redmi / HyperOS 2 GSI (一键配置)"
+        case .samsung: return "Galaxy / 1 UI 8 GSI(一键配置)"
+        case .huawei: return "Mate / OpenHarmony 7.0 (QEMU手机)"
+        case .amazon: return "火灾/Fire OS8"
+        case .oneplus: return "OnePlus / OxygenOS 16 GSI(一键配置)"
+        case .palm: return "Palm / LuneOS (webOS, x86- 64 模拟器)"
+        case .oppo: return "OPPO / ColorOS GSI (一键配置)"
+        case .tecno: return "Tecno / HiOS GSI (一键配置)"
+        case .infinix: return "Infinix / XOS GSI (一键配置)"
+        case .alcatel: return "阿尔卡特一触火/火狐OS"
+        case .blackberry: return "BlackBerry 10 模拟器 (x86 VM)"
+        case .windowsPhone: return "Windows 10 移动式14393(x86)"
         }
     }
 
@@ -489,33 +489,33 @@ struct VirtualPhoneInstance: Identifiable, Codable, Equatable {
     var resourceSummary: String {
         let manifest = DeviceManifest.load(from: directoryURL)
         if manifest?.guestProfile == "plainfiles" {
-            return "plain files · no guest RAM"
+            return "普通文件 · 不使用客户机内存"
         }
         let effective = GuestResources.resolve(for: self, manifest: manifest).ramMB
         let ram: String
         if effective >= 1024 {
             let gb = Double(effective) / 1024.0
-            ram = gb == gb.rounded() ? String(format: "%.0f GB", gb) : String(format: "%.1f GB", gb)
+            ram = gb == gb.rounded() ? String(format: "%.0fGB", gb) : String(format: "%.1fGB", gb)
         } else {
             ram = "\(effective) MB"
         }
         let storage: String
         if manifest?.guestProfile == "quantumos" || brand == .quantumOS {
-            storage = "512 MB disk"
+            storage = "512MB磁盘"
         } else if manifest?.guestProfile == "openharmony" {
-            storage = "6 disks"
+            storage = "6个磁盘"
         } else if manifest?.guestProfile == "windows-x86" {
-            storage = "fixed VHD"
+            storage = "固定 VHD"
                 } else if manifest?.guestProfile == "x86-vm" {
-            storage = "VM disk"
+            storage = "VM 磁盘"
         } else if manifest?.guestProfile == "iphone3g" {
-            storage = "900 MB disk"
+            storage = "900MB磁盘"
         } else if manifest?.gsiDisk != nil {
-            storage = "base VM + GSI"
+            storage = "基准 VM + GSI"
         } else {
-            storage = "\(storageGB) GB"
+            storage = "\(storageGB)GB"
         }
-        return "\(ram) RAM · \(storage)"
+        return "\(ram)RAM→\(storage)"
     }
 }
 
@@ -557,10 +557,10 @@ enum FirmwareAvailability: String, Codable, CaseIterable, Hashable {
 
     var displayName: String {
         switch self {
-        case .freeHosted: return "Free image"
-        case .ownerDownload: return "Owner download"
-        case .outsideDownload: return "Outside source"
-        case .userImport: return "Bring your own"
+        case .freeHosted: return "自由镜像"
+        case .ownerDownload: return "官方下载"
+        case .outsideDownload: return "外部来源"
+        case .userImport: return "自备文件"
         }
     }
 
@@ -570,20 +570,20 @@ enum FirmwareAvailability: String, Codable, CaseIterable, Hashable {
         case .freeHosted: return "FREE"
         case .ownerDownload: return "OWNER"
         case .outsideDownload: return "OUTSIDE"
-        case .userImport: return "YOUR FILE"
+        case .userImport: return "你的文件"
         }
     }
 
     var defaultNote: String {
         switch self {
         case .freeHosted:
-            return "Hosted by ePhone under a free licence."
+            return "由ePhone凭免费许可证托管."
         case .ownerDownload:
-            return "Downloaded from the owner's server or linked page. Not mirrored by ePhone."
+            return "从所有者的服务器或链接页面下载. 没有被ePhone镜像."
         case .outsideDownload:
-            return "Downloaded from an outside archive, not from the owner. ePhone does not mirror the file."
+            return "从外部档案中下载,而不是从所有者那里下载. ePhone 不转存文件。"
         case .userImport:
-            return "Supplied by you. The file stays on this device; ePhone does not redistribute it."
+            return "由你供应。 文件留在此设备上; ePhone 不重新分配。"
         }
     }
 }
@@ -695,7 +695,7 @@ struct FirmwareCatalogItem: Identifiable, Codable, Hashable {
     /// Human readable size.
     var sizeText: String {
         if sizeMB >= 1024 {
-            return String(format: "%.1f GB", Double(sizeMB) / 1024.0)
+            return String(format: "%.1fGB", Double(sizeMB) / 1024.0)
         }
         return "\(sizeMB) MB"
     }
@@ -718,15 +718,15 @@ enum FirmwareCatalog {
     static let quantumOS = FirmwareCatalogItem(
         id: "quantumos-arm64",
         brand: .quantumOS,
-        title: "Xubit / QuantumOS 1.0 (Free phone)",
-        version: "QuantumOS 1.0 · ARM64",
+        title: "Xubit / QuantumOS 1.0（免费手机系统）",
+        version: "量子OS 1.0-ARM64",
         downloadURL: "https://github.com/ePhone-ios/ePhone/releases/download/quantumos-v2/QuantumOS-1.0-arm64.zip",
         archiveType: .zip,
         sizeMB: 16,
         qemuArgs: [],
         sha256: "67fc98ac3e963665481084ad8e074bb55eb32b4a27a7952be7b43a3646befd34",
         availability: .freeHosted,
-        availabilityNote: "Xubit's own free phone system, built in the ePhone repository with a custom kernel and the Quantum shell. GPL-3.0-or-later. QuantumOS boots its own kernel directly with no UEFI firmware, with built-in apps and a local store. Offline v1.",
+        availabilityNote: "subit自己的免费手机系统,在ePhone寄存器内建有自定义内核和量子壳. GPL-3.0-或-迟. 量子OS直接用没有UEFI固件的内核启动,内置应用软件和本地商店. 离线 v1.",
         shipsOwnDisks: true,
         // The ZIP unpacks to Image (about 33 MB), initrd.img (2 MB) and
         // system.img (512 MB), so the free-space check counts 546 MB.
@@ -749,15 +749,15 @@ enum FirmwareCatalog {
     static let linuxUbuntuTouch = FirmwareCatalogItem(
         id: ubuntuTouchID,
         brand: .linux,
-        title: "Linux / Ubuntu Touch (x86-64 QEMU image)",
-        version: "Ubuntu Touch (UBports) · x86-64 QEMU image",
+        title: "Linux / Ubuntu Touch (x86-64QEMU图像)",
+        version: "Ubuntu Touch( UBports) —— x86-64QEMU图像",
         downloadURL: ubuntuTouchRootfsURL,
         archiveType: .gz,
         sizeMB: ubuntuTouchSizeMB,
         qemuArgs: [],
         sha256: ubuntuTouchRootfsSHA256,
         availability: .freeHosted,
-        availabilityNote: "Ubuntu Touch (UBports) x86-64 QEMU image. One tap downloads ePhone's hosted compressed copy of UBports' mainline generic amd64 image (about 1.2 GB, SHA-256 checked), unpacks the 5 GB disk on the phone and sets it up on the x86 core with the PC machine, SeaBIOS, an IDE disk, USB input and an e1000 network card. Ubuntu Touch is free software and includes the OpenStore for apps.",
+        availabilityNote: "Ubuntu Touch (UBports) x86-64QEMU图像. 1个点击下载ePhone主机UBports主线通用AMd64图像的压缩拷贝(约1.2GB,SHA-256检查),将手机上的5个GB磁盘解锁,并用PC机,SeaBIOS,一台IDE磁盘,USB输入和一台e1000网络卡设置在x86核心上. Ubuntu Touch是免费软件,包括用于应用的OpenStore.",
         shipsOwnDisks: true,
         expandedSizeMB: ubuntuTouchExpandedMB,
         guestArchitecture: .x86
@@ -776,15 +776,15 @@ enum FirmwareCatalog {
     static let androidLineageVM = FirmwareCatalogItem(
         id: "android-lineage-qemu-arm64",
         brand: .android,
-        title: "Pixel / LineageOS 24 (QEMU VM)",
-        version: "LineageOS 24 · Android 17 · ARM64",
+        title: "像素 / 线性 OS 24 (QEMUVM)",
+        version: "LineageOS 24-Android 17-ARM64",
         downloadURL: lineageVMURL,
         archiveType: .zip,
         sizeMB: lineageVMSizeMB,
         qemuArgs: [],
         sha256: lineageVMSHA256,
         availability: .ownerDownload,
-        availabilityNote: "Built by the jqssun project from LineageOS. Downloaded from its GitHub release; ePhone does not mirror it. No Google apps.",
+        availabilityNote: "由LineageOS的jqssun项目建造. 从它的 GitHub 发布中下载; ePhone 不镜像它。 没有Google应用程序.",
         shipsOwnDisks: true,
         expandedSizeMB: lineageVMExpandedMB
     )
@@ -805,14 +805,14 @@ enum FirmwareCatalog {
     static let samsungOneUIGSI = FirmwareCatalogItem(
         id: oneUIGSIID,
         brand: .samsung,
-        title: "Galaxy / One UI 8 GSI (one tap setup)",
-        version: "One UI 8 · Android 16 · ARM64",
+        title: "Galaxy / 1 UI 8 GSI(一键配置)",
+        version: "One UI 8个Android 16个ARM64",
         downloadURL: oneUIGSIURL,
         archiveType: .zip,
         sizeMB: oneUIGSISizeMB,
         qemuArgs: [],
         availability: .outsideDownload,
-        availabilityNote: "An unofficial One UI 8 GSI port from Samsung Galaxy Z Flip 6 (F741B) firmware by Mystic GSI, from a community Internet Archive copy of the MysticGSI ZIP. ePhone links to it and does not host it; Samsung's firmware terms apply and no open licence is granted. One tap also downloads the free LineageOS 24 VM (1.07 GB) as the base and attaches the One UI image as the third disk. Setup needs about 17 GB free. In the LineageOS boot menu, set SELinux to Permissive and choose Boot GSI from /dev/block/vdc.",
+        availabilityNote: "一个非官方的UI 8 GSI端口来自三星Galaxy Z Flip 6(F741B)固件,由Mystic GSI提供,来自社区 互联网档案馆 ePhone链接到它而不提供托管;三星的固件条款适用,不授予开放许可证. 一次点击还下载了免费的LineageOS 24 VM(1.07GB)作为底盘,并附加了One UI图像作为第三盘. 设置需要约17GB免费. 在 LineageOS 启动菜单中,将 SELinux 设置为允许并选择/dev/block/vdc.的 Boot GSI",
         shipsOwnDisks: true,
         expandedSizeMB: oneUIGSIExpandedMB,
         md5: oneUIGSIMD5,
@@ -835,14 +835,14 @@ enum FirmwareCatalog {
     static let oneplusOxygenOSGSI = FirmwareCatalogItem(
         id: oxygenOSGSIID,
         brand: .oneplus,
-        title: "OnePlus / OxygenOS 16 GSI (one tap setup)",
-        version: "OxygenOS 16 · Android 16 · ARM64",
+        title: "OnePlus / OxygenOS 16 GSI(一键配置)",
+        version: "Android 16 — ARM64 化学反应",
         downloadURL: oxygenOSGSIURL,
         archiveType: .zip,
         sizeMB: oxygenOSGSISizeMB,
         qemuArgs: [],
         availability: .outsideDownload,
-        availabilityNote: "An unofficial OxygenOS 16 GSI port from OnePlus (OP595DL1) firmware by Mystic GSI, from the project's free SourceForge folder. ePhone checks the MD5 of the 5.0 GB ZIP (one 9.5 GB system.img inside). ePhone links to it and does not host it; OnePlus firmware terms apply and no open licence is granted. One tap also downloads the free LineageOS 24 VM (1.07 GB) as the base and attaches the OxygenOS image as the third disk. Setup needs about 20 GB free. In the LineageOS boot menu, set SELinux to Permissive and choose Boot GSI from /dev/block/vdc.",
+        availabilityNote: "一个来自OnePlus(OP595DL1)的非官方OxygenOS 16 GSI端口由Mystic GSI提供的固件,来自项目的免费SourceForge文件夹. ePhone检查5.0GBZIP(内部一个9.5GBsystem.img)的MD5. ePhone链接到它而不提供托管; OnePlus 固件条款适用,不授予开放许可证. 一次点击还下载了免费的LineageOS 24 VM(1.07GB)作为底盘,并将OxygenOS图像作为第三盘附加. 设置需要约20GB免费. 在 LineageOS 启动菜单中,将 SELinux 设定为允许并选择/dev/block/vdc.的 Boot GSI",
         shipsOwnDisks: true,
         expandedSizeMB: oxygenOSGSIExpandedMB,
         md5: oxygenOSGSIMD5,
@@ -862,14 +862,14 @@ enum FirmwareCatalog {
     static let xiaomiHyperOSGSI = FirmwareCatalogItem(
         id: hyperOSGSIID,
         brand: .xiaomi,
-        title: "Redmi / HyperOS 2 GSI (one tap setup)",
-        version: "HyperOS 2.0.3.0 · Android 15 · ARM64",
+        title: "Redmi / HyperOS 2 GSI (一键配置)",
+        version: "HyperOS 2.0.3.0 — Android 15 — ARM64",
         downloadURL: hyperOSGSIURL,
         archiveType: .raw,
         sizeMB: hyperOSGSISizeMB,
         qemuArgs: [],
         availability: .outsideDownload,
-        availabilityNote: "An unofficial HyperOS 2 GSI port from Xiaomi 12S Ultra firmware by beyondgsi, from a community Internet Archive item. ePhone links to it and does not host it; Xiaomi's firmware terms apply and no open licence is granted. One tap also downloads the free LineageOS 24 VM (1.07 GB) as the base and attaches the 6.1 GB raw image as the third disk. Setup needs about 11 GB free. In the LineageOS boot menu, set SELinux to Permissive and choose Boot GSI from /dev/block/vdc.",
+        availabilityNote: "一个非官方的HyperOS 2 GSI端口,来自Xiaomi 12S Ultra固件 by Bondigsi, 来自一个社区 互联网档案馆 ePhone链接到它而不提供托管;小米的固件条款适用,不授予开放许可证. 一次点击还下载了自由LineageOS 24 VM(1.07GB)作为底盘,并将6.1GB原始镜像作为第三盘. 设置需要约11GB免费. 在 LineageOS 启动菜单中,将 SELinux 设置为允许并选择/dev/block/vdc.的 Boot GSI",
         shipsOwnDisks: true,
         md5: hyperOSGSIMD5,
         basePresetID: "android-lineage-qemu-arm64",
@@ -891,14 +891,14 @@ enum FirmwareCatalog {
     static let oppoColorOSGSI = FirmwareCatalogItem(
         id: oppoColorOSID,
         brand: .oppo,
-        title: "OPPO / ColorOS GSI (one tap setup)",
-        version: "ColorOS 16 · Android 16 · ARM64",
+        title: "OPPO / ColorOS GSI (一键配置)",
+        version: "ColorOS 16 — Android 16 — ARM64",
         downloadURL: oppoColorOSURL,
         archiveType: .zip,
         sizeMB: oppoColorOSSizeMB,
         qemuArgs: [],
         availability: .outsideDownload,
-        availabilityNote: "An unofficial ColorOS 16 GSI port from OPPO/OnePlus ColorOS firmware (OP64DDL1) by Mystic GSI, from the project's free SourceForge folder. ePhone links to it and does not host it; the vendor's firmware terms apply and no open licence is granted. One tap also downloads the free LineageOS 24 VM (1.07 GB) as the base and attaches the ColorOS image as the third disk. Setup needs about 18 GB free. In the LineageOS boot menu, set SELinux to Permissive and choose Boot GSI from /dev/block/vdc.",
+        availabilityNote: "一个非正式的ColorOS 16 GSI端口来自OPPO/OnePlusColorOS固件(OP64DDL1),由Mystic GSI提供,来自项目的自由SourceForge文件夹. ePhone链接到它,而不提供托管;供应商的固件条件适用,不发给公开许可证。 一次点击还下载了免费的LineageOS 24 VM(1.07GB)作为底盘,并将ColorOS图像附加为第三盘. 设置需要约18GB免费. 在 LineageOS 启动菜单中,将 SELinux 设置为允许并选择/dev/block/vdc.的 Boot GSI",
         shipsOwnDisks: true,
         expandedSizeMB: oppoColorOSExpandedMB,
         md5: oppoColorOSMD5,
@@ -918,14 +918,14 @@ enum FirmwareCatalog {
     static let tecnoHiOSGSI = FirmwareCatalogItem(
         id: tecnoHiOSID,
         brand: .tecno,
-        title: "Tecno / HiOS GSI (one tap setup)",
-        version: "HiOS 15 · Android 15 · ARM64",
+        title: "Tecno / HiOS GSI (一键配置)",
+        version: "HiOS 15 Android 15 ARM64",
         downloadURL: tecnoHiOSURL,
         archiveType: .zip,
         sizeMB: tecnoHiOSSizeMB,
         qemuArgs: [],
         availability: .outsideDownload,
-        availabilityNote: "An unofficial HiOS 15 GSI port for TECNO phones (CM5, build 112074, December 2026) from the free community NOPSGSI project on SourceForge. ePhone links to it and does not host it; the vendor's firmware terms apply and no open licence is granted. One tap also downloads the free LineageOS 24 VM (1.07 GB) as the base and attaches the HiOS image as the third disk. Setup needs about 22 GB free. In the LineageOS boot menu, set SELinux to Permissive and choose Boot GSI from /dev/block/vdc.",
+        availabilityNote: "一个非正式的HiOS 15 GSI端口,用于TECHNO手机(CM5,构建112074,2026年12月),来自SourceForge上的免费社区NOPSGSI项目. ePhone链接到它,而不提供托管;供应商的固件条件适用,不发给公开许可证。 一次点击还下载了自由LineageOS 24 VM(1.07GB)作为底盘,并将HiOS图像作为第三盘附加. 设置需要约22GB免费. 在 LineageOS 启动菜单中,将 SELinux 设置为允许并选择/dev/block/vdc.的 Boot GSI",
         shipsOwnDisks: true,
         expandedSizeMB: tecnoHiOSExpandedMB,
         md5: tecnoHiOSMD5,
@@ -945,14 +945,14 @@ enum FirmwareCatalog {
     static let infinixXOSGSI = FirmwareCatalogItem(
         id: infinixXOSID,
         brand: .infinix,
-        title: "Infinix / XOS GSI (one tap setup)",
-        version: "XOS 14 · Android 14 · ARM64",
+        title: "Infinix / XOS GSI (一键配置)",
+        version: "XOS 14 机器人 14 ARM64",
         downloadURL: infinixXOSURL,
         archiveType: .zip,
         sizeMB: infinixXOSSizeMB,
         qemuArgs: [],
         availability: .outsideDownload,
-        availabilityNote: "An unofficial XOS 14 GSI port for Infinix phones (X6882, build 260116V1721, November 2026) from the free community NOPSGSI project on SourceForge. ePhone links to it and does not host it; the vendor's firmware terms apply and no open licence is granted. One tap also downloads the free LineageOS 24 VM (1.07 GB) as the base and attaches the XOS image as the third disk. Setup needs about 19 GB free. In the LineageOS boot menu, set SELinux to Permissive and choose Boot GSI from /dev/block/vdc.",
+        availabilityNote: "一个非官方的XOS 14 GSI端口用于Infinix手机(X6882,构建260116V1721,2026年11月),来自SourceForge上的免费社区NOPSGSI项目. ePhone链接到它,而不提供托管;供应商的固件条件适用,不发给公开许可证。 一盘还下载了自由LineageOS 24 VM(1.07GB)作为底盘,并将XOS图像作为第三盘附. 设置需要约19GB免费. 在 LineageOS 启动菜单中,将 SELinux 设置为允许并选择/dev/block/vdc.的 Boot GSI",
         shipsOwnDisks: true,
         expandedSizeMB: infinixXOSExpandedMB,
         md5: infinixXOSMD5,
@@ -973,15 +973,15 @@ enum FirmwareCatalog {
     static let palmLuneOS = FirmwareCatalogItem(
         id: palmLuneOSID,
         brand: .palm,
-        title: "Palm / LuneOS (webOS, x86-64 emulator)",
-        version: "webOS (LuneOS) · x86-64 emulator disk",
+        title: "Palm / LuneOS (webOS, x86- 64 模拟器)",
+        version: "WebOS (LuneOS) − x86- 64 模拟磁盘",
         downloadURL: palmLuneOSURL,
         archiveType: .zip,
         sizeMB: palmLuneOSSizeMB,
         qemuArgs: [],
         sha256: palmLuneOSSHA256,
         availability: .outsideDownload,
-        availabilityNote: "LuneOS (the community webOS build from webOS-ports) x86-64 emulator disk, from the project's GitHub release. ePhone checks the SHA-256 and unpacks the 1.6 GB VMDK disk from a 0.55 GB ZIP. The image is free software and nothing is locked. ePhone sets it up on the x86 core with the PC machine, SeaBIOS, an IDE disk, USB input and an e1000 network card, and gives it the virtio-gpu display because the image's own kernel drives it.",
+        availabilityNote: "LuneOS(社区webOS构建自WebOS-ports)x86-64模拟磁盘,来自该项目的GitHub发布. ePhone检查了SHA-256,从0.55GBZIP中解开1.6GBVMDK磁盘. 图像是自由软件,没有被锁定. ePhone在x86核心上设置了PC机,SeaBIOS,一个IDE磁盘,USB输入和e1000网络卡,并赋予它virtio-gpu显示,因为图像本身的内核驱动.",
         shipsOwnDisks: true,
         expandedSizeMB: palmLuneOSExpandedMB,
         guestArchitecture: .x86
@@ -997,14 +997,14 @@ enum FirmwareCatalog {
     static let alcatelFirefoxOS = FirmwareCatalogItem(
         id: alcatelFirefoxOSID,
         brand: .alcatel,
-        title: "Alcatel One Touch Fire / Firefox OS",
-        version: "Firefox OS 1.3 · ARM · stock firmware (hamachi)",
+        title: "阿尔卡特一触火/火狐OS",
+        version: "Firefox OS 1.3 • ARM 原厂固件(hamachi)",
         downloadURL: alcatelFirefoxOSURL,
         archiveType: .tarXz,
         sizeMB: alcatelFirefoxOSSizeMB,
         qemuArgs: [],
         availability: .outsideDownload,
-        availabilityNote: "The real Firefox OS 1.3 stock firmware for the Alcatel One Touch Fire (hamachi), from a community Internet Archive copy of the 2015 Venezuela stock ROM. ePhone checks the archive MD5, unpacks boot.img and system.img under firefoxos/, keeps the kernel and ramdisk from boot.img, the 188 MB system.img as the primary disk and a userdata.qcow2 data disk, and boots Firefox OS on the ARM engine (cortex-a15, 2 cores). The Guest RAM slider covers 512 MB to 4 GB (2 GB default). Mozilla discontinued Firefox OS and the vendor's firmware terms apply.",
+        availabilityNote: "真正的Firefox OS 1.3 阿尔卡特一触即发的原厂固件(hamachi),来自社区 互联网档案馆的存檔,存档日期2015 Venezuela stockROM. ePhone在firefoxos/下检查归档的MD5,解开boot.img和system.img,从boot.img,188MBsystem.img作为主磁盘和一个userdata.qcow2数据磁盘保存内核和Ramdisk,并在ARM引擎(cortex-a15,2核心)上启动Firefox OS. GuestRAM滑轮覆盖512MB至4GB(2GB默认). Mozilla停止Firefox OS,供应商的固件条款适用.",
         expandedSizeMB: 512,
         md5: alcatelFirefoxOSMD5,
         plainFolder: "firefoxos"
@@ -1027,14 +1027,14 @@ enum FirmwareCatalog {
     static let blackberry10Simulator = FirmwareCatalogItem(
         id: blackberry10ID,
         brand: .blackberry,
-        title: "BlackBerry / BlackBerry 10 Simulator (x86 VM)",
-        version: "BlackBerry 10.3.1 · simulator VM (x86)",
+        title: "BlackBerry / BlackBerry 10 模拟器(x86 VM)",
+        version: "BlackBerry 10.3.1 模拟器 VM(x86)",
         downloadURL: blackberry10URL,
         archiveType: .raw,
         sizeMB: blackberry10SizeMB,
         qemuArgs: [],
         availability: .outsideDownload,
-        availabilityNote: "BlackBerry's own BlackBerry 10 Device Simulator for Linux (BB10 10.3.1 build 2576, 2015), the real BlackBerry 10 OS image that BlackBerry released for app testing, from a community Internet Archive copy. ePhone checks the MD5, pulls the simulator ZIP out of the installer, unpacks the VMware VMDK disk under blackberry/ and deletes the 1.13 GB intermediate ZIP and the 1.16 GB installer. A simulator ZIP or .vmdk disk imported on the tile is set up the same way. ePhone sets it up on the x86 core with the PC machine, SeaBIOS, an IDE disk, USB input and an e1000 network card. The sparse disk starts at about 1.9 GB and can grow to its 8 GB virtual size as BlackBerry 10 writes, so keep free space for it. BlackBerry 10 is discontinued and the vendor's terms apply.",
+        availabilityNote: "BlackBerry自己的BlackBerry 10设备模拟器为Linux(BB10 10.3.1 build 2576, 2015),BlackBerry发布的用于应用测试的真实BlackBerry 10 OS图像,来自社区 互联网档案馆 ePhone检查MD5,将模拟器ZIP从安装器中拉出,在黑莓/下拆卸VMware VMDK磁盘,并删除1.13GB中间体ZIP和1.16GB安装器. 在卡片上导入的模拟器ZIP或.vmdk磁盘的设置方式相同. ePhone用PC机,SeaBIOS,一台IDE磁盘,USB输入和一台e1000网络卡在x86核心上设置. 稀疏的磁盘开始于约1.9GB,并且可以像BlackBerry 10所写的那样增长到其8GB的虚拟大小,因此保持其自由空间. BlackBerry 10停用,适用卖主条款.",
         shipsOwnDisks: true,
         expandedSizeMB: blackberry10ExpandedMB,
         guestArchitecture: .x86,
@@ -1053,15 +1053,15 @@ enum FirmwareCatalog {
     static let huaweiOpenHarmony = FirmwareCatalogItem(
         id: openHarmonyID,
         brand: .huawei,
-        title: "Mate / OpenHarmony 7.0 (QEMU phone)",
-        version: "OpenHarmony 7.0 · ARM64 · TCG",
+        title: "Mate / OpenHarmony 7.0 (QEMU手机)",
+        version: "OpenHarmony 7.0 • ARM64 • TCG",
         downloadURL: openHarmonyURL,
         archiveType: .tarGz,
         sizeMB: 1006,
         qemuArgs: [],
         sha256: openHarmonySHA256,
         availability: .ownerDownload,
-        availabilityNote: "OpenHarmony 7.0 arm64 phone image from the harmony-contrib/ohos-qemu release. ePhone checks the SHA-256 and sets up the upstream six-disk boot recipe with up to 4 cores, never more than the iPhone has. RAM can be set from 1 to 4 GB. The archive is 1.06 GB and needs about 5 GB free to unpack.",
+        availabilityNote: "OpenHarmony7.0 arm64 手机画面来自和谐-续集/ohos-qemu发布. ePhone检查了SHA-256,并设置了上游六盘的启动配方,配有最多4个芯片,从未超过iPhone.RAM可以设定为1-4GB. 档案为1.06GB,需要约5GB免费解包.",
         expandedSizeMB: 2900
     )
 
@@ -1083,15 +1083,15 @@ enum FirmwareCatalog {
     static let amazonFireOS = FirmwareCatalogItem(
         id: amazonFireOSID,
         brand: .amazon,
-        title: "Fire / Fire OS 8",
-        version: "Fire OS 8.3.3.8 · Fire HD 10 · ARM64",
+        title: "火灾/Fire OS8",
+        version: "OS 8.3.3.8-HD 10-ARM64火灾",
         downloadURL: amazonFireOSURL,
         archiveType: .raw,
         sizeMB: amazonFireOSSizeMB,
         qemuArgs: [],
         sha256: amazonFireOSSHA256,
         availability: .ownerDownload,
-        availabilityNote: "Amazon's own Fire OS 8.3.3.8 update for the Fire HD 10 (13th Gen), the real Fire OS block update (1.4 GB) from Amazon's update server. ePhone checks the SHA-256, unpacks boot.img, system.transfer.list and system.new.dat.br under fireos/, rebuilds the raw system.img on the phone, keeps the kernel and ramdisk from boot.img and boots Fire OS on the ARM engine (cortex-a57, 2 cores). The Guest RAM slider covers 512 MB to 4 GB (2 GB default). Setup needs about 7 GB free. Amazon's terms apply; ePhone does not host the file.",
+        availabilityNote: "亚马逊自己的Fire OS 8.3.3.3.8更新为Fire HD 10(13th Gen),真实的Fire OS块更新(1.4GB)来自亚马逊的更新服务器. ePhone检查SHA-256,解开boot.img,system.transform.list和system.new.dat.br在fireos/下,重建手机上的原生system.img,保留boot.img的内核和Ramdisk以及ARM引擎上的启动Fire OS(cortex-a57,2核心). GuestRAM滑轮覆盖512MB至4GB(2GB默认). 设置需要约7GB免费. 亚马逊条款适用;ePhone不托管文件.",
         shipsOwnDisks: true,
         expandedSizeMB: amazonFireOSExpandedMB,
         guestSystem: "Fire OS 8.3.3.8",
@@ -1111,15 +1111,15 @@ enum FirmwareCatalog {
     static let windowsPhoneX86 = FirmwareCatalogItem(
         id: windowsPhoneX86ID,
         brand: .windowsPhone,
-        title: "Windows 10 Mobile 14393 (x86)",
-        version: "Windows 10 Mobile 14393 · x86",
+        title: "Windows 10 移动式14393(x86)",
+        version: "Windows 10 移动式14393 − x86",
         downloadURL: windowsPhoneX86URL,
         archiveType: .zip,
         sizeMB: windowsPhoneX86SizeMB,
         qemuArgs: [],
         sha256: windowsPhoneX86SHA256,
         availability: .outsideDownload,
-        availabilityNote: "Microsoft's Windows 10 Mobile 14393 x86 emulator disk, from a community Internet Archive ZIP. ePhone links to it and does not host it. The ZIP is about 2.2 GB and holds a 2.9 GB VHD; setup needs about 6 GB free. It boots on the x86 core to the Windows 10 Mobile Start screen.",
+        availabilityNote: "微软的Windows 10 Mobile 14393 x86模拟器磁盘,来自一个社区 互联网档案馆 ePhone链接到它而不提供托管. ZIP大约为2.2GB,并持有2.9GBVHD;设置需要约6GB免费. 它在x86核心上启动到Windows 10 Mobile Start屏幕.",
         shipsOwnDisks: true,
         expandedSizeMB: windowsPhoneX86ExpandedMB,
         guestArchitecture: .x86
@@ -1200,9 +1200,9 @@ enum InstallFit: Equatable {
         case .unknown:
             return nil
         case .fits(let freeBytes):
-            return "Fits · \(Self.bytes(freeBytes)) free"
+            return "\(Self.bytes(freeBytes))免费"
         case .short(let missingBytes):
-            return "Needs \(Self.bytes(missingBytes)) more"
+            return "还需要\(Self.bytes(missingBytes))"
         }
     }
 

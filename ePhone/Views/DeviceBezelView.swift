@@ -141,7 +141,7 @@ struct DeviceBezelView<Screen: View>: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
         } else if brand == .windowsPhone {
             HStack {
-                Text("windows phone")
+                Text("Windows Phone")
                     .font(.system(size: 9, weight: .semibold, design: .rounded))
                     .foregroundColor(.white.opacity(0.35))
                 Spacer()
@@ -430,14 +430,14 @@ struct EmulatorHUDPill: View {
 
                 if engine.isHUDVisible {
                     metric(value: String(format: "%.0f", engine.fps), label: "FPS")
-                    metric(value: SystemMetrics.memoryText(engine.ramUsageMB), label: "APP RAM")
+                    metric(value: SystemMetrics.memoryText(engine.ramUsageMB), label: "APPRAM.")
                     jitBadge
 
                     Rectangle()
                         .fill(Color.white.opacity(0.18))
                         .frame(width: 1, height: 18)
 
-                    iconButton("power", help: "Power off", tint: Color.red.opacity(0.9)) {
+                    iconButton("power", help: "关机", tint: Color.red.opacity(0.9)) {
                         engine.powerOff()
                     }
                 }

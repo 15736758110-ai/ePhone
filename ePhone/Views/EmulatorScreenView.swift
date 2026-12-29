@@ -81,7 +81,7 @@ struct EmulatorScreenView: View {
                 }
             }
         }
-        .alert("System image", isPresented: $showGSIAlert) {
+        .alert("系统镜像", isPresented: $showGSIAlert) {
             Button("OK", role: .cancel) { }
         } message: {
             Text(gsiAlertText)
@@ -155,28 +155,28 @@ struct EmulatorScreenView: View {
 
             Menu {
                 Button(action: { activeSheet = .bootLog }) {
-                    Label("Boot Log", systemImage: "text.alignleft")
+                    Label("启动日志", systemImage: "text.alignleft")
                 }
                 if brand.isAndroidFamily && engine.manifest.usesAndroidVM {
                     let gsiLocked = isImportingGSI || ephone_qemu_is_running() == 1
                     Button(action: { activeSheet = .gsiPicker }) {
-                        Label(hasGSI ? "Replace System Image (GSI)" : "Add System Image (GSI)",
+                        Label(hasGSI ? "替换系统镜像( GSI)" : "添加系统镜像( GSI)",
                               systemImage: "internaldrive")
                     }
                     .disabled(gsiLocked)
                     Button(action: { activeSheet = .gsiURL }) {
-                        Label("Add System Image from URL", systemImage: "link")
+                        Label("从URL添加系统镜像", systemImage: "link")
                     }
                     .disabled(gsiLocked)
                     Button(action: { openSourcePage(RealSystemsCatalog.hyperOSGSIPage) }) {
-                        Label("Open HyperOS 3 GSI page", systemImage: "sparkles")
+                        Label("打开 HyperOS 3 GSI 页面", systemImage: "sparkles")
                     }
                     Button(action: { openSourcePage(RealSystemsCatalog.oneUIGSIPage) }) {
-                        Label("Open One UI GSI page", systemImage: "square.stack.3d.up.fill")
+                        Label("打开一个 UI GSI 页面", systemImage: "square.stack.3d.up.fill")
                     }
                 }
                 Button(action: { activeSheet = .jit }) {
-                    Label("JIT Details", systemImage: "bolt.horizontal")
+                    Label("JIT 详情", systemImage: "bolt.horizontal")
                 }
                 Divider()
                 Button(action: { restart() }) {
@@ -184,7 +184,7 @@ struct EmulatorScreenView: View {
                 }
                 .disabled(isImportingGSI)
                 Button(role: .destructive, action: { engine.powerOff() }) {
-                    Label("Power Off", systemImage: "power")
+                    Label("关机", systemImage: "power")
                 }
             } label: {
                 Image(systemName: "ellipsis")
@@ -220,10 +220,10 @@ struct EmulatorScreenView: View {
 
             if isImportingGSI {
                 HStack(spacing: 10) {
-                    Text("Adding the system image. Keep ePhone open.")
+                    Text("添加系统镜像。 保持ePhone的开放.")
                         .font(.system(size: 10, weight: .bold, design: .rounded))
                         .foregroundColor(.white)
-                    Button("Cancel") { gsiDownload.cancel() }
+                    Button("取消") { gsiDownload.cancel() }
                         .font(.system(size: 10, weight: .bold, design: .rounded))
                         .foregroundColor(.orange)
                         .buttonStyle(PlainButtonStyle())
@@ -242,8 +242,8 @@ struct EmulatorScreenView: View {
         let resources = GuestResources.resolve(for: engine.instance)
         return HStack(spacing: 8) {
             infoChip(icon: "memorychip", text: ramLabel(resources.ramMB))
-            infoChip(icon: "internaldrive", text: engine.isQuantumOS ? "512 MB disk" : (engine.isOpenHarmony ? "6 disks" : (engine.isWindowsX86 ? "fixed VHD" : (engine.isX86VM ? "VM disk" : "\(engine.instance.storageGB) GB"))))
-            infoChip(icon: "cpu", text: (hasGSI || engine.isOpenHarmony) ? "\(resources.cpuCount) cores" : engine.guestArchitecture.displayName)
+            infoChip(icon: "internaldrive", text: engine.isQuantumOS ? "512MB磁盘" : (engine.isOpenHarmony ? "6个磁盘" : (engine.isWindowsX86 ? "固定 VHD" : (engine.isX86VM ? "VM 磁盘" : "\(engine.instance.storageGB)GB"))))
+            infoChip(icon: "cpu", text: (hasGSI || engine.isOpenHarmony) ? "\(resources.cpuCount)核心设备" : engine.guestArchitecture.displayName)
             Spacer(minLength: 4)
 
             // A failed state can still own a live QEMU machine (for example
@@ -252,7 +252,7 @@ struct EmulatorScreenView: View {
             let coreRunning = engine.state.isActive || ephone_qemu_is_running() == 1
             if coreRunning {
                 Button(action: { engine.powerOff() }) {
-                    Label("Power Off", systemImage: "power")
+                    Label("关机", systemImage: "power")
                         .font(.system(size: 12, weight: .bold, design: .rounded))
                         .foregroundColor(.white)
                         .padding(.horizontal, 14)
@@ -283,7 +283,7 @@ struct EmulatorScreenView: View {
                 Image(systemName: "exclamationmark.triangle.fill")
                     .font(.system(size: 13, weight: .bold))
                     .foregroundColor(.orange)
-                Text("Boot stopped")
+                Text("已停止启动")
                     .font(.system(size: 14, weight: .heavy, design: .rounded))
                     .foregroundColor(.white)
                 Spacer()
@@ -301,9 +301,9 @@ struct EmulatorScreenView: View {
             }
             HStack(spacing: 8) {
                 if engine.instance.brand.hasShippedCore {
-                    failureButton("Core setup", tint: .orange) { activeSheet = .core }
+                    failureButton("核心设置", tint: .orange) { activeSheet = .core }
                 }
-                failureButton("JIT status", tint: .white.opacity(0.8)) { activeSheet = .jit }
+                failureButton("JIT 状态", tint: .white.opacity(0.8)) { activeSheet = .jit }
                 failureButton("Log", tint: .white.opacity(0.8)) { activeSheet = .bootLog }
             }
         }
@@ -393,7 +393,7 @@ struct EmulatorScreenView: View {
     private func importGSI(_ url: URL) {
         guard !isImportingGSI else { return }
         guard !engine.state.isActive, ephone_qemu_is_running() != 1 else {
-            gsiAlertText = "Power off the phone first. Then add the system image."
+            gsiAlertText = "先关机 然后添加系统镜像."
             showGSIAlert = true
             return
         }
@@ -425,7 +425,7 @@ struct EmulatorScreenView: View {
     }
 
     /// Message shown when the user cancels a GSI download or local import.
-    private static let gsiCancelledMessage = "The system image import was cancelled. The phone was not changed."
+    private static let gsiCancelledMessage = "系统镜像导入被取消。 手机没有换。"
 
     /// One end for both import paths: close the busy state and show the result.
     private func finishGSI(_ error: String?) {
@@ -446,7 +446,7 @@ struct EmulatorScreenView: View {
     private func downloadAndImportGSI(_ link: String) {
         guard !isImportingGSI else { return }
         guard !engine.state.isActive, ephone_qemu_is_running() != 1 else {
-            gsiAlertText = "Power off the phone first. Then add the system image."
+            gsiAlertText = "先关机 然后添加系统镜像."
             showGSIAlert = true
             return
         }
@@ -454,7 +454,7 @@ struct EmulatorScreenView: View {
         // App Transport Security blocks plain http, so only https links work.
         guard let url = URL(string: trimmed),
               let scheme = url.scheme?.lowercased(), scheme == "https" else {
-            gsiAlertText = "Paste a full https link to a GSI file."
+            gsiAlertText = "粘贴 GSI 文件的完整 https 链接。"
             showGSIAlert = true
             return
         }
@@ -522,7 +522,7 @@ struct EmulatorScreenView: View {
                 try? FileManager.default.removeItem(at: destination)
                 failure = finalSpaceMessage ?? error.localizedDescription
             case .none:
-                failure = "The download did not start."
+                failure = "下载未启动。"
             }
             if !succeeded && gsiDownload.isCancelled {
                 failure = Self.gsiCancelledMessage
@@ -534,7 +534,7 @@ struct EmulatorScreenView: View {
 
     private var gsiReadyMessage: String {
         let resolved = GuestResources.resolve(for: engine.instance)
-        return "The GSI is on the third disk. Tap Boot. In the LineageOS boot menu, open Settings and set SELinux to Permissive. Then open Advanced options and choose Boot GSI from /dev/block/vdc. This boot uses \(resolved.ramMB) MB of RAM and \(resolved.cpuCount) core\(resolved.cpuCount == 1 ? "" : "s"). You can change the RAM in Settings (RAM tuning). ePhone uses the interpreter core when JIT is off, so it can be slow or stop."
+        return "GSI在第三盘. 点击“启动”. 在 LineageOS 启动菜单中,打开设置并设置 SELinux 到 Permissive. 然后打开高级选项并从/dev/block/vdc.中选择 Boot GSI 这种启动使用\(resolved.ramMB)MB的RAM和\(resolved.cpuCount)核心\(resolved.cpuCount == 1 ? "" : "s"). 您可以在设置中更改RAM(内存调优). ePhone在JIT 关闭时使用解释器核心,因此可以慢或停机."
     }
 }
 
@@ -583,7 +583,7 @@ private struct GSIURLSheet: View {
             ZStack {
                 Color(hex: "07090C").ignoresSafeArea()
                 VStack(alignment: .leading, spacing: 12) {
-                    Text("Paste a direct https link to a raw ARM64 GSI. The link must point at a file, not a page. Power off the phone before you add it.")
+                    Text("粘贴一个直接的 https 链接到原始 ARM64 GSI。 链接必须指向文件,而不是页面. 在你加电之前先切断手机")
                         .font(.system(size: 12, weight: .medium, design: .rounded))
                         .foregroundColor(.white.opacity(0.65))
                         .fixedSize(horizontal: false, vertical: true)
@@ -598,7 +598,7 @@ private struct GSIURLSheet: View {
                             RoundedRectangle(cornerRadius: 12, style: .continuous)
                                 .fill(Color.white.opacity(0.06))
                         )
-                    Text("ePhone downloads the file, unpacks .xz or .zip, and attaches the image as the third disk. .img, .img.xz and .zip are accepted.")
+                    Text("ePhone下载文件,解包.xz或.zip,并附图作为第三盘. .img,.img.xz和.zip被接受.")
                         .font(.system(size: 10, weight: .medium, design: .rounded))
                         .foregroundColor(.white.opacity(0.4))
                         .fixedSize(horizontal: false, vertical: true)
@@ -606,7 +606,7 @@ private struct GSIURLSheet: View {
                     Button(action: {
                         onDownload(trimmedLink)
                     }) {
-                        Text("Download and add")
+                        Text("下载并添加")
                             .font(.system(size: 13, weight: .bold, design: .rounded))
                             .foregroundColor(.black)
                             .frame(maxWidth: .infinity)
@@ -618,11 +618,11 @@ private struct GSIURLSheet: View {
                 }
                 .padding(18)
             }
-            .navigationTitle("System image URL")
+            .navigationTitle("系统镜像URL")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarLeading) {
-                    Button("Cancel") { presentationMode.wrappedValue.dismiss() }
+                    Button("取消") { presentationMode.wrappedValue.dismiss() }
                 }
             }
         }
@@ -658,7 +658,7 @@ struct BootLogSheet: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 6) {
                         if engine.logLines.isEmpty {
-                            Text("No log lines yet.")
+                            Text("还没有日志")
                                 .font(.system(size: 12, design: .monospaced))
                                 .foregroundColor(.white.opacity(0.4))
                         } else {
@@ -674,11 +674,11 @@ struct BootLogSheet: View {
                     .padding(16)
                 }
             }
-            .navigationTitle("Boot Log")
+            .navigationTitle("启动日志")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarLeading) {
-                    Button("Done") { presentationMode.wrappedValue.dismiss() }
+                    Button("完成") { presentationMode.wrappedValue.dismiss() }
                 }
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button("Copy") {

@@ -32,33 +32,33 @@ struct IPhoneSetupView: View {
         NavigationView {
             List {
                 Section {
-                    setupRow("Model", "iPhone 3G")
-                    setupRow("System", "iPhone OS 3.1.3 (7E18)")
-                    setupRow("Engine", "S5LBox S5L8900")
-                    setupRow("Guest RAM", "128 MB (fixed)")
-                    setupRow("CPU", "1 core")
-                    setupRow("Firmware", "About 239 MB from Apple")
-                    setupRow("Storage", "About 900 MB after setup")
+                    setupRow("型号", "iPhone 3G 手机")
+                    setupRow("System", "iPhone OS 3.1.3(7E18)")
+                    setupRow("引擎", "S5LBox S5L8900.")
+                    setupRow("客户机内存", "128MB(固定)")
+                    setupRow("CPU", "1个核心")
+                    setupRow("Firmware", "来自苹果的约239MB")
+                    setupRow("存储空间", "设置后约900MB")
                     if !installer.isBusy, installer.phase != .finished {
                         let fit = InstallFit.check(brand: .iphone, freeBytes: freeBytes)
                         if let text = fit.text {
-                            setupRow("This iPhone", text, valueColor: fitColor(fit))
+                            setupRow("本机 iPhone", text, valueColor: fitColor(fit))
                         }
                     }
                 } header: {
-                    Text("iPhone 3G")
+                    Text("iPhone 3G 手机")
                 } footer: {
-                    Text("Apple firmware is not included. ePhone downloads the iPhone 3G firmware directly from Apple, or you can import an iPhone 3G 3.1.3 IPSW you already have. Setup needs about 1.5 GB free while it works.")
+                    Text("苹果固件不包括在内. ePhone直接从苹果公司下载iPhone 3G固件,或者可以导入已经拥有的iPhone 3G 3.1.3 IPSW. 设置在工作时需要约1.5GB免费.")
                 }
 
                 Section("Name") {
-                    TextField("iPhone 3G 1", text: $name)
+                    TextField("iPhone 3G 1 手机", text: $name)
                         .disabled(installer.isBusy)
                 }
 
                 Section {
                     Button(action: { startInstall() }) {
-                        Label("Download iPhone OS 3.1.3", systemImage: "arrow.down.circle.fill")
+                        Label("下载 iPhone OS 3.1.3", systemImage: "arrow.down.circle.fill")
                             .frame(maxWidth: .infinity, alignment: .leading)
                     }
                     .buttonStyle(.borderedProminent)
@@ -66,7 +66,7 @@ struct IPhoneSetupView: View {
                     .disabled(installer.isBusy || installer.phase == .finished)
 
                     Button(action: { showPicker = true }) {
-                        Label("Import IPSW…", systemImage: "square.and.arrow.down")
+                        Label("导入 IPSW...", systemImage: "square.and.arrow.down")
                             .frame(maxWidth: .infinity, alignment: .leading)
                     }
                     .buttonStyle(.bordered)
@@ -74,7 +74,7 @@ struct IPhoneSetupView: View {
                 } header: {
                     Text("Firmware")
                 } footer: {
-                    Text("Your phone stays in the Library after setup. The first boot takes a few minutes: the Apple logo appears first, then the lock screen.")
+                    Text("您的手机在设置后留在图书馆。 第一个启动需要几分钟:苹果标志先出现,然后是锁屏.")
                 }
 
                 if installer.isBusy {
@@ -95,14 +95,14 @@ struct IPhoneSetupView: View {
                             Button(role: .destructive) {
                                 installer.cancel()
                             } label: {
-                                Label("Cancel setup", systemImage: "xmark.circle")
+                                Label("取消配置", systemImage: "xmark.circle")
                             }
                         }
                         .padding(.vertical, 4)
                     } header: {
-                        Text(installer.phase == .preparing ? "Preparing the disk" : "Working")
+                        Text(installer.phase == .preparing ? "准备磁盘" : "Working")
                     } footer: {
-                        Text("Keep ePhone open while iPhone OS is downloaded and unpacked.")
+                        Text("在iPhone OS下载和解包时保持ePhone打开.")
                     }
                 }
 
@@ -115,20 +115,20 @@ struct IPhoneSetupView: View {
                         if saveError != nil, let instance = installer.createdInstance,
                            savedInstanceID != instance.id {
                             Button(action: { attemptSaveIPhone(instance) }) {
-                                Label("Save the phone again", systemImage: "arrow.clockwise")
+                                Label("再省下手机", systemImage: "arrow.clockwise")
                             }
                         }
                     } header: {
-                        Text("Setup stopped")
+                        Text("配置已停止")
                     }
                 }
             }
             .listStyle(.insetGrouped)
-            .navigationTitle("iPhone 3G")
+            .navigationTitle("iPhone 3G 手机")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarLeading) {
-                    Button(installer.isBusy ? "Stop" : "Cancel") {
+                    Button(installer.isBusy ? "Stop" : "取消") {
                         if installer.isBusy {
                             installer.cancel()
                         }
@@ -144,7 +144,7 @@ struct IPhoneSetupView: View {
             freeBytes = AppPaths.freeSpaceBytes()
             guard !didPrepare else { return }
             didPrepare = true
-            name = store.uniqueName(for: "iPhone 3G 1")
+            name = store.uniqueName(for: "iPhone 3G 1 手机")
         }
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
             freeBytes = AppPaths.freeSpaceBytes()
@@ -184,7 +184,7 @@ struct IPhoneSetupView: View {
             finishIPhoneSave(instance)
             return
         }
-        saveError = writeError ?? "The phone could not be saved. Free some space and try again."
+        saveError = writeError ?? "手机无法保存。 腾出点空间再试一次"
     }
 
     /// Ends a saved setup: closes the screen once the library is refreshed.
@@ -204,7 +204,7 @@ struct IPhoneSetupView: View {
     /// "iPhone 3G 1" and gets a number when that name is already taken.
     private func startInstall(localIPSW: URL? = nil) {
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        let finalName = store.uniqueName(for: trimmed.isEmpty ? "iPhone 3G 1" : trimmed)
+        let finalName = store.uniqueName(for: trimmed.isEmpty ? "iPhone 3G 1 手机" : trimmed)
         saveError = nil
         installer.start(name: finalName, localIPSW: localIPSW)
     }
@@ -309,7 +309,7 @@ struct IPhoneScreenView: View {
                     Circle()
                         .fill(stateColor)
                         .frame(width: 6, height: 6)
-                    Text("iPhone OS 3.1.3 · \(engine.state.label)")
+                    Text("iPhone OS 3.1.3 →\(engine.state.label)")
                         .font(.system(size: 10, weight: .semibold, design: .rounded))
                         .foregroundColor(.white.opacity(0.55))
                         .lineLimit(1)
@@ -326,7 +326,7 @@ struct IPhoneScreenView: View {
                     .background(Circle().fill(Color.white.opacity(0.08)))
             }
             .buttonStyle(PlainButtonStyle())
-            .accessibilityLabel("Console log")
+            .accessibilityLabel("控制台日志")
         }
         .padding(.horizontal, 4)
         .padding(.top, 4)
@@ -342,7 +342,7 @@ struct IPhoneScreenView: View {
     }
 
     private var bootTitle: String {
-        if case .failed = engine.state { return "Try Again" }
+        if case .failed = engine.state { return "重试" }
         return "Boot"
     }
 
@@ -357,14 +357,14 @@ struct IPhoneScreenView: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.horizontal, 8)
         } else if engine.state == .starting || (engine.state == .running && !engine.hasFrame) {
-            Text("Booting iPhone OS. The first boot takes a few minutes; keep this screen open.")
+            Text("启动 iPhone OS. 第一个启动需要几分钟;保持这个屏幕打开.")
                 .font(.caption2)
                 .foregroundColor(.white.opacity(0.5))
                 .multilineTextAlignment(.center)
                 .lineLimit(2)
                 .padding(.horizontal, 8)
         } else if engine.state == .running {
-            Text("Slide to unlock once the lock screen appears. Press Power or Home to wake the phone after it sleeps.")
+            Text("锁屏出现后滑动解锁。 电源或家 在手机睡觉后叫醒。")
                 .font(.caption2)
                 .foregroundColor(.white.opacity(0.45))
                 .multilineTextAlignment(.center)
@@ -377,8 +377,8 @@ struct IPhoneScreenView: View {
         HStack(spacing: 10) {
             hardwareButton("Home", symbol: "house", button: S5L_IPHONE_BUTTON_HOME)
             hardwareButton("Power", symbol: "power", button: S5L_IPHONE_BUTTON_POWER)
-            hardwareButton("Volume down", symbol: "speaker.minus", button: S5L_IPHONE_BUTTON_VOLUME_DOWN)
-            hardwareButton("Volume up", symbol: "speaker.plus", button: S5L_IPHONE_BUTTON_VOLUME_UP)
+            hardwareButton("调低音量", symbol: "speaker.minus", button: S5L_IPHONE_BUTTON_VOLUME_DOWN)
+            hardwareButton("调高音量", symbol: "speaker.plus", button: S5L_IPHONE_BUTTON_VOLUME_UP)
             hardwareButton("Silent", symbol: "bell.slash", button: S5L_IPHONE_BUTTON_RINGER_SILENT)
         }
         .padding(.top, 2)
@@ -399,14 +399,14 @@ struct IPhoneScreenView: View {
             }
         }
         .buttonStyle(PlainButtonStyle())
-        .accessibilityLabel("\(label) button")
+        .accessibilityLabel("\(label)按钮")
     }
 
     private var powerRow: some View {
         HStack(spacing: 8) {
             if engine.state.isActive {
                 Button(action: { engine.powerOff() }) {
-                    Label("Power Off", systemImage: "stop.fill")
+                    Label("关机", systemImage: "stop.fill")
                         .font(.system(size: 12, weight: .bold, design: .rounded))
                         .foregroundColor(.white)
                         .frame(maxWidth: .infinity)
@@ -443,7 +443,7 @@ struct IPhoneScreenView: View {
         NavigationView {
             ScrollView {
                 let text = engine.consoleText
-                Text(text.isEmpty ? "The guest console is empty." : String(text.suffix(16000)))
+                Text(text.isEmpty ? "客台为空." : String(text.suffix(16000)))
                     .font(.system(size: 10, design: .monospaced))
                     .foregroundColor(.white.opacity(0.75))
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -451,11 +451,11 @@ struct IPhoneScreenView: View {
                     .textSelection(.enabled)
             }
             .background(Color(hex: "07090C").ignoresSafeArea())
-            .navigationTitle("iPhone console")
+            .navigationTitle("iPhone 控制台")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
-                    Button("Done") { showLog = false }
+                    Button("完成") { showLog = false }
                 }
             }
         }
@@ -503,7 +503,7 @@ private final class IPhoneScreenUIView: UIView {
     }
 
     required init?(coder: NSCoder) {
-        fatalError("init(coder:) is not used")
+        fatalError("init( 编码器 :) 未使用")
     }
 
     override func didMoveToWindow() {

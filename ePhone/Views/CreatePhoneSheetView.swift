@@ -39,11 +39,11 @@ struct CreatePhoneSheetView: View {
                     .padding(.bottom, 20)
                 }
             }
-            .navigationTitle("New ePhone")
+            .navigationTitle("新建ePhone")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarLeading) {
-                    Button("Cancel") { presentationMode.wrappedValue.dismiss() }
+                    Button("取消") { presentationMode.wrappedValue.dismiss() }
                 }
             }
         }
@@ -100,7 +100,7 @@ struct CreatePhoneSheetView: View {
                     brandTile(brand: brand)
                 }
             }
-            Text("Tap a tile to set up its phone. Fit badges use the free space on this iPhone now.")
+            Text("打个卡片来装手机 合适的徽章现在使用这个iPhone上的空闲空间.")
                 .font(.system(size: 9, weight: .medium, design: .rounded))
                 .foregroundColor(.white.opacity(0.4))
 
@@ -115,10 +115,10 @@ struct CreatePhoneSheetView: View {
                             .foregroundColor(.cyan.opacity(0.85))
                     }
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("Image rules")
+                        Text("镜像规则")
                             .font(.system(size: 11, weight: .bold, design: .rounded))
                             .foregroundColor(.white.opacity(0.9))
-                        Text("What ePhone can host, link, or read from your device.")
+                        Text("ePhone可以主机,链接,或从设备读取.")
                             .font(.system(size: 9, weight: .medium, design: .rounded))
                             .foregroundColor(.white.opacity(0.45))
                             .lineLimit(2)
@@ -152,10 +152,10 @@ struct CreatePhoneSheetView: View {
                             .foregroundColor(.orange.opacity(0.85))
                     }
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("Real systems")
+                        Text("实际系统")
                             .font(.system(size: 11, weight: .bold, design: .rounded))
                             .foregroundColor(.white.opacity(0.9))
-                        Text("Where One UI, HyperOS, Fire OS, HarmonyOS and Windows Phone live.")
+                        Text("One UI,HyperOS,Fire OS,HarmonyOS和Windows Phone的直播地点.")
                             .font(.system(size: 9, weight: .medium, design: .rounded))
                             .foregroundColor(.white.opacity(0.45))
                             .lineLimit(2)
@@ -201,7 +201,7 @@ struct CreatePhoneSheetView: View {
                         .font(.system(size: 12, weight: .bold, design: .rounded))
                         .foregroundColor(.white)
                         .lineLimit(1)
-                    Text(isAvailable ? brand.platformLine : "Core not in this build")
+                    Text(isAvailable ? brand.platformLine : "核心不在这栋楼里")
                         .font(.system(size: 8, weight: .medium, design: .rounded))
                         .foregroundColor(isAvailable ? .white.opacity(0.4) : .orange.opacity(0.85))
                         .lineLimit(1)

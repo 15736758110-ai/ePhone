@@ -34,12 +34,12 @@ struct JITStatusSheet: View {
     /// Name and build type of the core the bridge currently holds.
     private static func loadedCoreSummary() -> (text: String, isJIT: Bool) {
         guard ephone_qemu_core_available() == 1 else {
-            return ("Core in the app. Boot loads it automatically.", false)
+            return ("核心已内置在 App 中，启动时自动加载。", false)
         }
         let path = String(cString: ephone_qemu_core_path())
-        let name = path.isEmpty ? "QEMU core" : (path as NSString).lastPathComponent
+        let name = path.isEmpty ? "QEMU 核心" : (path as NSString).lastPathComponent
         let isJIT = ephone_qemu_interpreter_core() != 1
-        return ("Loaded: \(name) (\(isJIT ? "JIT build" : "interpreter build"))", isJIT)
+        return ("已加载：\(name)（\(isJIT ? "JIT build" : "interpreter build")）", isJIT)
     }
 
     var body: some View {
@@ -51,7 +51,7 @@ struct JITStatusSheet: View {
                         header
                         statusRows
                         if !status.signing.hasProvisioningProfile {
-                            Text("This ad-hoc build has no provisioning profile. Re-sign with AltStore, SideStore, Sideloadly, Feather or Scarlet, install, then tap Check again.")
+                            Text("此临时构建不包含描述文件。请使用 AltStore、SideStore、Sideloadly、Feather 或 Scarlet 重签并安装，然后点击“重新检查”。")
                                 .font(.system(size: 10, weight: .medium, design: .rounded))
                                 .foregroundColor(.orange.opacity(0.85))
                                 .fixedSize(horizontal: false, vertical: true)
@@ -69,11 +69,11 @@ struct JITStatusSheet: View {
                     .padding(20)
                 }
             }
-            .navigationTitle("JIT & Signing")
+            .navigationTitle("JIT 与签名")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
-                    Button("Done") { presentationMode.wrappedValue.dismiss() }
+                    Button("完成") { presentationMode.wrappedValue.dismiss() }
                 }
             }
         }
@@ -109,23 +109,23 @@ struct JITStatusSheet: View {
 
     private var statusRows: some View {
         VStack(spacing: 0) {
-            row("Debugger attached", value: status.isDebugged ? "Yes" : "No",
+            row("调试器已附加", value: status.isDebugged ? "是" : "否",
                 color: status.isDebugged ? .green : .white.opacity(0.45))
             divider
-            row("JIT core in this build", value: status.hasJITCore ? "Yes" : "No",
+            row("此构建包含 JIT 核心", value: status.hasJITCore ? "是" : "否",
                 color: status.hasJITCore ? .green : .white.opacity(0.45))
             divider
-            row("Executable memory writable",
-                value: status.hasJitRegion ? "Ready for this session" : (status.hasExecutableMemory ? "Yes" : (status.usesStikDebugGrant ? "Not granted yet — tap Enable JIT in StikDebug, then Boot" : "No")),
+            row("可执行内存可写",
+                value: status.hasJitRegion ? "本次会话已就绪" : (status.hasExecutableMemory ? "是" : (status.usesStikDebugGrant ? "尚未授权 — 请在 StikDebug 中点击“启用 JIT”，然后启动" : "否")),
                 color: (status.hasJitRegion || status.hasExecutableMemory) ? .green : (status.usesStikDebugGrant ? .orange.opacity(0.9) : .white.opacity(0.45)))
             divider
             row("get-task-allow", value: status.signing.getTaskAllow.label,
                 color: status.signing.getTaskAllow == .present ? .green : .orange)
             divider
-            row("Provisioning profile", value: status.signing.profileSummary,
+            row("描述文件", value: status.signing.profileSummary,
                 color: status.signing.hasProvisioningProfile ? .white.opacity(0.8) : .orange.opacity(0.9))
             divider
-            row("Secure kernel", value: status.secureKernelEnabled ? "On" : "Off",
+            row("安全内核", value: status.secureKernelEnabled ? "开" : "关",
                 color: status.secureKernelEnabled ? .orange : .green)
         }
         .background(RoundedRectangle(cornerRadius: 14, style: .continuous)
@@ -140,7 +140,7 @@ struct JITStatusSheet: View {
 
     private var activeNote: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("JIT ON")
+            Text("JIT 已开启")
                 .font(.system(size: 9, weight: .bold, design: .rounded))
                 .tracking(1.4)
                 .foregroundColor(.green.opacity(0.8))
@@ -153,7 +153,7 @@ struct JITStatusSheet: View {
 
     private var enableSection: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("WHY JIT IS OFF")
+            Text("JIT 关闭原因")
                 .font(.system(size: 9, weight: .bold, design: .rounded))
                 .tracking(1.4)
                 .foregroundColor(.white.opacity(0.35))
@@ -172,7 +172,7 @@ struct JITStatusSheet: View {
 
     private var coreSection: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("EMULATOR CORE")
+            Text("模拟器核心")
                 .font(.system(size: 9, weight: .bold, design: .rounded))
                 .tracking(1.4)
                 .foregroundColor(.white.opacity(0.35))
@@ -180,7 +180,7 @@ struct JITStatusSheet: View {
                 Image(systemName: coreInstalled ? "checkmark.seal.fill" : "exclamationmark.triangle.fill")
                     .font(.system(size: 11, weight: .bold))
                     .foregroundColor(coreInstalled ? (coreIsJIT ? .green : .white.opacity(0.7)) : .orange)
-                Text(coreInstalled ? coreSummary : "No core is in this app build.")
+                Text(coreInstalled ? coreSummary : "此 App 构建中没有核心。")
                     .font(.system(size: 11, weight: .medium, design: .rounded))
                     .foregroundColor(.white.opacity(0.65))
                     .fixedSize(horizontal: false, vertical: true)
@@ -190,30 +190,30 @@ struct JITStatusSheet: View {
 
     private var stepsSection: some View {
         VStack(alignment: .leading, spacing: 9) {
-            Text("STIKDEBUG STEPS")
+            Text("StikDebug 操作步骤")
                 .font(.system(size: 9, weight: .bold, design: .rounded))
                 .tracking(1.4)
                 .foregroundColor(.white.opacity(0.35))
 
             if #available(iOS 17.4, *) {
-                step(1, "Install ePhone with AltStore, SideStore, Sideloadly, Feather or Scarlet and a development certificate.")
-                step(2, "Confirm get-task-allow shows Present above.")
-                step(3, "Install StikDebug and its pairing file. Turn on LocalDevVPN.")
-                step(4, "Tap Enable JIT in StikDebug below, or in StikDebug long-press ePhone, assign the universal.js script, and attach. Confirm the request and keep StikDebug open.")
-                step(5, "Return to ePhone and tap Check again, then boot a phone. After the first JIT boot, StikDebug can be closed for this app session.")
+                step(1, "请使用 AltStore、SideStore、Sideloadly、Feather 或 Scarlet 与开发证书安装 ePhone。")
+                step(2, "确认上方 get-task-allow 显示为“存在”。")
+                step(3, "安装 StikDebug 及其配对文件，并打开 LocalDevVPN。")
+                step(4, "在下方 StikDebug 中点击“启用 JIT”；也可以在 StikDebug 中长按 ePhone，指定 universal.js 脚本后附加。请确认授权请求并保持 StikDebug 打开。")
+                step(5, "返回 ePhone 并点击“重新检查”，然后启动手机。首次 JIT 启动完成后，本次 App 会话中可以关闭 StikDebug。")
             } else {
-                Text("StikDebug needs iOS 17.4 or later. This device runs iOS \(UIDevice.current.systemVersion). Use Xcode or another debugger to attach to ePhone.")
+                Text("StikDebug 需要 iOS 17.4 或更高版本。本机为 iOS \(UIDevice.current.systemVersion)，请使用 Xcode 或其他调试器附加到 ePhone。")
                     .font(.system(size: 12, weight: .regular, design: .rounded))
                     .foregroundColor(.orange.opacity(0.9))
                     .fixedSize(horizontal: false, vertical: true)
             }
 
-            Text("StikDebug can only attach to an app signed with a development certificate. A distribution or enterprise certificate never works.")
+            Text("StikDebug 只能附加到使用开发证书签名的 App；分发证书或企业证书无法使用。")
                 .font(.system(size: 10, weight: .medium, design: .rounded))
                 .foregroundColor(.white.opacity(0.4))
                 .fixedSize(horizontal: false, vertical: true)
 
-            Text("With JIT ON, the JIT core first tries its own executable mapping, which covers Xcode or another debugger without TXM. On TXM devices it asks StikDebug for a 128 MiB executable region through the universal.js script. StikDebug detaches once the region is ready, and ePhone reuses that region for later boots until the app restarts. If no mapping can be made, ePhone falls back to the interpreter core.")
+            Text("JIT 开启时，JIT 核心会先尝试自行建立可执行映射；在没有 TXM 的设备上，这适用于 Xcode 或其他调试器。在 TXM 设备上，它会通过 universal.js 脚本向 StikDebug 申请 128 MiB 可执行区域。区域准备好后 StikDebug 会分离，ePhone 会在 App 重启前的后续启动中复用该区域。如果无法建立映射，ePhone 会回退到解释器核心。")
                 .font(.system(size: 10, weight: .medium, design: .rounded))
                 .foregroundColor(.white.opacity(0.4))
                 .fixedSize(horizontal: false, vertical: true)
@@ -236,7 +236,7 @@ struct JITStatusSheet: View {
 
     private var probeSection: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("PROBE SUMMARY")
+            Text("探测摘要")
                 .font(.system(size: 9, weight: .bold, design: .rounded))
                 .tracking(1.4)
                 .foregroundColor(.white.opacity(0.35))
@@ -250,7 +250,7 @@ struct JITStatusSheet: View {
     private var actions: some View {
         VStack(spacing: 9) {
             Button(action: { refresh(notify: true) }) {
-                Label("Check again", systemImage: "arrow.clockwise")
+                Label("重新检查", systemImage: "arrow.clockwise")
                     .font(.system(size: 12, weight: .bold, design: .rounded))
                     .foregroundColor(.black)
                     .frame(maxWidth: .infinity)
@@ -261,7 +261,7 @@ struct JITStatusSheet: View {
 
             if canOpenStikDebug {
                 Button(action: openStikDebug) {
-                    Label("Enable JIT in StikDebug", systemImage: "arrow.up.forward.app")
+                    Label("在 StikDebug 中启用 JIT", systemImage: "arrow.up.forward.app")
                         .font(.system(size: 12, weight: .bold, design: .rounded))
                         .foregroundColor(.white)
                         .frame(maxWidth: .infinity)
@@ -274,7 +274,7 @@ struct JITStatusSheet: View {
 
             HStack(spacing: 9) {
                 Button(action: copyReport) {
-                    Label(copied ? "Copied" : "Copy report", systemImage: copied ? "checkmark" : "doc.on.doc")
+                    Label(copied ? "已复制" : "复制报告", systemImage: copied ? "checkmark" : "doc.on.doc")
                         .font(.system(size: 11, weight: .semibold, design: .rounded))
                         .foregroundColor(.white.opacity(0.75))
                         .frame(maxWidth: .infinity)
@@ -363,21 +363,19 @@ struct JITStatusSheet: View {
 
     private func copyReport() {
         let path = String(cString: ephone_qemu_core_path())
-        let loadedName = path.isEmpty ? "none" : (path as NSString).lastPathComponent
-        let build = ephone_qemu_core_available() != 1 ? "none" : (coreIsJIT ? "JIT build" : "interpreter build")
-        let text = """
-        ePhone JIT report
-        iOS: \(UIDevice.current.systemVersion)
-        JIT on: \(status.isActive ? "yes" : "no")
-        Debugger attached: \(status.isDebugged)
-        Executable memory writable: \(status.hasExecutableMemory)
-        JIT core in build: \(status.hasJITCore)
-        JIT memory ready: \(status.hasJitRegion)
-        get-task-allow: \(status.signing.getTaskAllow.label)
-        Profile: \(status.signing.profileSummary)
-        Core: \(loadedName) (\(build))
-        Probe: \(status.summary)
-        """
+        let loadedName = path.isEmpty ? "无" : (path as NSString).lastPathComponent
+        let build = ephone_qemu_core_available() != 1 ? "无" : (coreIsJIT ? "JIT 构建" : "解释器构建")
+        let text = """ePhone JIT 报告
+        iOS：\(UIDevice.current.systemVersion)
+        JIT 已开启：\(status.isActive ? "是" : "否")
+        调试器已附加：\(status.isDebugged)
+        可执行内存可写：\(status.hasExecutableMemory)
+        构建包含 JIT 核心：\(status.hasJITCore)
+        JIT 内存已就绪：\(status.hasJitRegion)
+        get-task-allow：\(status.signing.getTaskAllow.label)
+        描述文件：\(status.signing.profileSummary)
+        核心：\(loadedName)（\(build)）
+        探测：\(status.summary)"""
         UIPasteboard.general.string = text
         copied = true
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {

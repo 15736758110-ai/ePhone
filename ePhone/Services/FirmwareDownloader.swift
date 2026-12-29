@@ -18,17 +18,17 @@ enum DownloadError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .cancelled:
-            return "The download was cancelled."
+            return "下载被取消."
         case .invalidURL(let value):
-            return "The download link is not valid: \(value)"
+            return "下载链接无效:\(value)"
         case .httpStatus(let code):
-            return "The server answered with HTTP \(code)."
+            return "服务器以HTTP\(code)回答."
         case .sourcePage(let host):
-            return "This link opens a web page (\(host)), not a firmware file. Paste a direct link to the .zip, .xz, .img or .tar.gz file."
+            return "这个链接打开了一个网页(\(host)),而不是一个固件文件. 粘贴直接链接到.zip,.xz,.img或.tar.gz文件."
         case .emptyFile:
-            return "The downloaded file is empty."
+            return "下载的文件为空。"
         case .cannotStore(let detail):
-            return "Cannot store the firmware: \(detail)"
+            return "无法存储固件:\(detail)"
         }
     }
 }
@@ -162,7 +162,7 @@ final class FirmwareDownloader: NSObject, URLSessionDownloadDelegate {
         let destination = destinationURL
         lock.unlock()
         guard let destination = destination else {
-            finish(.failure(DownloadError.cannotStore("the destination is missing")))
+            finish(.failure(DownloadError.cannotStore("目的地不见了")))
             return
         }
 

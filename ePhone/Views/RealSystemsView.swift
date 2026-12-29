@@ -33,11 +33,11 @@ struct RealSystemsView: View {
                     .padding(.bottom, 28)
                 }
             }
-            .navigationTitle("Real systems")
+            .navigationTitle("实际系统")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
-                    Button("Done") { presentationMode.wrappedValue.dismiss() }
+                    Button("完成") { presentationMode.wrappedValue.dismiss() }
                 }
             }
         }
@@ -65,12 +65,12 @@ struct RealSystemsView: View {
                     .foregroundColor(.orange.opacity(0.9))
             }
 
-            Text("The real image, and where it lives")
+            Text("真实的形象,以及它所居住的地方")
                 .font(.system(size: 20, weight: .heavy, design: .rounded))
                 .foregroundColor(.white)
                 .fixedSize(horizontal: false, vertical: true)
 
-            Text("Every brand here has a real system. This list opens the page that publishes each one, so you can read about its source and licence.")
+            Text("这里的每个品牌都有一个真正的系统. 此列表打开了每个发布内容的页面, 这样您就可以读取其来源和许可证。")
                 .font(.system(size: 11, weight: .medium, design: .rounded))
                 .foregroundColor(.white.opacity(0.5))
                 .fixedSize(horizontal: false, vertical: true)
@@ -146,7 +146,7 @@ struct RealSystemsView: View {
             if let url = source.url {
                 Link(destination: url) {
                     HStack(spacing: 5) {
-                        Text("Open the source page")
+                        Text("打开源页面")
                             .font(.system(size: 9.5, weight: .bold, design: .rounded))
                         Image(systemName: "arrow.up.right")
                             .font(.system(size: 8, weight: .bold))
@@ -169,17 +169,17 @@ struct RealSystemsView: View {
 
     private var footer: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("WHY THIS LIST IS SHORT")
+            Text("为什么这份名单很短")
                 .font(.system(size: 9, weight: .bold, design: .rounded))
                 .tracking(1.5)
                 .foregroundColor(.white.opacity(0.35))
 
-            Text("Every phone system expects the hardware it was built for. ePhone gives each brand its own real system files: QuantumOS on Xubit; LineageOS 24 on Pixel; One UI 8, HyperOS 2, OxygenOS 16, ColorOS 16, HiOS 15 and XOS 14 GSIs on the Galaxy, Redmi, OnePlus, OPPO, Tecno and Infinix tiles; OpenHarmony 7.0 on Huawei; Ubuntu Touch on Linux; LuneOS webOS on Palm; BlackBerry 10 on BlackBerry; Windows 10 Mobile 14393 on Windows Phone; iPhone OS 3.1.3 on the iPhone; Firefox OS 1.3 on Alcatel; Fire OS 8.3.3.8 on the Fire tile. Every QEMU tile, including Alcatel and the Fire tile, has its own Guest RAM slider.")
+            Text("每个手机系统都期望它建造的硬件. ePhone给每个品牌自己的真系统文件:QuantumOS on Xubit;LineageOS 24 on Pixel;One UI 8,HyperOS 2,OxygenOS 16,ColorOS 16,HiOS 15和XOS 14 GSIs on Galaxy,Redmi,OnePlus,OPPO,Tecno和Infinix卡片;OpenHarmony 7.0;Ubuntu Touch on Linux;LuneOS webOS on Palm;BlackBerry 10;Windows 10 Mobile 14393;iPhone iPhone OS 3.1.3 on Alcatel;FireOS 8.3.3.8 on Fire tile. 每个QEMU卡片,包括阿尔卡特和火砖,都有自己的GuestRAM滑轮.")
                 .font(.system(size: 9.5, weight: .medium, design: .rounded))
                 .foregroundColor(.white.opacity(0.45))
                 .fixedSize(horizontal: false, vertical: true)
 
-            Text("Links checked 22 December 2026. ePhone opens these pages and never mirrors the files.")
+            Text("链接检查 22 December 2026. ePhone打开这些页面,从不转存文件.")
                 .font(.system(size: 8.5, weight: .medium, design: .rounded))
                 .foregroundColor(.white.opacity(0.3))
                 .fixedSize(horizontal: false, vertical: true)

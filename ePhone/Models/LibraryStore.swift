@@ -13,7 +13,7 @@ enum LibraryStoreError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .cannotClone(let detail):
-            return "Cannot clone the device: \(detail)"
+            return "无法复制设备:\(detail)"
         }
     }
 }
@@ -236,12 +236,12 @@ final class LibraryStore: ObservableObject {
         guard !cloningSourceIDs.contains(instance.id) else { return }
         let source = instance.directoryURL
         guard fileManager.fileExists(atPath: source.path) else {
-            lastError = "The phone folder is missing."
+            lastError = "手机文件夹不见了"
             completion?(false)
             return
         }
         let newID = UUID()
-        let cloneName = uniqueName(for: "\(instance.name) Copy")
+        let cloneName = uniqueName(for: "\(instance.name)复制")
         pendingCloneNames.insert(cloneName)
         cloningSourceIDs.insert(instance.id)
         let sourceID = instance.id
@@ -249,7 +249,7 @@ final class LibraryStore: ObservableObject {
         let bytes = directorySize(source)
         let free = AppPaths.freeSpaceBytes()
         if free > 0, free < bytes + 256 * 1_048_576 {
-            lastError = LibraryStoreError.cannotClone("not enough free space. Free some space and try again.").localizedDescription
+            lastError = LibraryStoreError.cannotClone("没有足够的空闲空间。 腾出点空间再试一次").localizedDescription
             pendingCloneNames.remove(cloneName)
             cloningSourceIDs.remove(instance.id)
             completion?(false)
@@ -402,19 +402,19 @@ final class LibraryStore: ObservableObject {
         }
         var parts: [String] = []
         if summary.updated > 0 {
-            parts.append("updated \(summary.updated) phone\(summary.updated == 1 ? "" : "s")")
+            parts.append("已更新 \(summary.updated) 部手机")
         }
         if summary.unchanged > 0 {
-            parts.append("\(summary.unchanged) already at the recommended RAM")
+            parts.append("\(summary.unchanged) 已处于推荐内存")
         }
         if summary.skipped > 0 {
-            parts.append("skipped \(summary.skipped) phone\(summary.skipped == 1 ? "" : "s") with fixed RAM")
+            parts.append("已跳过 \(summary.skipped) 部固定内存手机")
         }
         if summary.failed > 0 {
-            parts.append("\(summary.failed) could not be saved")
+            parts.append("无法保存 \(summary.failed)")
         }
         if summary.updated > 0 || summary.failed > 0 {
-            var text = "RAM tuned for this iPhone: " + parts.joined(separator: ", ") + "."
+            var text = "内存调优此iPhone:" + parts.joined(separator: ", ") + "."
             if summary.failed > 0, let error = summary.firstError {
                 text += " \(error)"
             }

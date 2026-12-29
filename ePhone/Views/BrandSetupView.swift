@@ -81,24 +81,24 @@ struct BrandSetupView: View {
             List {
                 Section {
                     if isImportedLinux {
-                        setupRow("Model", "Linux")
-                        setupRow("System", "Imported Linux disk · ARM64 UEFI")
-                        setupRow("Engine", "QEMU · ARM64")
-                        setupRow("Firmware", "Your imported file")
-                        setupRow("Storage", "8 GB data disk")
+                        setupRow("型号", "Linux")
+                        setupRow("System", "导入的 Linux 磁盘 ^ ARM64UEFI")
+                        setupRow("引擎", "- ARM64号卫星")
+                        setupRow("Firmware", "你导入的文件")
+                        setupRow("存储空间", "8GB数据磁盘")
                     } else {
-                        setupRow("Model", modelText)
+                        setupRow("型号", modelText)
                         setupRow("System", preset.version)
-                        setupRow("Engine", "QEMU · \(presetArchitecture.displayName)")
-                        setupRow("Firmware", "About \(preset.sizeText) from \(sourceText)")
-                        setupRow("Storage", "About \(preset.setupFreeSpaceGB) GB free at setup")
+                        setupRow("引擎", "QEMU · \(presetArchitecture.displayName)")
+                        setupRow("Firmware", "大约\(preset.sizeText)来自\(sourceText)")
+                        setupRow("存储空间", "大约\(preset.setupFreeSpaceGB)GB设置免费")
                         fitRow
                     }
                 } header: {
                     Text(isImportedLinux ? "Linux" : modelText)
                 } footer: {
                     Text(isImportedLinux
-                         ? "The imported Linux disk is set up with the AArch64 UEFI firmware that ships in ePhone. The file stays on this iPhone."
+                         ? "进口的Linux磁盘与ePhone中船舶的AArch64UEFI固件搭建. 文件保留在这个iPhone上."
                          : preset.resolvedAvailabilityNote)
                 }
 
@@ -122,7 +122,7 @@ struct BrandSetupView: View {
 
                 Section {
                     Button(action: { startCreation(localFile: nil) }) {
-                        Label("Download \(systemTitle)", systemImage: "arrow.down.circle.fill")
+                        Label("下载 \(systemTitle)", systemImage: "arrow.down.circle.fill")
                             .frame(maxWidth: .infinity, alignment: .leading)
                     }
                     .buttonStyle(.borderedProminent)
@@ -130,7 +130,7 @@ struct BrandSetupView: View {
                     .disabled(provisioner.isBusy || provisioner.phase == .completed)
 
                     Button(action: { activeSheet = .picker }) {
-                        Label("Import a file…", systemImage: "square.and.arrow.down")
+                        Label("导入文件...", systemImage: "square.and.arrow.down")
                             .frame(maxWidth: .infinity, alignment: .leading)
                     }
                     .buttonStyle(.bordered)
@@ -138,7 +138,7 @@ struct BrandSetupView: View {
                 } header: {
                     Text("Firmware")
                 } footer: {
-                    Text("Your phone stays in the Library after setup. Keep ePhone open while the files are downloaded and unpacked.")
+                    Text("您的手机在设置后留在图书馆。 在文件下载和解开时保持ePhone打开.")
                 }
 
                 if provisioner.isBusy {
@@ -152,7 +152,7 @@ struct BrandSetupView: View {
                             .foregroundColor(.orange)
                             .fixedSize(horizontal: false, vertical: true)
                     } header: {
-                        Text("Setup stopped")
+                        Text("配置已停止")
                     }
                 }
             }
@@ -161,7 +161,7 @@ struct BrandSetupView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarLeading) {
-                    Button(provisioner.isBusy ? "Stop" : "Cancel") {
+                    Button(provisioner.isBusy ? "Stop" : "取消") {
                         if provisioner.isBusy {
                             provisioner.cancel()
                         }
@@ -183,7 +183,7 @@ struct BrandSetupView: View {
             guard store.markProvisioned(instance) else {
                 // The phone files are on disk but instance.json could not be
                 // written. Stay on the screen and show why.
-                saveError = store.lastError ?? "The phone could not be saved. Free some space and try again."
+                saveError = store.lastError ?? "手机无法保存。 腾出点空间再试一次"
                 return
             }
             saveError = nil
@@ -251,13 +251,13 @@ struct BrandSetupView: View {
     }
 
     private var sourceText: String {
-        if preset.availability == .freeHosted { return "ePhone's release page" }
+        if preset.availability == .freeHosted { return "ePhone的发布页面" }
         let link = preset.downloadURL.lowercased()
-        if link.contains("archive.org") { return "Internet Archive" }
+        if link.contains("archive.org") { return "互联网档案馆" }
         if link.contains("sourceforge.net") { return "SourceForge" }
-        if link.contains("amazonaws.com") { return "Amazon's update server" }
+        if link.contains("amazonaws.com") { return "亚马逊更新服务器" }
         if link.contains("github.com") { return "GitHub" }
-        return "the download page"
+        return "下载页面"
     }
 
     // MARK: - Resources
@@ -279,7 +279,7 @@ struct BrandSetupView: View {
     private var ramRow: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(alignment: .firstTextBaseline, spacing: 10) {
-                Text("Guest RAM")
+                Text("客户机内存")
                     .foregroundColor(.primary)
                 Spacer(minLength: 8)
                 Text(SystemMetrics.ramText(ramMB))
@@ -294,7 +294,7 @@ struct BrandSetupView: View {
                     .tint(accent)
                     .disabled(provisioner.isBusy || provisioner.phase == .completed)
             } else {
-                Text("Fixed at \(SystemMetrics.ramText(ramMB)) while the memory iOS gives ePhone stays at this level.")
+                Text("固定在\(SystemMetrics.ramText(ramMB)),而内存iOS则让ePhone停留在这个级别.")
                     .font(.footnote)
                     .foregroundColor(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -306,75 +306,75 @@ struct BrandSetupView: View {
     @ViewBuilder
     private var resourceFacts: some View {
         if isImportedLinux {
-            setupRow("CPU", "\(min(2, GuestResources.hostCPUCores)) cores")
-            setupRow("Disk", "Your imported disk")
-            setupRow("Display", "Set by the guest")
+            setupRow("CPU", "\(min(2, GuestResources.hostCPUCores))核心设备")
+            setupRow("Disk", "你导入的磁盘")
+            setupRow("Display", "由客户机设定")
         } else if preset.id == FirmwareCatalog.quantumOS.id {
-            setupRow("CPU", "2 cores")
-            setupRow("Root disk", "512 MB (fixed)")
+            setupRow("CPU", "2个核心")
+            setupRow("根磁盘", "512MB(固定)")
             setupRow("Display", "480 × 1040")
         } else if preset.id == FirmwareCatalog.openHarmonyID {
-            setupRow("CPU", "\(min(4, GuestResources.hostCPUCores)) cores")
-            setupRow("Disks", "6 fixed raw images")
+            setupRow("CPU", "\(min(4, GuestResources.hostCPUCores))核心设备")
+            setupRow("Disks", "6 张固定原始镜像")
         } else if preset.id == FirmwareCatalog.windowsPhoneX86ID {
-            setupRow("CPU", "2 cores (software emulation)")
-            setupRow("Disk", "Fixed VHD from the image")
-            setupRow("Display", "Set by the guest")
+            setupRow("CPU", "2个核心(软件模拟)")
+            setupRow("Disk", "从图像中固定 VHD")
+            setupRow("Display", "由客户机设定")
         } else if preset.basePresetID != nil {
-            setupRow("CPU", "\(min(GuestResources.gsiCPUCount, GuestResources.hostCPUCores)) cores")
-            setupRow("Disks", "LineageOS base + \(preset.guestSystem ?? "GSI") (vdc)")
+            setupRow("CPU", "\(min(GuestResources.gsiCPUCount, GuestResources.hostCPUCores))核心设备")
+            setupRow("Disks", "LineageOS基地 +\(preset.guestSystem ?? "GSI")(vdc)")
         } else if preset.id == FirmwareCatalog.alcatelFirefoxOSID || preset.id == FirmwareCatalog.amazonFireOSID {
             let arm = preset.id == FirmwareCatalog.amazonFireOSID ? "ARM64" : "ARM32"
-            setupRow("CPU", "\(min(2, GuestResources.hostCPUCores)) cores · \(arm) kernel")
+            setupRow("CPU", "\(min(2, GuestResources.hostCPUCores))核 *\(arm)内核")
             setupRow("Disks", "system.img + userdata.qcow2")
-            setupRow("Display", "Set by the guest")
+            setupRow("Display", "由客户机设定")
         } else if isX86VM {
-            setupRow("CPU", "2 cores (software emulation)")
+            setupRow("CPU", "2个核心(软件模拟)")
             if preset.id == FirmwareCatalog.ubuntuTouchID {
-                setupRow("Disk", "Ubuntu Touch x86-64 image")
+                setupRow("Disk", "Ubuntu 触摸 x86-64 图像")
             } else if preset.id == FirmwareCatalog.palmLuneOSID {
-                setupRow("Disk", "LuneOS x86-64 VMware disk")
+                setupRow("Disk", "LuneOS x86-64 VMware 磁盘")
             } else {
-                setupRow("Disk", "BlackBerry 10 simulator disk (grows to 8 GB)")
+                setupRow("Disk", "BlackBerry 10 模拟磁盘(显示为 8GB)")
             }
-            setupRow("Display", "Set by the guest")
+            setupRow("Display", "由客户机设定")
         } else {
-            setupRow("CPU", "\(min(2, GuestResources.hostCPUCores)) cores")
-            setupRow("Disks", "Included in the image")
-            setupRow("Display", "Set by the guest")
+            setupRow("CPU", "\(min(2, GuestResources.hostCPUCores))核心设备")
+            setupRow("Disks", "包含在图像")
+            setupRow("Display", "由客户机设定")
         }
     }
 
     private var resourceNote: String {
         if isImportedLinux {
-            return "This imported Linux disk boots through the AArch64 UEFI firmware that ships in ePhone, so it uses the ARM64 core. The first boot can take several minutes; StikDebug JIT speeds it up."
+            return "这个通过AArch64UEFI的固件导入了Linux磁盘靴,用于ePhone中的船舶,因此它使用ARM64核心. 第一个启动需要几分钟;StikDebugJIT加速."
         }
         if preset.id == FirmwareCatalog.alcatelFirefoxOSID {
-            return "The kernel and ramdisk come from boot.img, the 188 MB system.img is the main disk and userdata.qcow2 holds app data. The Guest RAM slider covers 512 MB to 4 GB, limited to the memory headroom iOS gives ePhone. The first boot takes extra time under the interpreter; StikDebug JIT speeds it up."
+            return "内核和ramdisk来自boot.img,188型MBsystem.img是主磁盘,userdata.qcow2持有应用数据. 客机RAM滑翔机覆盖512MB至4GB,仅限于可用内存空间iOS给ePhone. 第一个启动需要在解释器下额外时间;StikDebugJIT加速."
         }
         if preset.id == FirmwareCatalog.amazonFireOSID {
-            return "Setup unpacks the update, takes the kernel and ramdisk from boot.img and rebuilds system.img from the transfer list and the Brotli system data. userdata.qcow2 holds app data. The Guest RAM slider covers 512 MB to 4 GB, limited to the memory headroom iOS gives ePhone. The first boot takes extra time under the interpreter; StikDebug JIT speeds it up."
+            return "设置解析更新,从boot.img中取出内核和ramdisk,并从传输列表和Brotli系统数据中重建system.img.userdata.qcow2持有应用数据. GuestRAM滑轮覆盖512MB至4GB,仅限于可用内存空间iOS给ePhone. 第一个启动在解释器下需要额外时间;StikDebugJIT加速."
         }
         if preset.id == FirmwareCatalog.quantumOS.id {
-            return "The image carries its own 512 MB disk and uses 2 cores. RAM can be set from 512 MB to 2 GB, limited to the memory headroom iOS gives ePhone. The first boot takes extra time under the interpreter; StikDebug JIT speeds it up."
+            return "图像携带自己的512MB磁盘,并使用2个核心.RAM可以设定从512MB到2GB,仅限于可用内存空间iOS给ePhone. 首个启动在解译器下需要额外时间;StikDebugJIT加速."
         }
         if preset.id == FirmwareCatalog.openHarmonyID {
-            return "The package fixes the six disks and uses up to 4 cores. RAM can be set from 1 to 4 GB, never more than the memory headroom iOS reports for ePhone. The first boot takes extra time under the interpreter; StikDebug JIT speeds it up."
+            return "套件修补六盘,使用最多4个核心.RAM可以设定从1到4GB,从未超过ePhone的可用内存空间iOS报告. 第一个启动在解释器下需要额外时间;StikDebugJIT加速."
         }
         if preset.id == FirmwareCatalog.windowsPhoneX86ID {
-            return "The ZIP is about 2.2 GB and unpacks to a 2.9 GB dynamic VHD that can grow to 10 GB as Windows writes. Keep free space for it. The first boot takes extra time under the interpreter; StikDebug JIT speeds it up."
+            return "ZIP大约是2.2GB,并解包为2.9GB动态VHD,如Windows所写,它可以生长到10GB. 为它保留自由空间. 第一只启动在解译器下需要额外时间;StikDebugJIT加速."
         }
         if preset.basePresetID != nil {
-            return "After setup, open the phone and, in the LineageOS boot menu, set SELinux to Permissive and choose Boot GSI from /dev/block/vdc. The RAM slider starts at the value recommended for this iPhone and can be lowered. A GSI uses up to 8 cores, never more than this iPhone has."
+            return "设置后,打开手机,并在LineageOS的启动菜单中,将 SELinux 设置为 Permissive 并从/dev/block/vdc.中选择 Boot GSIRAM滑块开始于为此iPhone推荐的数值,并可降低. 一个GSI最多使用8个核心,从未超过这个iPhone所拥有的."
         }
         if isX86VM {
-            return "This preset runs on the x86 core with the PC machine, SeaBIOS, an IDE disk, USB input and an e1000 network card. The first boot takes extra time under the interpreter; StikDebug JIT speeds it up."
+            return "这个预设与PC机,SeaBIOS,一个IDE磁盘,USB输入和一个e1000网络卡一起运行在x86核心上. 第一个启动在解释器下需要额外时间;StikDebugJIT加速."
         }
-        return "The image carries its own disks, so setup does not resize them. The Guest RAM slider still applies, capped by the iPhone headroom."
+        return "图像带有自己的磁盘,所以设置不会改变它们的大小. GuestRAM滑轮仍然适用,封顶为iPhone可用空间."
     }
 
     private var resourcesFooter: String {
-        let headroom = "Recommended for this iPhone: \(SystemMetrics.ramText(recommendedRAM)). Guest RAM is limited to the memory headroom iOS gives ePhone (up to \(SystemMetrics.ramText(maxGuestRAMMB)) now). A bigger guest can make iOS stop the app when a phone boots."
+        let headroom = "建议使用此iPhone:\(SystemMetrics.ramText(recommendedRAM)). GuestRAM仅限于可用内存空间iOS给ePhone(现在最多为\(SystemMetrics.ramText(maxGuestRAMMB))). 大一点的客人可以在手机启动时让iOS停止应用."
         return "\(headroom)\n\n\(resourceNote)"
     }
 
@@ -383,16 +383,16 @@ struct BrandSetupView: View {
     private var coreSection: some View {
         Section {
             Button(action: { activeSheet = .core }) {
-                Label("Fix emulator core", systemImage: "exclamationmark.triangle.fill")
+                Label("修复模拟器核心", systemImage: "exclamationmark.triangle.fill")
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
             .buttonStyle(.bordered)
             .tint(.orange)
             .disabled(provisioner.isBusy)
         } header: {
-            Text("Emulator core")
+            Text("模拟器核心")
         } footer: {
-            Text("The emulator core is not ready. Setup still works, and Boot stops until the core is ready.")
+            Text("模拟器核心还没有准备好。 设置仍然有效,已停止启动,直到核心准备好.")
         }
     }
 
@@ -425,14 +425,14 @@ struct BrandSetupView: View {
                 Button(role: .destructive) {
                     provisioner.cancel()
                 } label: {
-                    Label("Cancel setup", systemImage: "xmark.circle")
+                    Label("取消配置", systemImage: "xmark.circle")
                 }
             }
             .padding(.vertical, 4)
         } header: {
             Text(provisioner.phase.title)
         } footer: {
-            Text("Keep ePhone open while the files are downloaded and unpacked.")
+            Text("在文件下载和解开时保持ePhone打开.")
         }
     }
 
@@ -455,7 +455,7 @@ struct BrandSetupView: View {
         if !provisioner.isBusy, provisioner.phase != .completed {
             let fit = InstallFit.check(brand: brand, freeBytes: freeBytes)
             if let text = fit.text {
-                setupRow("Download fit", text, valueColor: fitColor(fit))
+                setupRow("下载适合", text, valueColor: fitColor(fit))
             }
         }
     }

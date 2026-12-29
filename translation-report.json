@@ -1,0 +1,65 @@
+{
+  "failures": [
+    {
+      "template": "{0} of {1}",
+      "zh": "{0}of{1}{1}{1}{0}ZZ{1}Z ZXPH0XXXZZXXXXXXXXXXXXXXXXXXXPH1XZZXXXXXXXXZZXXPH1XXXXXXXXXXXXXXXXZZZZZZXXPH1XXXXXXXXXXXXXXXXXXXXXXXZZZZZZXPH1XXXXXXXXXXXXXZZZZZXPH1XXXXXXXXXXXXXXXXZZZZZZZZZZZZZXXPH1X1X1XXXX1XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+      "reason": "placeholder mismatch \\{\\d+\\}: ['{0}', '{1}'] != ['{0}', '{0}', '{1}', '{1}', '{1}', '{1}']"
+    },
+    {
+      "template": "\n        ePhone JIT report\n        iOS: {0}\n        JIT on: {1}\n        Debugger attached: {2}\n        Executable memory writable: {3}\n        JIT core in build: {4}\n        JIT memory ready: {5}\n        get-task-allow: {6}\n        Profile: {7}\n        Core: {8} ({9})\n        Probe: {10}\n        ",
+      "zh": "ePhoneJIT报告\niOS:{0}JITon:{1}\n. 调试器附:{2}\n可执行内存可写:{3}JIT堆芯在建:{4}\nXPH15XZ 内存准备:{5}\n获得任务-负载:{6}\n简介:ZXPH20XXPH21XZ 核心:{8}(XPH23XZ) ZXPH24X Probe:ZXPH25XPH26X",
+      "reason": "placeholder mismatch \\{\\d+\\}: ['{0}', '{10}', '{1}', '{2}', '{3}', '{4}', '{5}', '{6}', '{7}', '{8}', '{9}'] != ['{0}', '{1}', '{2}', '{3}', '{4}', '{5}', '{6}', '{8}']"
+    },
+    {
+      "template": "Added {0} to ePhone/cores. Boot loads it.",
+      "zh": "添加到 ePhone/cores.中 靴载之.",
+      "reason": "placeholder mismatch \\{\\d+\\}: ['{0}'] != []"
+    },
+    {
+      "template": "Core loaded, but it has no frame copy hook (ephone_qemu_copy_frame). ePhone cannot show its screen safely. The core was unloaded. {0}",
+      "zh": "核心装入,但无帧复制钩(ephone qemu copy frame). ePhone无法安全显示其屏幕。 核心被卸载。 津巴布韦",
+      "reason": "placeholder mismatch \\{\\d+\\}: ['{0}'] != []"
+    },
+    {
+      "template": "No usable firmware payload was found. {0}",
+      "zh": "没有发现可用的固件有效载荷。 津巴布韦",
+      "reason": "placeholder mismatch \\{\\d+\\}: ['{0}'] != []"
+    },
+    {
+      "template": "QEMU · {0}",
+      "zh": "-QEMU·",
+      "reason": "placeholder mismatch \\{\\d+\\}: ['{0}'] != []"
+    },
+    {
+      "template": "Stored {0} · QEMU gets {1} now · recommended {2}",
+      "zh": "*QEMU现在得到{1}推荐的{2}",
+      "reason": "placeholder mismatch \\{\\d+\\}: ['{0}', '{1}', '{2}'] != ['{1}', '{2}']"
+    },
+    {
+      "template": "Stored {0} · Recommended {1}",
+      "zh": "* 建议的{1}",
+      "reason": "placeholder mismatch \\{\\d+\\}: ['{0}', '{1}'] != ['{1}']"
+    },
+    {
+      "template": "The iPhone disk could not be prepared. {0}",
+      "zh": "无法准备 iPhone 磁盘。 津巴布韦",
+      "reason": "placeholder mismatch \\{\\d+\\}: ['{0}'] != []"
+    },
+    {
+      "template": "the archive did not open. {0}",
+      "zh": "归档未打开。 津巴布韦",
+      "reason": "placeholder mismatch \\{\\d+\\}: ['{0}'] != []"
+    },
+    {
+      "template": "the manifest could not be saved. {0}",
+      "zh": "无法保存该表。 津巴布韦",
+      "reason": "placeholder mismatch \\{\\d+\\}: ['{0}'] != []"
+    },
+    {
+      "template": "the old system image could not be set aside. {0}",
+      "zh": "无法丢弃旧的系统镜像。 津巴布韦",
+      "reason": "placeholder mismatch \\{\\d+\\}: ['{0}'] != []"
+    }
+  ],
+  "skipped_count": 7
+}

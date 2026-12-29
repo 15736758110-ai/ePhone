@@ -70,7 +70,7 @@ targets:
     info:
       path: ePhone/Support/Info.plist
       properties:
-        CFBundleDisplayName: ePhone
+        CFBundleDisplayName: ePhone 中文版
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         LSRequiresIPhoneOS: true
@@ -78,8 +78,8 @@ targets:
         UIApplicationSupportsIndirectInputEvents: true
         UIFileSharingEnabled: true
         LSSupportsOpeningDocumentsInPlace: true
-        NSMicrophoneUsageDescription: "ePhone uses the microphone for apps running inside its emulated phone screen."
-        NSLocalNetworkUsageDescription: "ePhone uses the local network for its guest downloads and device tools."
+        NSMicrophoneUsageDescription: "ePhone 需要使用麦克风，以便虚拟机中的手机应用使用录音功能。"
+        NSLocalNetworkUsageDescription: "ePhone 需要访问本地网络，用于虚拟机下载文件以及与设备工具通信。"
         ITSAppUsesNonExemptEncryption: false
         LSApplicationQueriesSchemes:
           - stikdebug

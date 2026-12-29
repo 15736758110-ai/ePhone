@@ -58,11 +58,11 @@ struct CoreSetupSheet: View {
                     .padding(20)
                 }
             }
-            .navigationTitle("Emulator Core")
+            .navigationTitle("模拟器核心")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
-                    Button("Done") { presentationMode.wrappedValue.dismiss() }
+                    Button("完成") { presentationMode.wrappedValue.dismiss() }
                         .disabled(isTesting)
                 }
             }
@@ -104,12 +104,12 @@ struct CoreSetupSheet: View {
                     .font(.system(size: 20, weight: .heavy, design: .rounded))
                     .foregroundColor(.white)
                 Text(report.isFileFound
-                     ? (report.foundFileName ?? "Core file found")
+                     ? (report.foundFileName ?? "已找到核心文件")
                      : (!brand.hasShippedCore
-                        ? "No \(architecture.displayName) core in this build"
+                        ? "此构建不包含 \(architecture.displayName) 核心"
                         : (report.bridgeReportsCore
-                           ? "A core for another mode is loaded"
-                           : "This IPA has no QEMU engine")))
+                           ? "已加载其他模式的核心"
+                           : "此 IPA 不包含 QEMU 引擎")))
                     .font(.system(size: 11, weight: .semibold, design: .rounded))
                     .foregroundColor(coreReady ? .green.opacity(0.85) : .orange.opacity(0.9))
                     .lineLimit(2)
@@ -135,7 +135,7 @@ struct CoreSetupSheet: View {
 
     private var explanation: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("CORE STATUS")
+            Text("核心状态")
                 .font(.system(size: 9, weight: .bold, design: .rounded))
                 .tracking(1.4)
                 .foregroundColor(.white.opacity(0.35))
@@ -152,49 +152,49 @@ struct CoreSetupSheet: View {
 
     private var coreExplanation: String {
         if !brand.hasShippedCore {
-            return "This build does not include a QEMU core for \(brand.displayName). The bundle ships the ARM64 and x86_64 QEMU cores; the iPhone uses S5LBox."
+            return "此构建不包含适用于 \(brand.displayName) 的 QEMU 核心。安装包内置 ARM64 和 x86_64 QEMU 核心；iPhone 使用 S5LBox 引擎。"
         }
         if report.isAvailable {
-            return "The QEMU core is loaded. Boot can start this phone."
+            return "QEMU 核心已加载，可以启动这部手机。"
         }
         if report.bridgeReportsCore {
-            return "A QEMU core is loaded for another brand or JIT mode. The next Boot loads the right core."
+            return "当前加载的 QEMU 核心适用于其他品牌或 JIT 模式；下次启动时会加载正确的核心。"
         }
         if report.foundInBundle {
-            return "The QEMU core is in this app bundle. Boot loads it automatically; the test below is only a check."
+            return "QEMU 核心已内置在 App 包中，启动时会自动加载；下方测试仅用于检查。"
         }
         if report.isFileFound {
-            return "A QEMU core file is on this device. Boot loads it automatically."
+            return "本机已有 QEMU 核心文件，启动时会自动加载。"
         }
-        return "This app bundle has no QEMU core. Boot stops until a compatible core is added."
+        return "此 App 包不包含 QEMU 核心；在添加兼容核心前无法启动。"
     }
 
     private var coreExplanationDetail: String {
         if !brand.hasShippedCore {
-            return brand.coreUnavailableReason ?? "The bundle ships the ARM64 core (Android, Linux ARM64, Huawei, Xubit, GSI and ARM guests) and the x86_64 core (Linux x86 preset, Palm, BlackBerry and Windows Phone). The iPhone uses S5LBox."
+            return brand.coreUnavailableReason ?? "安装包内置 ARM64 核心（适用于 Android、Linux ARM64、华为、Xubit、GSI 和其他 ARM 客户机）以及 x86_64 核心（适用于 Linux x86 预设、Palm、BlackBerry 和 Windows Phone）。iPhone 使用 S5LBox。"
         }
         if report.isAvailable {
-            return "The core is signed and loaded. Close this screen and tap Boot."
+            return "核心已签名并加载。关闭本页面，然后点击“启动”。"
         }
         if report.bridgeReportsCore {
-            return "The loaded core does not match this phone. Stop any running phone; the next Boot loads the right core."
+            return "已加载的核心与这部手机不匹配。请停止正在运行的手机；下次启动时会加载正确的核心。"
         }
         if report.foundInBundle {
-            return "Keep the Frameworks folder when you re-sign the IPA, so the signing tool signs the core too."
+            return "重签 IPA 时请保留 Frameworks 文件夹，签名工具才会同时为核心签名。"
         }
-        return "iOS does not let an app download new executable code and load it. A normal install needs the core inside the signed app. The import below only works on a device that allows unsigned code, for example TrollStore."
+        return "iOS 不允许 App 下载并加载新的可执行代码。普通安装方式要求核心位于已签名的 App 包内；下方导入仅适用于允许未签名代码的设备，例如 TrollStore。"
     }
 
     private var expectedFiles: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("FILES ePhone LOOKS FOR")
+            Text("ePhone 查找的文件")
                 .font(.system(size: 9, weight: .bold, design: .rounded))
                 .tracking(1.4)
                 .foregroundColor(.white.opacity(0.35))
             ForEach(Array(report.expectedFileNames.indices), id: \.self) { index in
                 expectedFileRow(name: report.expectedFileNames[index], index: index)
             }
-            Text("The \(brand.displayName) build uses \(report.binaryName). JIT is \(report.jitEnabled ? "ON" : "OFF") right now. When JIT is ON, ePhone tries the JIT core first (reusing this session's JIT memory after StikDebug grants it) and falls back to the interpreter core if no JIT memory is available. When JIT is OFF, it uses the interpreter core.")
+            Text("\(brand.displayName) 构建使用 \(report.binaryName)。当前 JIT 为\(report.jitEnabled ? "ON" : "OFF")。JIT 开启时，ePhone 会优先尝试 JIT 核心（StikDebug 授权后会在本次会话中复用 JIT 内存）；如果没有可用的 JIT 内存，则回退到解释器核心。JIT 关闭时使用解释器核心。")
                 .font(.system(size: 9, weight: .medium, design: .rounded))
                 .foregroundColor(.white.opacity(0.35))
                 .fixedSize(horizontal: false, vertical: true)
@@ -209,7 +209,7 @@ struct CoreSetupSheet: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
             Spacer(minLength: 4)
-            Text(index == 0 ? report.jitLabel : "fallback")
+            Text(index == 0 ? report.jitLabel : "备用")
                 .font(.system(size: 7, weight: .heavy, design: .rounded))
                 .foregroundColor(.orange.opacity(0.9))
                 .padding(.horizontal, 5)
@@ -225,7 +225,7 @@ struct CoreSetupSheet: View {
     private var actions: some View {
         VStack(spacing: 9) {
             Button(action: testCore) {
-                Label(isTesting ? "Testing the core..." : "Test the core", systemImage: "bolt.horizontal.circle")
+                Label(isTesting ? "正在测试核心…" : "测试核心", systemImage: "bolt.horizontal.circle")
                     .font(.system(size: 12, weight: .bold, design: .rounded))
                     .foregroundColor(.black.opacity(isTesting ? 0.6 : 1))
                     .frame(maxWidth: .infinity)
@@ -236,7 +236,7 @@ struct CoreSetupSheet: View {
             .disabled(isTesting)
 
             Button(action: { activeSheet = .picker }) {
-                Label("Add a core file (TrollStore only)", systemImage: "square.and.arrow.down")
+                Label("添加核心文件（仅 TrollStore）", systemImage: "square.and.arrow.down")
                     .font(.system(size: 11, weight: .bold, design: .rounded))
                     .foregroundColor(.white)
                     .frame(maxWidth: .infinity)
@@ -249,7 +249,7 @@ struct CoreSetupSheet: View {
 
             HStack(spacing: 9) {
                 Button(action: { refresh(); message = nil }) {
-                    Label("Check again", systemImage: "arrow.clockwise")
+                    Label("重新检查", systemImage: "arrow.clockwise")
                         .font(.system(size: 11, weight: .semibold, design: .rounded))
                         .foregroundColor(.white.opacity(0.75))
                         .frame(maxWidth: .infinity)
@@ -259,7 +259,7 @@ struct CoreSetupSheet: View {
                 .buttonStyle(PlainButtonStyle())
 
                 Button(action: { activeSheet = .jit }) {
-                    Label("JIT & signing", systemImage: "bolt.fill")
+                    Label("JIT 与签名", systemImage: "bolt.fill")
                         .font(.system(size: 11, weight: .semibold, design: .rounded))
                         .foregroundColor(.white.opacity(0.75))
                         .frame(maxWidth: .infinity)
@@ -277,7 +277,7 @@ struct CoreSetupSheet: View {
                 withAnimation(.easeInOut(duration: 0.2)) { showPaths.toggle() }
             }) {
                 HStack(spacing: 5) {
-                    Text("FOLDERS ePhone SEARCHES")
+                    Text("ePhone 搜索的文件夹")
                         .font(.system(size: 9, weight: .bold, design: .rounded))
                         .tracking(1.4)
                         .foregroundColor(.white.opacity(0.35))
@@ -302,14 +302,14 @@ struct CoreSetupSheet: View {
 
     private var notes: some View {
         VStack(alignment: .leading, spacing: 7) {
-            Text("NOTES")
+            Text("说明")
                 .font(.system(size: 9, weight: .bold, design: .rounded))
                 .tracking(1.4)
                 .foregroundColor(.white.opacity(0.35))
-            note("The core must be built for arm64 iOS, export qemu_main (or ephone_qemu_main) and ephone_qemu_copy_frame, and be signed with the same certificate as ePhone. A core without the frame copy hook is unloaded.")
-            note("A stock qemu-ios build uses a different loader interface and library name. It will not load unless it is built with these hooks.")
-            note("A core is only the CPU emulator. A bootable firmware image is still required. The iPhone tile does not use QEMU: it runs the bundled S5LBox S5L8900 engine.")
-            note("JIT ON means a JIT core is in this app and either a debugger is attached, or this session already holds a prepared JIT region. ePhone then loads the JIT core. With Xcode or another debugger on a device without TXM, the core makes its own executable mapping. On TXM, it asks StikDebug for executable memory through the universal.js script on the first JIT boot and reuses that region afterwards. If both routes fail, ePhone loads the interpreter core instead. JIT OFF uses the interpreter core.")
+            note("核心必须面向 arm64 iOS 构建，导出 qemu_main（或 ephone_qemu_main）和 ephone_qemu_copy_frame，并使用与 ePhone 相同的证书签名。缺少画面复制接口的核心会被卸载。")
+            note("原版 qemu-ios 构建使用不同的加载接口和库名称；除非加入这些钩子，否则无法加载。")
+            note("核心只是 CPU 模拟器，仍需可启动的固件镜像。iPhone 卡片不使用 QEMU，而是运行内置的 S5LBox S5L8900 引擎。")
+            note("JIT 开启表示 App 内存在 JIT 核心，并且已附加调试器，或本次会话已有准备好的 JIT 内存区域，此时 ePhone 会加载 JIT 核心。在没有 TXM 的设备上使用 Xcode 或其他调试器时，核心会自行建立可执行映射。在 TXM 设备上，首次 JIT 启动时会通过 universal.js 脚本向 StikDebug 申请可执行内存，之后复用该区域。如果两条路径都失败，ePhone 会改为加载解释器核心。JIT 关闭时使用解释器核心。")
         }
     }
 
@@ -338,11 +338,11 @@ struct CoreSetupSheet: View {
             let refreshed = QEMUCoreSupport.report(for: brand, architecture: architecture)
             report = refreshed
             if refreshed.isFileFound {
-                message = "Added \(destination.lastPathComponent) to ePhone/cores. Boot loads it."
+                message = "已将 \(destination.lastPathComponent) 添加到 ePhone/cores，启动时会自动加载。"
                 messageIsError = false
                 onCoreLoaded?()
             } else {
-                message = "Added \(destination.lastPathComponent), but ePhone cannot use it right now. Expected \(refreshed.expectedFileName) or \(refreshed.fallbackFileName)."
+                message = "已添加 \(destination.lastPathComponent)，但 ePhone 当前无法使用；需要 \(refreshed.expectedFileName) 或 \(refreshed.fallbackFileName)。"
                 messageIsError = true
             }
         } catch {
@@ -354,7 +354,7 @@ struct CoreSetupSheet: View {
     private func testCore() {
         guard !isTesting else { return }
         isTesting = true
-        message = "Testing the core..."
+        message = "正在测试核心…"
         messageIsError = false
         // Loading a JIT core waits for StikDebug to prepare its 128 MiB region.
         // Keep that off the main thread so the sheet stays responsive.

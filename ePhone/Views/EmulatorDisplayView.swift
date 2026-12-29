@@ -55,8 +55,8 @@ struct EmulatorDisplayView: View {
     private var overlay: some View {
         switch engine.state {
         case .idle:
-            statusPanel(title: "Power off",
-                        message: "Tap Boot. A compatible QEMU core must be installed.",
+            statusPanel(title: "关机",
+                        message: "点击“启动”. 必须安装兼容的QEMU核.",
                         symbol: "power")
         case .preparing, .booting:
             if engine.instance.brand == .quantumOS {
@@ -81,8 +81,8 @@ struct EmulatorDisplayView: View {
             }
         case .running:
             if !engine.hasFramebuffer {
-                statusPanel(title: "No framebuffer provider",
-                            message: "The core runs, but it does not export ephone_qemu_framebuffer. Link a qemu-ios fork that provides the display hook.",
+                statusPanel(title: "没有帧缓冲器提供者",
+                            message: "核心运行,但不导出 ephone qemu framebuffer。 链接一个提供显示钩的qemu-ios叉.",
                             symbol: "display.trianglebadge.exclamationmark")
             } else if !engine.hasGuestFrame() {
                 if engine.instance.brand == .quantumOS {
@@ -91,10 +91,10 @@ struct EmulatorDisplayView: View {
                     VStack(spacing: 10) {
                         ProgressView()
                             .progressViewStyle(CircularProgressViewStyle(tint: BrandTheme.accent(engine.instance.brand)))
-                        Text("Waiting for the guest display")
+                        Text("等待客人显示")
                             .font(.system(size: 12, weight: .semibold, design: .rounded))
                             .foregroundColor(.white.opacity(0.8))
-                        Text("The phone has not turned on its screen yet. QEMU's own placeholder is ignored. First boot is slow while QEMU translates code.")
+                        Text("手机还没有打开屏幕QEMU自己的占位符被忽略. 第一个启动很慢,而QEMU则翻译代码.")
                             .font(.system(size: 9, weight: .medium, design: .rounded))
                             .foregroundColor(.white.opacity(0.5))
                             .multilineTextAlignment(.center)
@@ -111,10 +111,10 @@ struct EmulatorDisplayView: View {
             // EmulatorScreenView, so the screen itself stays empty.
             EmptyView()
         case .stopping:
-            statusPanel(title: "Stopping…", message: "The QEMU core is shutting down.", symbol: "power")
+            statusPanel(title: "正在停止…", message: "QEMU核心关闭.", symbol: "power")
         case .stopped:
-            statusPanel(title: "Powered off",
-                        message: "Tap Boot to start again. Boot needs a compatible core.",
+            statusPanel(title: "已关机",
+                        message: "点击“启动”重新开始。 Boot需要一个兼容的核心.",
                         symbol: "power")
         }
     }
@@ -137,18 +137,18 @@ struct EmulatorDisplayView: View {
             Text("Xubit")
                 .font(.system(size: 24, weight: .heavy, design: .rounded))
                 .foregroundColor(.white)
-            Text("QuantumOS 1.0")
+            Text("量子OS 1.0")
                 .font(.system(size: 12, weight: .bold, design: .rounded))
                 .tracking(1.6)
                 .foregroundColor(Color(hex: "B9A5FF"))
             ProgressView()
                 .progressViewStyle(CircularProgressViewStyle(tint: .white))
             Text(engine.state == .running
-                 ? "QuantumOS is drawing its first screen…"
-                 : "Starting the QuantumOS kernel…")
+                 ? "量子OS正在绘制它的第一个屏幕..."
+                 : "启动量子OS内核...")
                 .font(.system(size: 12, weight: .semibold, design: .rounded))
                 .foregroundColor(.white.opacity(0.85))
-            Text("No UEFI firmware. Xubit boots its own kernel and shell. The first boot is slow while QEMU translates code.")
+            Text("没有UEFI固件. 舒比特启动 自己的内核和壳。 第一个启动很慢,而QEMU翻译代码.")
                 .font(.system(size: 9, weight: .medium, design: .rounded))
                 .foregroundColor(.white.opacity(0.5))
                 .multilineTextAlignment(.center)
@@ -227,29 +227,27 @@ final class FramebufferUIView: UIView {
     private var displayLink: CADisplayLink?
     private var didFailSetup = false
 
-    private static let shaderSource = """
-    #include <metal_stdlib>
-    using namespace metal;
+    private static let shaderSource = """#include <metal_stdlib>
+ using namespace metal;
 
-    struct VertexOut {
-        float4 position [[position]];
-        float2 uv;
-    };
+ struct VertexOut {
+ float4 position [[position]];
+ float2 uv;
+ };
 
-    vertex VertexOut ephone_vertex(uint vertexID [[vertex_id]]) {
-        float2 positions[3] = { float2(-1.0, -1.0), float2(3.0, -1.0), float2(-1.0, 3.0) };
-        float2 coordinates[3] = { float2(0.0, 1.0), float2(2.0, 1.0), float2(0.0, -1.0) };
-        VertexOut out;
-        out.position = float4(positions[vertexID], 0.0, 1.0);
-        out.uv = coordinates[vertexID];
-        return out;
-    }
+ vertex VertexOut ephone_vertex(uint vertexID [[vertex_id]]) {
+ float2 positions[3] = { float2(-1.0, -1.0), float2(3.0, -1.0), float2(-1.0, 3.0) };
+ float2 coordinates[3] = { float2(0.0, 1.0), float2(2.0, 1.0), float2(0.0, -1.0) };
+ VertexOut out;
+ out.position = float4(positions[vertexID], 0.0, 1.0);
+ out.uv = coordinates[vertexID];
+ return out;
+ }
 
-    fragment float4 ephone_fragment(VertexOut in [[stage_in]], texture2d<float> screen [[texture(0)]]) {
-        constexpr sampler screenSampler(filter::linear, address::clamp_to_edge);
-        return screen.sample(screenSampler, in.uv);
-    }
-    """
+ fragment float4 ephone_fragment(VertexOut in [[stage_in]], texture2d<float> screen [[texture(0)]]) {
+ constexpr sampler screenSampler(filter::linear, address::clamp_to_edge);
+ return screen.sample(screenSampler, in.uv);
+ }"""
 
     override class var layerClass: AnyClass { CAMetalLayer.self }
 

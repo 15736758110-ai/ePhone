@@ -19,7 +19,7 @@ enum ProvisionError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .checksumMismatch(let expected, let actual):
-            return "The image checksum does not match. Expected \(expected), got \(actual). The download was removed; try again."
+            return "图像校验值不匹配。 预计\(expected),获得\(actual). 下载被删除; 再次尝试。"
         }
     }
 }
@@ -51,13 +51,13 @@ final class OneClickProvisioner: NSObject, ObservableObject {
         var title: String {
             switch self {
             case .idle: return "Ready"
-            case .preparing: return "Step 1 of 5 · Device folder"
-            case .downloading: return "Step 2 of 5 · Downloading firmware"
-            case .extracting: return "Step 3 of 5 · Extracting and building disks"
-            case .installing: return "Step 4 of 5 · Installing boot files"
-            case .finalizing: return "Step 5 of 5 · Finalizing"
-            case .completed: return "Setup finished"
-            case .failed: return "Setup failed"
+            case .preparing: return "第 1 步（共 5 步）· 设备文件夹"
+            case .downloading: return "第 2 步（共 5 步）· 下载固件"
+            case .extracting: return "第 3 步（共 5 步）· 解压并构建磁盘"
+            case .installing: return "第 4 步（共 5 步）· 安装启动文件"
+            case .finalizing: return "第 5 步（共 5 步）· 完成配置"
+            case .completed: return "配置完成"
+            case .failed: return "配置失败"
             }
         }
 
@@ -73,7 +73,7 @@ final class OneClickProvisioner: NSObject, ObservableObject {
 
     @Published private(set) var phase: Phase = .idle
     @Published private(set) var progress: Double = 0
-    @Published private(set) var statusText = "Choose a brand and preset to create an ePhone."
+    @Published private(set) var statusText = "选择品牌并预设创建ePhone."
     @Published private(set) var detailText = ""
     @Published private(set) var speedText = ""
     @Published private(set) var logLines: [String] = []
@@ -221,7 +221,7 @@ final class OneClickProvisioner: NSObject, ObservableObject {
         publish {
             self.phase = .idle
             self.progress = 0
-            self.statusText = "Choose a brand and preset to create an ePhone."
+            self.statusText = "选择品牌并预设创建ePhone."
             self.detailText = ""
             self.speedText = ""
             self.logLines = []
@@ -236,7 +236,7 @@ final class OneClickProvisioner: NSObject, ObservableObject {
         publishCurrent(ignoreCancelled: true) {
             self.phase = .idle
             self.progress = 0
-            self.statusText = "Choose a brand and preset to create an ePhone."
+            self.statusText = "选择品牌并预设创建ePhone."
             self.detailText = ""
             self.speedText = ""
             self.logLines = []
@@ -267,9 +267,9 @@ final class OneClickProvisioner: NSObject, ObservableObject {
         do {
             // Step 1: folder.
             setPhase(.preparing, progress: 0.02,
-                     status: "Creating an isolated device folder",
+                     status: "创建孤立的设备文件夹",
                      detail: "ePhones/\(id.uuidString)")
-            appendLog("Created device folder for \(name).")
+            appendLog("为\(name)创建了设备文件夹。")
             try AppPaths.ensureDirectory(directory)
             // Remove the folder that older builds kept archives in, so the
             // space is free before the space check below.
@@ -286,7 +286,7 @@ final class OneClickProvisioner: NSObject, ObservableObject {
             var instance = VirtualPhoneInstance(id: id,
                                                 name: name,
                                                 brand: brand,
-                                                presetName: isLinuxImport ? "Linux / Imported disk" : preset.title,
+                                                presetName: isLinuxImport ? "Linux / 导入磁盘" : preset.title,
                                                 ramMB: ramMB,
                                                 storageGB: storageGB,
                                                 diskImagePath: AppPaths.relativePath(for: directory.appendingPathComponent("system.img")),
@@ -338,9 +338,9 @@ final class OneClickProvisioner: NSObject, ObservableObject {
                 let baseExtension = Self.fileExtension(for: basePreset, url: baseURL)
                 let baseDestination = directory.appendingPathComponent("base.\(baseExtension)")
                 setPhase(.downloading, progress: 0.04,
-                         status: "Downloading the base \(basePreset.title)",
+                         status: "下载底部\(basePreset.title)",
                          detail: basePreset.displayLabel)
-                appendLog("Downloading the base \(basePreset.displayLabel) (\(basePreset.sizeText)).")
+                appendLog("下载基础\(basePreset.displayLabel)(\(basePreset.sizeText)).")
                 _ = try downloadFirmware(url: baseURL,
                                          destination: baseDestination,
                                          expectedBytes: Int64(basePreset.sizeMB) * 1_048_576,
@@ -352,7 +352,7 @@ final class OneClickProvisioner: NSObject, ObservableObject {
                     guard actual == expected else {
                         throw ProvisionError.checksumMismatch(expected: expected, actual: actual)
                     }
-                    appendLog("Verified the base image SHA-256.")
+                    appendLog("验证了基础图像SHA-256.")
                 }
                 baseFirmwareURL = baseDestination
                 try checkCancelled(token: token)
@@ -362,7 +362,7 @@ final class OneClickProvisioner: NSObject, ObservableObject {
             let payloadProgressSpan = basePreset == nil ? 0.52 : 0.40
             if let localFile = localFile {
                 setPhase(.downloading, progress: payloadProgressBase,
-                         status: "Copying the selected firmware file",
+                         status: "复制选中的固件文件",
                          detail: localFile.lastPathComponent)
                 firmwareURL = try copyLocalFirmware(localFile,
                                                     into: directory,
@@ -370,9 +370,9 @@ final class OneClickProvisioner: NSObject, ObservableObject {
                                                     progressSpan: 0.08,
                                                     token: token)
                 setPhase(.downloading, progress: payloadProgressBase + 0.08,
-                         status: "Firmware file ready",
+                         status: "固件文件准备",
                          detail: firmwareURL.lastPathComponent)
-                appendLog("Imported \(firmwareURL.lastPathComponent).")
+                appendLog("进口的\(firmwareURL.lastPathComponent).")
             } else {
                 guard let link = downloadLink, let url = URL(string: link),
                       let scheme = url.scheme?.lowercased(), scheme == "https" || scheme == "http" else {
@@ -381,9 +381,9 @@ final class OneClickProvisioner: NSObject, ObservableObject {
                 let extensionName = Self.fileExtension(for: preset, url: url)
                 let destination = directory.appendingPathComponent("firmware.\(extensionName)")
                 setPhase(.downloading, progress: payloadProgressBase,
-                         status: basePreset == nil ? "Contacting \(url.host ?? "the server")" : "Downloading the \(preset.title) image",
+                         status: basePreset == nil ? "联系\(url.host ?? "the server")" : "下载\(preset.title)图像",
                          detail: preset.displayLabel)
-                appendLog("Downloading \(preset.displayLabel) (\(preset.sizeText)).")
+                appendLog("下载\(preset.displayLabel)(\(preset.sizeText)).")
                 _ = try downloadFirmware(url: url,
                                          destination: destination,
                                          expectedBytes: Int64(preset.sizeMB) * 1_048_576,
@@ -399,7 +399,7 @@ final class OneClickProvisioner: NSObject, ObservableObject {
                     guard actual == expected else {
                         throw ProvisionError.checksumMismatch(expected: expected, actual: actual)
                     }
-                    appendLog("Verified the SHA-256 checksum.")
+                    appendLog("验证了SHA-256的校验值.")
                 } else if let expected = preset.md5?.lowercased(), !expected.isEmpty {
                     // The Internet Archive item publishes an MD5, not a
                     // SHA-256. The downloaded file must match it.
@@ -407,7 +407,7 @@ final class OneClickProvisioner: NSObject, ObservableObject {
                     guard actual == expected else {
                         throw ProvisionError.checksumMismatch(expected: expected, actual: actual)
                     }
-                    appendLog("Verified the MD5 checksum.")
+                    appendLog("验证了 MD5 校验值。")
                 }
             }
             // Extra files for presets that need more than one download
@@ -423,9 +423,9 @@ final class OneClickProvisioner: NSObject, ObservableObject {
                     let extraDestination = directory.appendingPathComponent("extra-\(extra.fileName)")
                     let start = payloadProgressBase + payloadProgressSpan + Double(index) * 0.012
                     setPhase(.downloading, progress: start,
-                             status: "Downloading \(extra.fileName)",
+                             status: "正在下载 \(extra.fileName)",
                              detail: preset.displayLabel)
-                    appendLog("Downloading \(extra.fileName) (\(extra.sizeMB) MB).")
+                    appendLog("下载\(extra.fileName)(\(extra.sizeMB)MB).")
                     _ = try downloadFirmware(url: extraURL,
                                              destination: extraDestination,
                                              expectedBytes: Int64(extra.sizeMB) * 1_048_576,
@@ -436,7 +436,7 @@ final class OneClickProvisioner: NSObject, ObservableObject {
                     guard actual == extra.sha256.lowercased() else {
                         throw ProvisionError.checksumMismatch(expected: extra.sha256, actual: actual)
                     }
-                    appendLog("Verified the SHA-256 of \(extra.fileName).")
+                    appendLog("验证了\(extra.fileName)的SHA-256.")
                     extraURLs.append(extraDestination)
                 }
             }
@@ -450,21 +450,21 @@ final class OneClickProvisioner: NSObject, ObservableObject {
             let hasBase = baseFirmwareURL != nil
             if let baseFirmwareURL = baseFirmwareURL {
                 setPhase(.extracting, progress: 0.60,
-                         status: "Extracting the base \(baseFirmwareURL.lastPathComponent)",
-                         detail: "Reading the archive with a streaming decoder")
-                appendLog("Extracting the base VM archive...")
+                         status: "提取底座\(baseFirmwareURL.lastPathComponent)",
+                         detail: "用流码读取归档")
+                appendLog("正在提取基础 VM 归档...")
                 let baseFiles = try ArchiveExtractor.extract(archive: baseFirmwareURL,
                                                              to: directory,
                                                              progress: { [weak self] fraction in
                     let mapped = 0.60 + (fraction * 0.08)
-                    self?.updateProgress(mapped, detail: "Extracted base \(Int(fraction * 100))%")
+                    self?.updateProgress(mapped, detail: "提取基座\(Int(fraction * 100))%")
                 }, isCancelled: { [weak self] in self?.isCancelled(token: token) ?? true })
                 extracted += baseFiles
-                appendLog("Extracted \(baseFiles.count) base file(s).")
+                appendLog("已提取\(baseFiles.count)碱性文件(s).")
                 // The base archive is not needed again. Delete it now so its
                 // space is free before the payload unpacks.
                 try? FileManager.default.removeItem(at: baseFirmwareURL)
-                appendLog("Deleted the base archive.")
+                appendLog("已删除基础归档。")
                 try checkCancelled(token: token)
             }
             let payloadExtractStart = hasBase ? 0.68 : 0.58
@@ -478,9 +478,9 @@ final class OneClickProvisioner: NSObject, ObservableObject {
                 ? directory
                 : directory.appendingPathComponent(preset.plainFolder)
             setPhase(.extracting, progress: payloadExtractStart,
-                     status: "Extracting \(firmwareURL.lastPathComponent)",
-                     detail: "Reading the archive with a streaming decoder")
-            appendLog("Extracting firmware archive...")
+                     status: "提取\(firmwareURL.lastPathComponent)",
+                     detail: "用流码读取归档")
+            appendLog("正在提取固件归档...")
             // A plain-file preset that declares a raw .bin payload keeps the
             // downloaded file as-is even when it starts with ZIP magic bytes
             // (the Fire OS update is a ZIP-wrapped block OTA and the
@@ -507,41 +507,41 @@ final class OneClickProvisioner: NSObject, ObservableObject {
                     }
                     extracted += [moved]
                 }
-                appendLog("Kept the raw image \(firmwareURL.lastPathComponent).")
+                appendLog("保存原始镜像\(firmwareURL.lastPathComponent).")
             } else {
                 let payloadFiles = try ArchiveExtractor.extract(archive: firmwareURL,
                                                                 to: payloadDir,
                                                                 progress: { [weak self] fraction in
                     let mapped = payloadExtractStart + (fraction * payloadExtractSpan)
-                    self?.updateProgress(mapped, detail: "Extracted \(Int(fraction * 100))%")
+                    self?.updateProgress(mapped, detail: "提取的\(Int(fraction * 100))%")
                 }, isCancelled: { [weak self] in self?.isCancelled(token: token) ?? true })
                 extracted += payloadFiles
-                appendLog("Extracted \(payloadFiles.count) file(s).")
+                appendLog("已提取\(payloadFiles.count)文件(s).")
                 // Delete the archive as soon as it has unpacked, so the phone
                 // does not stay full.
                 try? FileManager.default.removeItem(at: firmwareURL)
-                appendLog("Deleted the firmware archive.")
+                appendLog("删除固件存档。")
             }
             for (index, extraURL) in extraURLs.enumerated() {
                 let folder = preset.extraFiles.indices.contains(index) ? preset.extraFiles[index].folder : "extra"
                 let destinationDir = directory.appendingPathComponent(folder)
                 setPhase(.extracting, progress: payloadExtractStart + payloadExtractSpan,
-                         status: "Unpacking \(extraURL.lastPathComponent)",
-                         detail: "Firmware files")
+                         status: "解包装\(extraURL.lastPathComponent)",
+                         detail: "固件文件")
                 let extraFiles = try ArchiveExtractor.extract(archive: extraURL,
                                                               to: destinationDir,
                                                               progress: { _ in },
                                                               isCancelled: { [weak self] in self?.isCancelled(token: token) ?? true })
                 extracted += extraFiles
-                appendLog("Unpacked \(extraFiles.count) file(s) from \(extraURL.lastPathComponent).")
+                appendLog("未包装的\(extraFiles.count)文件来自\(extraURL.lastPathComponent).")
                 try? FileManager.default.removeItem(at: extraURL)
             }
             try checkCancelled(token: token)
 
             // Step 4: brand specific installation.
             setPhase(.installing, progress: 0.78,
-                     status: "Preparing the \(brand.displayName) boot chain",
-                     detail: "Creating virtual disks and boot arguments")
+                     status: "准备\(brand.displayName)启动链",
+                     detail: "创建虚拟磁盘和启动参数")
             var manifest = try FirmwareInstaller.install(instance: instance,
                                                          catalogItem: isImportedLinux ? nil : preset,
                                                          directory: directory,
@@ -583,13 +583,13 @@ final class OneClickProvisioner: NSObject, ObservableObject {
                 }
                 gsiURL = finalGSI
                 if AndroidSparseImage.isSparse(gsiURL) {
-                    appendLog("The GSI is sparse. Converting it to raw...")
+                    appendLog("GSI很稀少。 正在转换为原始...")
                     let raw = directory.appendingPathComponent("gsi-raw.img")
                     try? FileManager.default.removeItem(at: raw)
                     try AndroidSparseImage.convert(gsiURL,
                                                    to: raw,
                                                    progress: { [weak self] fraction in
-                                                       self?.updateProgress(0.80 + fraction * 0.05, detail: "Converting the sparse GSI \(Int(fraction * 100))%")
+                                                       self?.updateProgress(0.80 + fraction * 0.05, detail: "转换稀少的GSI\(Int(fraction * 100))%")
                                                    },
                                                    isCancelled: { [weak self] in self?.isCancelled(token: token) ?? true })
                     try? FileManager.default.removeItem(at: gsiURL)
@@ -599,17 +599,17 @@ final class OneClickProvisioner: NSObject, ObservableObject {
                 guard gsiBytes > 200 * 1_048_576 else {
                     throw GSIImportError.imageTooSmall(gsiBytes)
                 }
-                appendLog("System image: \(ByteCountFormatter.string(fromByteCount: gsiBytes, countStyle: .file)).")
+                appendLog("系统镜像:\(ByteCountFormatter.string(fromByteCount: gsiBytes, countStyle: .file)).")
                 manifest.gsiDisk = GSIImporter.fileName
-                let systemName = preset.guestSystem ?? "Android GSI"
+                let systemName = preset.guestSystem ?? "Android GSI."
                 let gsiNotes = [
-                    "The guest system is \(systemName), an unofficial community GSI port. ePhone links to it and does not host it. The vendor's firmware terms apply and no open licence is granted.",
-                    "The base is the free LineageOS 24 VM, which supplies the kernel, the two disks and the boot menu. The \(systemName) image is attached as the third disk (vdc).",
-                    "Tap Boot. In the LineageOS boot menu, open Settings and set SELinux to Permissive. Then open Advanced options and choose Boot GSI from /dev/block/vdc. With a GSI attached, the VM uses up to 8 cores, never more than the iPhone has. Its RAM comes from the phone's Guest RAM setting (up to 4 GB), capped by the memory headroom iOS reports for the app. Change it in Settings (RAM tuning).",
-                    "The first boot takes extra time under the interpreter; StikDebug JIT speeds it up."
+                    "客家系统为\(systemName),是非官方社区GSI端口. ePhone链接到它而不提供托管. 供应商的固件条件适用,不发给公开许可证。",
+                    "基地是免费的LineageOS 24 VM,供应内核,两盘和启动菜单.\(systemName)图像作为第三盘(vdc)附着.",
+                    "点击“启动”. 在 LineageOS 启动菜单中,打开设置并设置 SELinux 到 Permissive. 然后打开高级选项并从/dev/block/vdc.中选择 Boot GSI 随着GSI的附着,VM使用高达8个核心,从未超过iPhone拥有. 其RAM来源于手机的GuestRAM设置(最多4GB),该应用程序的可用内存空间iOS报告封顶,在设置(内存调优)中更改.",
+                    "第一个启动在解释器下需要额外时间;StikDebugJIT加速."
                 ]
                 manifest.notes.insert(contentsOf: gsiNotes, at: 0)
-                appendLog("Attached the \(systemName) GSI as the third disk (vdc).")
+                appendLog("附\(systemName)GSI作为第三盘(vdc).")
             }
             try manifest.save(to: directory)
 
@@ -619,12 +619,12 @@ final class OneClickProvisioner: NSObject, ObservableObject {
             } else if let userData = manifest.userDataDisk {
                 instance.snapshotPath = AppPaths.relativePath(for: directory.appendingPathComponent(userData))
             }
-            appendLog("Boot manifest written.")
+            appendLog("写着启动清单")
             try checkCancelled(token: token)
 
             // Step 5: finalize.
             setPhase(.finalizing, progress: 0.95,
-                     status: "Saving the device",
+                     status: "保存设备",
                      detail: "Writing instance.json")
             try checkCancelled(token: token)
             instance.isProvisioned = true
@@ -639,13 +639,13 @@ final class OneClickProvisioner: NSObject, ObservableObject {
             // the unpack did not delete is removed here, and only the
             // unpacked disks remain.
             try? FileManager.default.removeItem(at: firmwareURL)
-            appendLog("Setup finished. Boot needs a compatible QEMU core and a bootable image.")
+            appendLog("设置完成。 Boot需要一个兼容的QEMU核心和一个可启动镜像.")
 
             publishCurrent(ignoreCancelled: true) {
                 self.phase = .completed
                 self.progress = 1.0
-                self.statusText = "\(instance.name) setup finished"
-                self.detailText = "Boot needs a compatible QEMU core and a bootable image."
+                self.statusText = "\(instance.name)设置完成"
+                self.detailText = "Boot需要一个兼容的QEMU核心和一个可启动镜像."
                 self.speedText = ""
                 self.createdInstance = instance
                 self.clearDownloader()
@@ -670,11 +670,11 @@ final class OneClickProvisioner: NSObject, ObservableObject {
             publishCurrent {
                 self.phase = .failed
                 self.progress = 0
-                self.statusText = "Setup stopped"
+                self.statusText = "配置已停止"
                 self.detailText = message
                 self.speedText = ""
                 self.errorMessage = message
-                self.logLines.append("Error: \(message)")
+                self.logLines.append("错误:\(message)")
             }
         }
     }
@@ -692,7 +692,7 @@ final class OneClickProvisioner: NSObject, ObservableObject {
                 return
             } catch {
                 if attempt == 2 {
-                    appendLog("Could not remove the unfinished phone folder: \(error.localizedDescription)")
+                    appendLog("无法删除未完成的手机文件夹:\(error.localizedDescription)")
                 } else {
                     usleep(150_000)
                 }
@@ -722,8 +722,8 @@ final class OneClickProvisioner: NSObject, ObservableObject {
             let speed = bytesPerSecond > 0
                 ? String(format: "%.2f MB/s", bytesPerSecond / 1_048_576)
                 : "Receiving..."
-            let sizeText = "\(ByteCountFormatter.string(fromByteCount: received, countStyle: .file)) of \(total > 0 ? ByteCountFormatter.string(fromByteCount: total, countStyle: .file) : "unknown size")"
-            let status = "Downloading \(url.lastPathComponent)"
+            let sizeText = "\(ByteCountFormatter.string(fromByteCount: received, countStyle: .file)) / \(total > 0 ? ByteCountFormatter.string(fromByteCount: total, countStyle: .file) : "unknown size")"
+            let status = "正在下载 \(url.lastPathComponent)"
             DispatchQueue.main.async {
                 guard let self = self, self.isCurrent(token: token) else { return }
                 self.updateProgressLocked(mapped, status: status, detail: sizeText, speed: speed)
@@ -749,7 +749,7 @@ final class OneClickProvisioner: NSObject, ObservableObject {
         switch finalResult {
         case .success(let file):
             let size = ArchiveExtractor.fileSize(file)
-            appendLog("Download finished (\(ByteCountFormatter.string(fromByteCount: size, countStyle: .file))).")
+            appendLog("下载完成（\(ByteCountFormatter.string(fromByteCount: size, countStyle: .file))）。")
             return file
         case .failure(let error):
             throw error
@@ -789,7 +789,7 @@ final class OneClickProvisioner: NSObject, ObservableObject {
         }
         let size = ArchiveExtractor.fileSize(source)
         guard size > 0 else {
-            throw InstallerError.noPayloadFound("The selected file is empty or cannot be read.")
+            throw InstallerError.noPayloadFound("选中的文件为空或无法读取。")
         }
         let margin: Int64 = 256 * 1_048_576
         let free = AppPaths.freeSpaceBytes()
@@ -800,7 +800,7 @@ final class OneClickProvisioner: NSObject, ObservableObject {
             throw ArchiveError.noSpaceNeeded(requiredBytes: required, freeBytes: free)
         }
         guard FileManager.default.createFile(atPath: destination.path, contents: nil, attributes: nil) else {
-            throw InstallerError.diskCreationFailed("The firmware file could not be created.")
+            throw InstallerError.diskCreationFailed("无法创建固件文件。")
         }
         let input: FileHandle
         let output: FileHandle
@@ -828,7 +828,7 @@ final class OneClickProvisioner: NSObject, ObservableObject {
                 try output.write(contentsOf: chunk)
                 copied += Int64(chunk.count)
                 let fraction = min(1.0, Double(copied) / Double(max(size, 1)))
-                let detail = "Copied \(ByteCountFormatter.string(fromByteCount: copied, countStyle: .file)) of \(ByteCountFormatter.string(fromByteCount: size, countStyle: .file))"
+                let detail = "复制\(ByteCountFormatter.string(fromByteCount: copied, countStyle: .file))of\(ByteCountFormatter.string(fromByteCount: size, countStyle: .file))"
                 updateProgress(progressBase + fraction * progressSpan, detail: detail)
             }
         } catch {
@@ -848,7 +848,7 @@ final class OneClickProvisioner: NSObject, ObservableObject {
         let outOfSpace = (nsError.domain == NSCocoaErrorDomain && nsError.code == NSFileWriteOutOfSpaceError)
             || (nsError.domain == NSPOSIXErrorDomain && nsError.code == Int(ENOSPC))
         if outOfSpace {
-            return ArchiveError.noSpace("Not enough free space to copy the firmware file. Free some space and try again.")
+            return ArchiveError.noSpace("没有足够的空间复制固件文件。 腾出点空间再试一次")
         }
         return ArchiveError.unreadableArchive(error.localizedDescription)
     }

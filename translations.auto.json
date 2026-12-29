@@ -1,0 +1,4114 @@
+[
+  {
+    "template": "{0} MB",
+    "zh": "{0}MB维基百科中的相关条目: 维基语录链接:名人名言 - 文学作品 - 谚语 - 谚语 - 谚语"
+  },
+  {
+    "template": "Apple A15 Bionic",
+    "zh": "苹果 A15 双音"
+  },
+  {
+    "template": "Apple A11 Bionic",
+    "zh": "苹果 A11 双音"
+  },
+  {
+    "template": "{0} cores",
+    "zh": "{0}核心设备"
+  },
+  {
+    "template": "Set by the guest",
+    "zh": "由来宾设定"
+  },
+  {
+    "template": "%.1f GB",
+    "zh": "%.1fGB维基百科中的相关条目: 维基语录链接:名人名言 - 文学作品 - 谚语 - 谚语 - 谚语"
+  },
+  {
+    "template": "Apple A10 Fusion",
+    "zh": "苹果A10组合"
+  },
+  {
+    "template": "Apple A12 Bionic",
+    "zh": "苹果 A12 双音"
+  },
+  {
+    "template": "Apple A13 Bionic",
+    "zh": "苹果 A13 双音"
+  },
+  {
+    "template": "Apple A14 Bionic",
+    "zh": "苹果 A14 双音"
+  },
+  {
+    "template": "Apple A16 Bionic",
+    "zh": "苹果 A16 双音"
+  },
+  {
+    "template": "Apple A20 Pro",
+    "zh": "苹果 A20 Pro 软件"
+  },
+  {
+    "template": "Guest RAM",
+    "zh": "来宾RAM"
+  },
+  {
+    "template": "This iPhone",
+    "zh": "这个iPhone"
+  },
+  {
+    "template": "iPhone 3G",
+    "zh": "iPhone 3G 手机"
+  },
+  {
+    "template": "Apple A18",
+    "zh": "苹果 A18"
+  },
+  {
+    "template": "Apple A19 Pro",
+    "zh": "苹果公司A19 Pro"
+  },
+  {
+    "template": "Apple A9",
+    "zh": "苹果 A9"
+  },
+  {
+    "template": "Choose a brand and preset to create an ePhone.",
+    "zh": "选择品牌并预设创建ePhone."
+  },
+  {
+    "template": "Created userdata.qcow2 ({0} GB virtual).",
+    "zh": "创建了userdata.qcow2({0}GB虚拟)."
+  },
+  {
+    "template": "JIT build",
+    "zh": "JIT大楼"
+  },
+  {
+    "template": "New ePhone",
+    "zh": "新建电子手机"
+  },
+  {
+    "template": "Power Off",
+    "zh": "断电"
+  },
+  {
+    "template": "Proprietary port (no open licence; ePhone does not host it)",
+    "zh": "专有端口( 无开放许可证; ePhone 不主机)"
+  },
+  {
+    "template": "RAM comes from the phone's Guest RAM setting (1 to 2 GB, limited by the memory headroom iOS gives ePhone). The first boot takes extra time under the interpreter; StikDebug JIT speeds it up.",
+    "zh": "RAM来自手机的GuestRAM设置(1-2GB),受内存头室iOS给ePhone的限制. 第一只靴子在解译器下需要额外时间;StikDebugJIT加速."
+  },
+  {
+    "template": "Setup stopped",
+    "zh": "设置已停止"
+  },
+  {
+    "template": "Sparse image converted to raw.",
+    "zh": "Sparse 图像转换为原始。"
+  },
+  {
+    "template": "iPhone 3G 1",
+    "zh": "iPhone 3G 1 手机"
+  },
+  {
+    "template": "interpreter build",
+    "zh": "口译构建"
+  },
+  {
+    "template": "skipped {0} phone{1} with fixed RAM",
+    "zh": "{0}手机 固定{1}"
+  },
+  {
+    "template": "the file was not created",
+    "zh": "文件未创建"
+  },
+  {
+    "template": "updated {0} phone{1}",
+    "zh": "更新的{0}手机{1}"
+  },
+  {
+    "template": "{0} GB",
+    "zh": "{0}GB维基百科中的相关条目: 维基语录链接:名人名言 - 文学作品 - 谚语 - 谚语 - 谚语"
+  },
+  {
+    "template": "{0} already at the recommended RAM",
+    "zh": "{0}已经在建议的RAM中"
+  },
+  {
+    "template": "{0} could not be saved",
+    "zh": "无法保存{0}"
+  },
+  {
+    "template": "2 cores (software emulation)",
+    "zh": "2个核心(软件模拟)"
+  },
+  {
+    "template": "512 MB disk",
+    "zh": "512MB磁盘"
+  },
+  {
+    "template": "6 disks",
+    "zh": "6个磁盘"
+  },
+  {
+    "template": "Alcatel One Touch Fire / Firefox OS",
+    "zh": "阿尔卡特一触火/火狐OS"
+  },
+  {
+    "template": "Apple A17 Pro",
+    "zh": "苹果公司A17 Pro"
+  },
+  {
+    "template": "Apple A18 Pro",
+    "zh": "苹果公司A18 Pro"
+  },
+  {
+    "template": "Apple A19",
+    "zh": "苹果 A19"
+  },
+  {
+    "template": "BlackBerry 10",
+    "zh": "黑莓10号"
+  },
+  {
+    "template": "Boot Log",
+    "zh": "启动日志"
+  },
+  {
+    "template": "Cancel setup",
+    "zh": "取消设置"
+  },
+  {
+    "template": "Check again",
+    "zh": "再检查一遍"
+  },
+  {
+    "template": "Cloning…",
+    "zh": "Cloning…"
+  },
+  {
+    "template": "ColorOS 16",
+    "zh": "颜色OS 16"
+  },
+  {
+    "template": "Core file found",
+    "zh": "找到核心文件"
+  },
+  {
+    "template": "Core not in this build",
+    "zh": "核心不在这栋楼里"
+  },
+  {
+    "template": "Core setup",
+    "zh": "核心设置"
+  },
+  {
+    "template": "Downloading {0}",
+    "zh": "正在下载{0}"
+  },
+  {
+    "template": "Emulator core",
+    "zh": "模拟核心"
+  },
+  {
+    "template": "Extracted kernel and ramdisk from {0}.",
+    "zh": "从{0}中提取出内核和弹盘."
+  },
+  {
+    "template": "Fire / Fire OS 8",
+    "zh": "火灾/火灾操作系统8"
+  },
+  {
+    "template": "Galaxy / One UI 8 GSI (one tap setup)",
+    "zh": "Galaxy / 1 UI 8 GSI(一个窃听装置)"
+  },
+  {
+    "template": "Guest RAM comes from the Guest RAM slider (512 MB to 4 GB, limited by the memory headroom iOS gives ePhone). The first boot takes extra time under the interpreter; StikDebug JIT speeds it up.",
+    "zh": "嘉宾RAM来自嘉宾RAM滑轮(512MB到4GB),受内存头室iOS给ePhone的限制. 首个靴子在解译器下需要额外时间;StikDebugJIT加速."
+  },
+  {
+    "template": "Guest powered off.",
+    "zh": "客机关机了"
+  },
+  {
+    "template": "HiOS 15",
+    "zh": "嗨,15号"
+  },
+  {
+    "template": "Image rules",
+    "zh": "图像规则"
+  },
+  {
+    "template": "Infinix / XOS GSI (one tap setup)",
+    "zh": "Infinix / XOS GSI (一个窃听设置)"
+  },
+  {
+    "template": "JIT ON",
+    "zh": "JIT执行"
+  },
+  {
+    "template": "JIT core in this build",
+    "zh": "本建筑中的JIT核心"
+  },
+  {
+    "template": "JIT memory ready for this app session.",
+    "zh": "JIT内存为本应用会话准备."
+  },
+  {
+    "template": "JIT probe: {0}",
+    "zh": "JIT探测器:{0}"
+  },
+  {
+    "template": "Linux / Ubuntu Touch (x86-64 QEMU image)",
+    "zh": "Linux / Ubuntu Touch (x86-64QEMU图像)"
+  },
+  {
+    "template": "Mate / OpenHarmony 7.0 (QEMU phone)",
+    "zh": "Mate / OpenHarmony 7.0 (QEMU手机)"
+  },
+  {
+    "template": "Microsoft SDK licence",
+    "zh": "Microsoft SDK 许可证"
+  },
+  {
+    "template": "NOPSGSI folder on SourceForge",
+    "zh": "SourceForge 上的 NOPSGSI 文件夹"
+  },
+  {
+    "template": "No changes.",
+    "zh": "无变动。"
+  },
+  {
+    "template": "No phones yet. Each new phone starts at the recommended RAM for this iPhone.",
+    "zh": "还没有手机 每部新手机在为这个iPhone推荐的RAM开始."
+  },
+  {
+    "template": "Not in ePhone's list",
+    "zh": "不在EPhone的列表中"
+  },
+  {
+    "template": "Not reported",
+    "zh": "未报告"
+  },
+  {
+    "template": "OPPO / ColorOS GSI (one tap setup)",
+    "zh": "OPPO / ColorOS GSI (一个窃听设置)"
+  },
+  {
+    "template": "OnePlus / OxygenOS 16 GSI (one tap setup)",
+    "zh": "OnePlus / OxygenOS 16 GSI(一个窃听装置)"
+  },
+  {
+    "template": "Palm / LuneOS (webOS, x86-64 emulator)",
+    "zh": "Palm / LuneOS (webOS, x86- 64 模拟器)"
+  },
+  {
+    "template": "Pixel / LineageOS 24 (QEMU VM)",
+    "zh": "像素 / 线性 OS 24 (QEMUVM)"
+  },
+  {
+    "template": "Power off",
+    "zh": "断电"
+  },
+  {
+    "template": "Power off the phone first. Then add the system image.",
+    "zh": "先关机 然后添加系统镜像."
+  },
+  {
+    "template": "Provisioning profile",
+    "zh": "提供概况"
+  },
+  {
+    "template": "QEMU stopped: {0}",
+    "zh": "QEMU停运:{0}"
+  },
+  {
+    "template": "QuantumOS 1.0",
+    "zh": "量子OS 1.0"
+  },
+  {
+    "template": "Reading the archive with a streaming decoder",
+    "zh": "用流码读取归档"
+  },
+  {
+    "template": "Real systems",
+    "zh": "实际系统"
+  },
+  {
+    "template": "Redmi / HyperOS 2 GSI (one tap setup)",
+    "zh": "Redmi / HyperOS 2 GSI (一个窃听设置)"
+  },
+  {
+    "template": "Samsung firmware port, no open licence",
+    "zh": "三星固件端口,无开放许可证"
+  },
+  {
+    "template": "Setup was cancelled.",
+    "zh": "设置被取消。"
+  },
+  {
+    "template": "Stored setting",
+    "zh": "存储的设置"
+  },
+  {
+    "template": "System image",
+    "zh": "系统镜像"
+  },
+  {
+    "template": "System image: {0}.",
+    "zh": "系统镜像:{0}."
+  },
+  {
+    "template": "Tecno / HiOS GSI (one tap setup)",
+    "zh": "Tecno / HiOS GSI (一个窃听器设置)"
+  },
+  {
+    "template": "Testing the core...",
+    "zh": "测试核心..."
+  },
+  {
+    "template": "The UEFI firmware is missing. Reinstall the app with the QEMU core.",
+    "zh": "UEFI固件不见了 使用QEMU核心安装应用程序."
+  },
+  {
+    "template": "The ZIP end record is missing.",
+    "zh": "ZIP结束记录缺失."
+  },
+  {
+    "template": "The ZIP file is too small.",
+    "zh": "ZIP文件太小了."
+  },
+  {
+    "template": "The central directory entry {0} is damaged.",
+    "zh": "中心目录条目{0}损坏."
+  },
+  {
+    "template": "The central directory entry {0} is truncated.",
+    "zh": "中心目录条目{0}为截图."
+  },
+  {
+    "template": "The central directory offset is not valid.",
+    "zh": "中央目录偏移无效。"
+  },
+  {
+    "template": "The data for {0} is out of range.",
+    "zh": "{0}的数据超出范围."
+  },
+  {
+    "template": "The local header for {0} is damaged.",
+    "zh": "{0}的本地头被损坏."
+  },
+  {
+    "template": "The local header for {0} is out of range.",
+    "zh": "{0}的本地信头超出范围."
+  },
+  {
+    "template": "The phone could not be saved. Free some space and try again.",
+    "zh": "手机无法保存。 腾出点空间再试一次"
+  },
+  {
+    "template": "The stored entry {0} has a bad size.",
+    "zh": "存储的条目{0}尺寸不佳."
+  },
+  {
+    "template": "The system image is sparse. Converting it to raw...",
+    "zh": "系统镜像稀少. 正在转换为原始..."
+  },
+  {
+    "template": "This build has no core for {0}.",
+    "zh": "这个建筑没有{0}的核心."
+  },
+  {
+    "template": "VM disk",
+    "zh": "VM 磁盘"
+  },
+  {
+    "template": "Windows 10 Mobile 14393 (x86)",
+    "zh": "Windows 10 移动式14393(x86)"
+  },
+  {
+    "template": "Writing the boot manifest",
+    "zh": "写入靴子清单"
+  },
+  {
+    "template": "XOS 14",
+    "zh": "第14条"
+  },
+  {
+    "template": "Xiaomi firmware port, no open licence",
+    "zh": "小米固件端口,没有开放许可证"
+  },
+  {
+    "template": "ZIP compression method {0} is not supported.",
+    "zh": "不支持ZIP压缩方法{0}."
+  },
+  {
+    "template": "console=ttyAMA0 androidboot.hardware=ranchu androidboot.selinux=permissive",
+    "zh": "console=ttyAMA0 androidboot.hardware=ranchu androidboot.selinux=permissive"
+  },
+  {
+    "template": "fixed VHD",
+    "zh": "固定 VHD"
+  },
+  {
+    "template": "iPhone 18 Pro Max",
+    "zh": "iPhone 18 Pro 马克斯"
+  },
+  {
+    "template": "iPhone 7",
+    "zh": "iPhone 7 手机"
+  },
+  {
+    "template": "iPhone 7 Plus",
+    "zh": "iPhone 7 附加软件"
+  },
+  {
+    "template": "iPhone 8",
+    "zh": "iPhone 8 手机"
+  },
+  {
+    "template": "iPhone 8 Plus",
+    "zh": "iPhone 8 附加软件"
+  },
+  {
+    "template": "iPhone X",
+    "zh": "iPhone X 请检查url=值 (帮助)."
+  },
+  {
+    "template": "iPhone XS Max",
+    "zh": "iPhone XS 马克斯"
+  },
+  {
+    "template": "{0} of {1}",
+    "zh": "{0} of {1}"
+  },
+  {
+    "template": "\n        ePhone JIT report\n        iOS: {0}\n        JIT on: {1}\n        Debugger attached: {2}\n        Executable memory writable: {3}\n        JIT core in build: {4}\n        JIT memory ready: {5}\n        get-task-allow: {6}\n        Profile: {7}\n        Core: {8} ({9})\n        Probe: {10}\n        ",
+    "zh": "\n        ePhone JIT report\n        iOS: {0}\n        JIT on: {1}\n        Debugger attached: {2}\n        Executable memory writable: {3}\n        JIT core in build: {4}\n        JIT memory ready: {5}\n        get-task-allow: {6}\n        Profile: {7}\n        Core: {8} ({9})\n        Probe: {10}\n        "
+  },
+  {
+    "template": "\n    #include <metal_stdlib>\n    using namespace metal;\n\n    struct VertexOut {\n        float4 position [[position]];\n        float2 uv;\n    };\n\n    vertex VertexOut ephone_vertex(uint vertexID [[vertex_id]]) {\n        float2 positions[3] = { float2(-1.0, -1.0), float2(3.0, -1.0), float2(-1.0, 3.0) };\n        float2 coordinates[3] = { float2(0.0, 1.0), float2(2.0, 1.0), float2(0.0, -1.0) };\n        VertexOut out;\n        out.position = float4(positions[vertexID], 0.0, 1.0);\n        out.uv = coordinates[vertexID];\n        return out;\n    }\n\n    fragment float4 ephone_fragment(VertexOut in [[stage_in]], texture2d<float> screen [[texture(0)]]) {\n        constexpr sampler screenSampler(filter::linear, address::clamp_to_edge);\n        return screen.sample(screenSampler, in.uv);\n    }\n    ",
+    "zh": "\n    #include <metal_stdlib>\n    using namespace metal;\n\n    struct VertexOut {\n        float4 position [[position]];\n        float2 uv;\n    };\n\n    vertex VertexOut ephone_vertex(uint vertexID [[vertex_id]]) {\n        float2 positions[3] = { float2(-1.0, -1.0), float2(3.0, -1.0), float2(-1.0, 3.0) };\n        float2 coordinates[3] = { float2(0.0, 1.0), float2(2.0, 1.0), float2(0.0, -1.0) };\n        VertexOut out;\n        out.position = float4(positions[vertexID], 0.0, 1.0);\n        out.uv = coordinates[vertexID];\n        return out;\n    }\n\n    fragment float4 ephone_fragment(VertexOut in [[stage_in]], texture2d<float> screen [[texture(0)]]) {\n        constexpr sampler screenSampler(filter::linear, address::clamp_to_edge);\n        return screen.sample(screenSampler, in.uv);\n    }\n    "
+  },
+  {
+    "template": "%.0f GB",
+    "zh": "%.0fGB维基百科中的相关条目: 维基语录链接:名人名言 - 文学作品 - 谚语 - 谚语 - 谚语"
+  },
+  {
+    "template": "%.2f GB",
+    "zh": "%.2fGB维基百科中的相关条目: 维基语录链接:名人名言 - 文学作品 - 谚语 - 谚语 - 谚语"
+  },
+  {
+    "template": "1 core",
+    "zh": "1个核心"
+  },
+  {
+    "template": "128 MB (fixed)",
+    "zh": "128MB(固定)"
+  },
+  {
+    "template": "2 cores",
+    "zh": "2个核心"
+  },
+  {
+    "template": "512 MB (fixed)",
+    "zh": "512MB(固定)"
+  },
+  {
+    "template": "6 fixed raw images",
+    "zh": "6 张固定原始图像"
+  },
+  {
+    "template": "8 GB data disk",
+    "zh": "8GB数据磁盘"
+  },
+  {
+    "template": "900 MB disk",
+    "zh": "900MB磁盘"
+  },
+  {
+    "template": "<?xml",
+    "zh": "<?xml"
+  },
+  {
+    "template": "A 2 GB to 11 GB package for one Xiaomi model. It carries that phone's bootloader, modem and vendor files. It does not boot on a generic machine.",
+    "zh": "一个XPH0XZ到11个GB包件,用于一个小米型号. 里面装有手机的装货机 调制解调器和供应商文件 它不启动普通机器。"
+  },
+  {
+    "template": "A 2024 community project with scripts that repack the Fire HD 10 (13th gen, Fire OS 8, Android 11, arm64) factory update for the Android Emulator. No prebuilt image is published. ePhone unpacks the update and builds the system image on the Fire tile itself, so no PC repack is needed.",
+    "zh": "一个2024社区项目,其脚本重新包装了Fire HD 10(13th gen,Fire OS 8,Android 11,arm64)工厂更新的Android模拟器. 没有发布预建图像。 ePhone在火砖本身上解开更新并构建系统镜像,因此不需要PC重新包装."
+  },
+  {
+    "template": "A QEMU core file is on this device. Boot loads it automatically.",
+    "zh": "一个QEMU核心文件就在这个设备上. 靴子自动加载."
+  },
+  {
+    "template": "A QEMU core is loaded for another brand or JIT mode. The next Boot loads the right core.",
+    "zh": "一个QEMU核心被装入另一个品牌或JIT模式. 接下来的靴子加载右核."
+  },
+  {
+    "template": "A community Internet Archive ZIP (2.2 GB) with one 2.9 GB VHD for the Windows 10 Mobile 14393 emulator. Tap Windows Phone, then tap Download Windows 10 Mobile on its setup screen. ePhone verifies the SHA-256, unpacks the ZIP and boots the VHD on the x86 core with q35, Core 2 Duo, 2 cores, 1536 MB RAM and an IDE disk, reaching the Windows 10 Mobile Start screen. This is an outside copy, not Microsoft's server. Microsoft's licence applies.",
+    "zh": "一个社区 互联网档案馆的存檔,存档日期2007-03-05., 互联网档案馆的存檔,存档日期2007-03-02., A Community Internet Archive ZIP (2.2GB), 配有一台2.9GBVHD,用于Windows 10 Mobile 14393模拟器. Tap Windows Phone,然后在它的设置屏幕上Tap Download Windows 10 Mobile. ePhone验证SHA-256,解开ZIP,并将x86核心上的VHD靴子用q35,Core 2 Duo,2个核心,1536MBRAM和一个IDE磁盘,到达Windows 10 Mobile Start屏幕. 这是一份外部副本,不是微软的服务器. 微软的许可申请."
+  },
+  {
+    "template": "A core file exists on this device. The app loads it on Boot.",
+    "zh": "此设备上存在一个核心文件。 应用装在Boot上."
+  },
+  {
+    "template": "A core for another mode is loaded",
+    "zh": "装入了另一个模式的核心"
+  },
+  {
+    "template": "A core is loaded for another phone or mode. The next Boot loads the right core.",
+    "zh": "一个核心被加载到另一个手机或模式. 接下来的靴子加载右核."
+  },
+  {
+    "template": "A core is only the CPU emulator. A bootable firmware image is still required. The iPhone tile does not use QEMU: it runs the bundled S5LBox S5L8900 engine.",
+    "zh": "一个核心只是CPU模拟器. 仍然需要一个可启动的固件图像。 iPhone瓦不使用QEMU:它运行捆绑的S5Lox S5L8900引擎."
+  },
+  {
+    "template": "A debugger is attached and executable memory is writable. ePhone loads the JIT QEMU core and runs TCG JIT. If the JIT core cannot start, ePhone falls back to the interpreter core.",
+    "zh": "调试器被附加, 可执行的内存可写。 ePhone装入JITQEMU核心并运行TCGJIT. 如果JIT核心无法启动,ePhone会回到解释核心."
+  },
+  {
+    "template": "A debugger is attached and this build has a JIT QEMU core. With Xcode or another debugger on a device without TXM, the core makes its own executable mapping. On TXM devices it asks StikDebug for executable memory through the universal.js script: tap Enable JIT in StikDebug below (or assign universal.js to ePhone in StikDebug), keep StikDebug open, and return to ePhone. StikDebug detaches once the region is ready; ePhone reuses that region for later boots. If no mapping can be made, the JIT core falls back to the interpreter core.",
+    "zh": "附带一个调试器,这个建筑有一个JITQEMU核心. 在没有TXM的设备上使用Xcode或另一个调试器,核心可以自行进行可执行映射. 在TXM设备上,它通过Universal.js脚本向StikDebug请求可执行内存:在下面的StikDebug(或指定通用的.js到Stikdebug的ePhone),保持Stikdebug打开,然后返回ePhone. StikDebug在区域准备好后进行调试;ePhone将区域重新用于后期的靴子. 如果无法进行映射,JIT核心会回到解释核心."
+  },
+  {
+    "template": "A debugger is attached, but this build has no JIT QEMU core. ePhone uses the interpreter core.",
+    "zh": "附加了调试器,但这个建筑没有JITQEMU核心. ePhone使用解释器核心."
+  },
+  {
+    "template": "A file being online does not give ePhone the right to redistribute it. Apple and Microsoft system images are not bundled.",
+    "zh": "在线文件不赋予ePhone重新分配它的权利. 苹果和微软系统镜像没有捆绑."
+  },
+  {
+    "template": "A prepared JIT memory region is ready for this app session. ePhone loads the JIT QEMU core and runs TCG JIT, and later boots reuse the same region even after StikDebug detaches. After a full app restart, enable JIT again. If the JIT core cannot start, ePhone falls back to the interpreter core.",
+    "zh": "一个已准备好的JIT内存区域已准备就绪,准备进行这个应用会话. ePhone加载JITQEMU核心并运行TCGJIT,后来靴子甚至在StikDebug调试后再使用同一区域. 在全面app重启后,再次启用JIT. 如果JIT核心无法启动,ePhone会回到解释核心."
+  },
+  {
+    "template": "A stock qemu-ios build uses a different loader interface and library name. It will not load unless it is built with these hooks.",
+    "zh": "一个 stock qemu-ios 架构使用不同的加载器接口和库名. 除非用这些钩子建造它,否则它不会装载."
+  },
+  {
+    "template": "APP RAM",
+    "zh": "APPRAM(英语)."
+  },
+  {
+    "template": "ARMv6 (ePhone engine)",
+    "zh": "ARMv6(电子手机引擎)"
+  },
+  {
+    "template": "About 239 MB from Apple",
+    "zh": "来自苹果的约239MB"
+  },
+  {
+    "template": "About 900 MB after setup",
+    "zh": "设置后约900MB"
+  },
+  {
+    "template": "About {0} GB free at setup",
+    "zh": "大约{0}GB设置免费"
+  },
+  {
+    "template": "About {0} from {1}",
+    "zh": "大约{0}来自{1}"
+  },
+  {
+    "template": "Add System Image (GSI)",
+    "zh": "添加系统镜像( GSI)"
+  },
+  {
+    "template": "Add System Image from URL",
+    "zh": "从URL添加系统镜像"
+  },
+  {
+    "template": "Add a core file (TrollStore only)",
+    "zh": "添加核心文件( 仅滚动文件)"
+  },
+  {
+    "template": "Added the GSI as the third disk (vdc).",
+    "zh": "加入GSI作为第三盘(vdc)."
+  },
+  {
+    "template": "Added {0} to ePhone/cores. Boot loads it.",
+    "zh": "Added {0} to ePhone/cores. Boot loads it."
+  },
+  {
+    "template": "Added {0}, but ePhone cannot use it right now. Expected {1} or {2}.",
+    "zh": "加入了{0},但ePhone目前无法使用. 预期{1}或{2}."
+  },
+  {
+    "template": "Adding the system image. Keep ePhone open.",
+    "zh": "添加系统镜像。 保持ePhone的开放."
+  },
+  {
+    "template": "After setup, open the phone and, in the LineageOS boot menu, set SELinux to Permissive and choose Boot GSI from /dev/block/vdc. The RAM slider starts at the value recommended for this iPhone and can be lowered. A GSI uses up to 8 cores, never more than this iPhone has.",
+    "zh": "设置后,打开手机,并在LineageOS的靴子菜单中,将 SELinux 设置为 Permissive 并从/dev/block/vdc.中选择 Boot GSIRAM滑块开始于为此iPhone推荐的数值,并可降低. 一个GSI最多使用8个核心,从未超过这个iPhone所拥有的."
+  },
+  {
+    "template": "Alcatel One Touch Fire stock firmware (Internet Archive)",
+    "zh": "Alcatel One Touch Fire 股票公司软件(互联网档案馆)"
+  },
+  {
+    "template": "Alcatel · Firefox OS 1.3",
+    "zh": "阿尔卡特-火狐OS 1.3"
+  },
+  {
+    "template": "Allowed range",
+    "zh": "允许的范围"
+  },
+  {
+    "template": "Amazon Fire tablet software updates (Fire HD 10, 13th Gen)",
+    "zh": "亚马逊 火平板软件更新(Fire HD 10,13th Gen)"
+  },
+  {
+    "template": "Amazon proprietary",
+    "zh": "亚马逊专有"
+  },
+  {
+    "template": "Amazon proprietary · community scripts",
+    "zh": "亚马逊专有 ^ 社区脚本"
+  },
+  {
+    "template": "Amazon publishes Fire OS as block update files for Fire tablets. The Fire tile's preset downloads the real Fire OS 8.3.3.8 update for the Fire HD 10 (13th Gen) from Amazon's own update server (1.4 GB) and checks its SHA-256. ePhone unpacks the update, builds a raw system image from the transfer list and the Brotli system data, and boots Fire OS on the ARM core with its own kernel and ramdisk and a data disk. The Guest RAM slider covers 512 MB to 4 GB (2 GB default). Amazon's terms apply.",
+    "zh": "Amazon发布Fire OS作为Fire平板电脑的块更新文件. \"火砖\"预设下载了亚马逊自己的更新服务器(1.4GB)对\"火砖\"(Fire HD 10)(13th Gen)进行真实的OS 8.3.3.8更新,并检查其SHA-256. ePhone解开更新,从传输列表和Brotli系统数据中构建一个原始的系统镜像,并在ARM核心上用自己的内核和ramdisk和一个数据磁盘将Fire OS靴子. GuestRAM滑轮覆盖512MB至4GB(2GB默认). 亚马逊条款适用."
+  },
+  {
+    "template": "Amazon · Fire OS 8",
+    "zh": "亚马逊-火 OS 8"
+  },
+  {
+    "template": "Amazon's own Fire OS 8.3.3.8 update for the Fire HD 10 (13th Gen), the real Fire OS block update (1.4 GB) from Amazon's update server. ePhone checks the SHA-256, unpacks boot.img, system.transfer.list and system.new.dat.br under fireos/, rebuilds the raw system.img on the phone, keeps the kernel and ramdisk from boot.img and boots Fire OS on the ARM engine (cortex-a57, 2 cores). The Guest RAM slider covers 512 MB to 4 GB (2 GB default). Setup needs about 7 GB free. Amazon's terms apply; ePhone does not host the file.",
+    "zh": "亚马逊自己的Fire OS 8.3.3.3.8更新为Fire HD 10(13th Gen),真实的Fire OS块更新(1.4GB)来自亚马逊的更新服务器. ePhone检查SHA-256,解开boot.img,system.transform.list和system.new.dat.br在fireos/下,重建手机上的原生system.img,保留boot.img的内核和Ramdisk以及ARM引擎上的靴子Fire OS(cortex-a57,2核心). GuestRAM滑轮覆盖512MB至4GB(2GB默认). 设置需要约7GB免费. 亚马逊条款适用;ePhone不托管文件."
+  },
+  {
+    "template": "Amazon's update server",
+    "zh": "亚马逊更新服务器"
+  },
+  {
+    "template": "Amazon: rebuilding system.img from system.transfer.list and system.new.dat.br...",
+    "zh": "亚马逊:从系统. transfer.list and system. new.dat.br重建system.img..."
+  },
+  {
+    "template": "An ARM64 system image for the LineageOS VM. The SamuraiArtem project shows a HyperOS 3 GSI booting in QEMU. The Redmi tile also has a one-tap HyperOS preset that uses a different copy (HyperOS 2.0.3.0, from the Internet Archive). You can still save this image yourself and choose Add System Image (GSI) and Boot GSI from /dev/block/vdc. The image is a proprietary port with no open licence; ePhone does not host it.",
+    "zh": "用于LineageOS VM的ARM64系统镜像. SamuraiArtem项目显示在QEMU推出HyperOS 3 GSI. Redmi牌还有一塔普HyperOS预设,使用不同的拷贝(HyperOS 2.0.3.0,来自互联网档案馆). 您仍然可以自己保存此图像并从/dev/block/vdc.中选择添加系统镜像( GSI) 和 Boot GSI 该图像是一个没有开放许可证的专有端口;ePhone不主机."
+  },
+  {
+    "template": "An ARM64 system image ported from Samsung firmware. The Samsung tile has a one-tap One UI 8 preset that downloads the free LineageOS 24 VM as the base and attaches the One UI image as the third disk. ePhone does not host it.",
+    "zh": "从三星固件移植的ARM64系统镜像. 三星瓷砖有一个单塔One UI 8预设,将免费的LineageOS 24 VM下载作为底盘,并将One UI图像附加为第三盘. ePhone没有主机."
+  },
+  {
+    "template": "An unofficial ColorOS 16 GSI port from OPPO/OnePlus ColorOS firmware (OP64DDL1) by Mystic GSI, from the project's free SourceForge folder. ePhone links to it and does not host it; the vendor's firmware terms apply and no open licence is granted. One tap also downloads the free LineageOS 24 VM (1.07 GB) as the base and attaches the ColorOS image as the third disk. Setup needs about 18 GB free. In the LineageOS boot menu, set SELinux to Permissive and choose Boot GSI from /dev/block/vdc.",
+    "zh": "一个非正式的ColorOS 16 GSI端口来自OPPO/OnePlusColorOS固件(OP64DDL1),由Mystic GSI提供,来自项目的自由SourceForge文件夹. ePhone链接到它,而不主机;供应商的固件条件适用,不发给公开许可证。 一个水龙头还下载了免费的LineageOS 24 VM(1.07GB)作为底盘,并将ColorOS图像附加为第三盘. 设置需要约18GB免费. 在 LineageOS 靴子菜单中,将 SELinux 设置为允许并选择/dev/block/vdc.的 Boot GSI"
+  },
+  {
+    "template": "An unofficial HiOS 15 GSI port for TECNO phones (CM5, build 112074, December 2026) from the free community NOPSGSI project on SourceForge. ePhone links to it and does not host it; the vendor's firmware terms apply and no open licence is granted. One tap also downloads the free LineageOS 24 VM (1.07 GB) as the base and attaches the HiOS image as the third disk. Setup needs about 22 GB free. In the LineageOS boot menu, set SELinux to Permissive and choose Boot GSI from /dev/block/vdc.",
+    "zh": "一个非正式的HiOS 15 GSI端口,用于TECHNO手机(CM5,建築112074,2026年12月),来自SourceForge上的免费社区NOPSGSI项目. ePhone链接到它,而不主机;供应商的固件条件适用,不发给公开许可证。 一个水龙头还下载了自由LineageOS 24 VM(1.07GB)作为底盘,并将HiOS图像作为第三盘附加. 设置需要约22GB免费. 在 LineageOS 靴子菜单中,将 SELinux 设置为允许并选择/dev/block/vdc.的 Boot GSI"
+  },
+  {
+    "template": "An unofficial HyperOS 2 GSI port from Xiaomi 12S Ultra firmware by beyondgsi, from a community Internet Archive item. ePhone links to it and does not host it; Xiaomi's firmware terms apply and no open licence is granted. One tap also downloads the free LineageOS 24 VM (1.07 GB) as the base and attaches the 6.1 GB raw image as the third disk. Setup needs about 11 GB free. In the LineageOS boot menu, set SELinux to Permissive and choose Boot GSI from /dev/block/vdc.",
+    "zh": "一个非官方的HyperOS 2 GSI端口,来自Xiaomi 12S Ultra固件 by Bondigsi, 来自一个社区 互联网档案馆的存檔,存档日期2013-03-02. ePhone链接到它而不主机;小美的固件条款适用,不授予开放许可证. 一个水龙头还下载了自由LineageOS 24 VM(1.07GB)作为底盘,并将6.1GB原始图像作为第三盘. 设置需要约11GB免费. 在 LineageOS 靴子菜单中,将 SELinux 设置为允许并选择/dev/block/vdc.的 Boot GSI"
+  },
+  {
+    "template": "An unofficial One UI 8 GSI port from Samsung Galaxy Z Flip 6 (F741B) firmware by Mystic GSI, from a community Internet Archive copy of the MysticGSI ZIP. ePhone links to it and does not host it; Samsung's firmware terms apply and no open licence is granted. One tap also downloads the free LineageOS 24 VM (1.07 GB) as the base and attaches the One UI image as the third disk. Setup needs about 17 GB free. In the LineageOS boot menu, set SELinux to Permissive and choose Boot GSI from /dev/block/vdc.",
+    "zh": "一个非官方的UI 8 GSI端口来自三星Galaxy Z Flip 6(F741B)固件,由Mystic GSI提供,来自社区 互联网档案馆的存檔,存档日期2013-09-02. ePhone链接到它而不主机;三星的固件条款适用,不授予开放许可证. 一个水龙头还下载了免费的LineageOS 24 VM(1.07GB)作为底盘,并附加了One UI图像作为第三盘. 设置需要约17GB免费. 在 LineageOS 靴子菜单中,将 SELinux 设置为允许并选择/dev/block/vdc.的 Boot GSI"
+  },
+  {
+    "template": "An unofficial OxygenOS 16 GSI port from OnePlus (OP595DL1) firmware by Mystic GSI, from the project's free SourceForge folder. ePhone checks the MD5 of the 5.0 GB ZIP (one 9.5 GB system.img inside). ePhone links to it and does not host it; OnePlus firmware terms apply and no open licence is granted. One tap also downloads the free LineageOS 24 VM (1.07 GB) as the base and attaches the OxygenOS image as the third disk. Setup needs about 20 GB free. In the LineageOS boot menu, set SELinux to Permissive and choose Boot GSI from /dev/block/vdc.",
+    "zh": "一个来自OnePlus(OP595DL1)的非官方OxygenOS 16 GSI端口由Mystic GSI提供的固件,来自项目的免费SourceForge文件夹. ePhone检查5.0GBZIP(内部一个9.5GBsystem.img)的MD5. ePhone链接到它而不主机; OnePlus 固件条款适用,不授予开放许可证. 一个水龙头还下载了免费的LineageOS 24 VM(1.07GB)作为底盘,并将OxygenOS图像作为第三盘附加. 设置需要约20GB免费. 在 LineageOS 启动菜单中,将 SELinux 设定为允许并选择/dev/block/vdc.的 Boot GSI"
+  },
+  {
+    "template": "An unofficial XOS 14 GSI port for Infinix phones (X6882, build 260116V1721, November 2026) from the free community NOPSGSI project on SourceForge. ePhone links to it and does not host it; the vendor's firmware terms apply and no open licence is granted. One tap also downloads the free LineageOS 24 VM (1.07 GB) as the base and attaches the XOS image as the third disk. Setup needs about 19 GB free. In the LineageOS boot menu, set SELinux to Permissive and choose Boot GSI from /dev/block/vdc.",
+    "zh": "一个非官方的XOS 14 GSI端口用于Infinix手机(X6882,建置260116V1721,2026年11月),来自SourceForge上的免费社区NOPSGSI项目. ePhone链接到它,而不主机;供应商的固件条件适用,不发给公开许可证。 一盘还下载了自由LineageOS 24 VM(1.07GB)作为底盘,并将XOS图像作为第三盘附. 设置需要约19GB免费. 在 LineageOS 靴子菜单中,将 SELinux 设置为允许并选择/dev/block/vdc.的 Boot GSI"
+  },
+  {
+    "template": "Android GSI",
+    "zh": "Android GSI (英语)."
+  },
+  {
+    "template": "Android VM",
+    "zh": "机器人 VM"
+  },
+  {
+    "template": "Android VM: {0}, {1}, {2}.",
+    "zh": "安卓VM:{0},{1},{2}."
+  },
+  {
+    "template": "Apple and vendor images stay on the owner's server. The app downloads from that server or opens its page. ePhone does not mirror the file.",
+    "zh": "苹果和销售商的图像留在所有者的服务器上. 该应用程序从该服务器下载或打开其页面. ePhone 不映射文件。"
+  },
+  {
+    "template": "Apple firmware is not included. ePhone downloads the iPhone 3G firmware directly from Apple, or you can import an iPhone 3G 3.1.3 IPSW you already have. Setup needs about 1.5 GB free while it works.",
+    "zh": "苹果固件不包括在内. ePhone直接从苹果公司下载iPhone 3G固件,或者可以导入已经拥有的iPhone 3G 3.1.3 IPSW. 设置在工作时需要约1.5GB免费."
+  },
+  {
+    "template": "Apple's firmware server answered with error {0}.",
+    "zh": "苹果公司的固件服务器答错{0}."
+  },
+  {
+    "template": "At boot ePhone uses {0} instead of the stored {1} (profile limits and iOS headroom).",
+    "zh": "在靴子ePhone使用{0},而不是存储的{1}(规格限制和iOS头室)."
+  },
+  {
+    "template": "Attached the UEFI firmware.",
+    "zh": "附有UEFI固件."
+  },
+  {
+    "template": "Attached the Windows Phone disk as {0}.",
+    "zh": "随附Windows Phone磁盘为{0}."
+  },
+  {
+    "template": "Attached the bundled UEFI firmware.",
+    "zh": "附上捆绑的UEFI固件."
+  },
+  {
+    "template": "Attached the {0} GSI as the third disk (vdc).",
+    "zh": "附{0}GSI作为第三盘(vdc)."
+  },
+  {
+    "template": "BetaArchive install thread",
+    "zh": "BetaArchive 安装线程"
+  },
+  {
+    "template": "BetaWiki installation guide",
+    "zh": "BetaWiki 安装指南"
+  },
+  {
+    "template": "BlackBerry / BlackBerry 10 Simulator (x86 VM)",
+    "zh": "BlackBerry / BlackBerry 10 模拟器(x86 VM)"
+  },
+  {
+    "template": "BlackBerry 10 Device Simulator (Internet Archive)",
+    "zh": "BlackBerry 10 设备模拟器( 互联网存档)"
+  },
+  {
+    "template": "BlackBerry 10 Device Simulator for Linux, BB10 10.3.1 build 2576 (2015), 1.1 GB, MD5 656be03a81498b498aeb759cc95e05d6. The BlackBerry tile preset checks the MD5, pulls the simulator ZIP out of the installer, unpacks the VMware disk under blackberry/ and deletes the installer and the intermediate ZIP. ePhone sets it up on the x86 core with the PC machine, SeaBIOS, an IDE disk, USB input and an e1000 network card (2 cores, 1–2 GB RAM). The sparse disk starts at about 1.9 GB and can grow to its 8 GB virtual size. The vendor's terms apply.",
+    "zh": "BlackBerry 10 设备模拟器用于 Linux, BB10 10.3.1 建筑 2576 (2015), 1.1GB, MD5 656be03a81498b498aeb759cc95e05d6. 黑莓瓷砖预设检查MD5,将模拟器ZIP从安装器中拉出,在黑莓/下拆卸VMware磁盘,并删除安装器和中间ZIP. ePhone用PC机,SeaBIOS,一台IDE磁盘,USB输入和一台e1000网络卡(2个核心,1–2个GBRAM)在x86核心上设置. 稀疏的磁盘开始于约1.9GB,并可以发展到其8GB虚拟尺寸. 供应商的条件适用。"
+  },
+  {
+    "template": "BlackBerry 10 Simulator (x86 VM)",
+    "zh": "BlackBerry 10 模拟器 (x86 VM)"
+  },
+  {
+    "template": "BlackBerry 10 Simulator, unpacked from the installer for the x86 core.",
+    "zh": "BlackBerry 10模拟器,从安装器中拆卸,用于x86核心."
+  },
+  {
+    "template": "BlackBerry 10 is discontinued, but BlackBerry's own BlackBerry 10 Device Simulator for Linux (BB10 10.3.1 build 2576, 2015) is the real OS image the company released for app testing. The BlackBerry tile has one preset: it downloads that 1.1 GB simulator installer from a community Internet Archive copy, checks the MD5, pulls the simulator ZIP out of the installer, unpacks the VMware disk under blackberry/ and deletes the installer and the intermediate ZIP. A simulator ZIP or .vmdk disk imported on the tile is set up the same way. ePhone sets it up on the x86 core with the PC machine, SeaBIOS, an IDE disk, USB input and an e1000 network card (2 cores, 1–2 GB RAM). The sparse simulator disk starts at about 1.9 GB and can grow to its 8 GB virtual size as BlackBerry 10 writes, so keep free space for it. The vendor's terms apply.",
+    "zh": "BlackBerry 10已停用,但BlackBerry自己的BlackBerry 10设备模拟器(BB10 10.3.1 build 2576, 2015)是公司发布的用于应用测试的真实OS图像. BlackBerry瓷砖有一个预设:从社区互联网存档副本下载1.1GB模拟器安装器,检查MD5,将模拟器ZIP从安装器中拉出,在黑莓/下解包VMware磁盘,并删除安装器和中间ZIP. 在瓷砖上导入的模拟器ZIP或.vmdk磁盘的设置方式相同. ePhone用PC机,SeaBIOS,一台IDE磁盘,USB输入和一台e1000网络卡(2个核心,1–2个GBRAM)在x86核心上设置. 稀疏的模拟器磁盘开始于约1.9GB,并可以像BlackBerry 10写的那样成长到它的8GB虚拟大小,因此保持它的空闲空间. 供应商的条件适用。"
+  },
+  {
+    "template": "BlackBerry 10 simulator disk (grows to 8 GB)",
+    "zh": "BlackBerry 10 模拟磁盘(显示为 8GB)"
+  },
+  {
+    "template": "BlackBerry 10.3.1 · simulator VM (x86)",
+    "zh": "BlackBerry 10.3.1 模拟器 VM(x86)"
+  },
+  {
+    "template": "BlackBerry 10: pulling the simulator ZIP out of the installer...",
+    "zh": "BlackBerry 10:将模拟器ZIP从安装器中拉出..."
+  },
+  {
+    "template": "BlackBerry 10: unpacking the simulator disk...",
+    "zh": "BlackBerry 10:解开模拟磁盘..."
+  },
+  {
+    "template": "BlackBerry 10: {0} is ready for the x86 core.",
+    "zh": "BlackBerry 10:{0}为x86核心准备."
+  },
+  {
+    "template": "BlackBerry · 10 Simulator",
+    "zh": "BlackBerry 10 模拟器"
+  },
+  {
+    "template": "BlackBerry's own BlackBerry 10 Device Simulator for Linux (BB10 10.3.1 build 2576, 2015), the real BlackBerry 10 OS image released for app testing, from a community Internet Archive copy. ePhone checks the MD5. BlackBerry 10 is discontinued and the vendor's terms apply.",
+    "zh": "BlackBerry自己的BlackBerry 10设备模拟器为Linux(BB10 10.3.1 build 2576, 2015),真实的BlackBerry 10 OS图像发布用于应用测试,来自社区 互联网档案馆的存檔,存档日期2014-03-02. ePhone检查MD5. BlackBerry 10停用,适用卖主条款."
+  },
+  {
+    "template": "BlackBerry's own BlackBerry 10 Device Simulator for Linux (BB10 10.3.1 build 2576, 2015), the real BlackBerry 10 OS image that BlackBerry released for app testing, from a community Internet Archive copy. ePhone checks the MD5, pulls the simulator ZIP out of the installer, unpacks the VMware VMDK disk under blackberry/ and deletes the 1.13 GB intermediate ZIP and the 1.16 GB installer. A simulator ZIP or .vmdk disk imported on the tile is set up the same way. ePhone sets it up on the x86 core with the PC machine, SeaBIOS, an IDE disk, USB input and an e1000 network card. The sparse disk starts at about 1.9 GB and can grow to its 8 GB virtual size as BlackBerry 10 writes, so keep free space for it. BlackBerry 10 is discontinued and the vendor's terms apply.",
+    "zh": "BlackBerry自己的BlackBerry 10设备模拟器为Linux(BB10 10.3.1 build 2576, 2015),BlackBerry发布的用于应用测试的真实BlackBerry 10 OS图像,来自社区 互联网档案馆的存檔,存档日期2014-03-02. ePhone检查MD5,将模拟器ZIP从安装器中拉出,在黑莓/下拆卸VMware VMDK磁盘,并删除1.13GB中间体ZIP和1.16GB安装器. 在瓷砖上导入的模拟器ZIP或.vmdk磁盘的设置方式相同. ePhone用PC机,SeaBIOS,一台IDE磁盘,USB输入和一台e1000网络卡在x86核心上设置. 稀疏的磁盘开始于约1.9GB,并且可以像BlackBerry 10所写的那样增长到其8GB的虚拟大小,因此保持其自由空间. BlackBerry 10停用,适用卖主条款."
+  },
+  {
+    "template": "Boot blocked: a QEMU machine is still running.",
+    "zh": "Boot屏蔽:一台QEMU机仍在运行."
+  },
+  {
+    "template": "Boot blocked: {0}",
+    "zh": "靴子被屏蔽:{0}"
+  },
+  {
+    "template": "Boot failed: {0}",
+    "zh": "Boot 失败:{0}"
+  },
+  {
+    "template": "Boot manifest written.",
+    "zh": "写着靴子清单"
+  },
+  {
+    "template": "Boot needs a compatible QEMU core and a bootable image.",
+    "zh": "Boot需要一个兼容的QEMU核心和一个可启动的图像."
+  },
+  {
+    "template": "Boot stopped",
+    "zh": "启动停止"
+  },
+  {
+    "template": "Boot {0}",
+    "zh": "靴子{0}"
+  },
+  {
+    "template": "Booting iPhone OS. The first boot takes a few minutes; keep this screen open.",
+    "zh": "启动 iPhone OS. 第一个靴子需要几分钟;保持这个屏幕打开."
+  },
+  {
+    "template": "Booting iPhone OS…",
+    "zh": "启动 iPhone OS..."
+  },
+  {
+    "template": "Bring your own",
+    "zh": "带上你自己的"
+  },
+  {
+    "template": "BuildManifest.plist is present but could not be decoded.",
+    "zh": "BuildManifest.plist存在,但无法解码."
+  },
+  {
+    "template": "Built by the jqssun project from LineageOS. Downloaded from its GitHub release; ePhone does not mirror it. No Google apps.",
+    "zh": "由LineageOS的jqssun项目建造. 从它的 GitHub 发布中下载; ePhone 不镜像它。 没有Google应用程序."
+  },
+  {
+    "template": "CORE STATUS",
+    "zh": "核心地位"
+  },
+  {
+    "template": "CURRENT CATALOGUE",
+    "zh": "目前喀麦隆"
+  },
+  {
+    "template": "Cannot clone the device: {0}",
+    "zh": "无法复制设备:{0}"
+  },
+  {
+    "template": "Cannot create the disk image: {0}",
+    "zh": "无法创建磁盘图像:{0}"
+  },
+  {
+    "template": "Cannot read the archive: {0}",
+    "zh": "无法读取归档:{0}"
+  },
+  {
+    "template": "Cannot store the firmware: {0}",
+    "zh": "无法存储固件:{0}"
+  },
+  {
+    "template": "Cannot write the converted image: {0}",
+    "zh": "无法写入已转换的图像:{0}"
+  },
+  {
+    "template": "Cannot write the disk image: {0}",
+    "zh": "无法写入磁盘图像:{0}"
+  },
+  {
+    "template": "Change RAM",
+    "zh": "更改RAM"
+  },
+  {
+    "template": "Change RAM for {0}",
+    "zh": "更改RAM为{0}"
+  },
+  {
+    "template": "ColorOS 16 GSI",
+    "zh": "颜色 16 GSI"
+  },
+  {
+    "template": "ColorOS 16 · Android 16 · ARM64",
+    "zh": "ColorOS 16 — Android 16 — ARM64"
+  },
+  {
+    "template": "ColorOS has a one-tap GSI preset.",
+    "zh": "ColorOS有一个单调GSI预设."
+  },
+  {
+    "template": "Confirm get-task-allow shows Present above.",
+    "zh": "确认得到任务记录 上面显示。"
+  },
+  {
+    "template": "Console log",
+    "zh": "控制台日志"
+  },
+  {
+    "template": "Contacting Apple's firmware list…",
+    "zh": "正在联系苹果公司的固件列表..."
+  },
+  {
+    "template": "Contacting {0}",
+    "zh": "联系{0}"
+  },
+  {
+    "template": "Converting the sparse GSI {0}%",
+    "zh": "转换稀少的GSI{0}%"
+  },
+  {
+    "template": "Copied the system image to system.img",
+    "zh": "将系统镜像复制到system.img"
+  },
+  {
+    "template": "Copied {0} of {1}",
+    "zh": "复制{0}of{1}"
+  },
+  {
+    "template": "Copy report",
+    "zh": "复制报告"
+  },
+  {
+    "template": "Copying the selected firmware file",
+    "zh": "复制选中的固件文件"
+  },
+  {
+    "template": "Core in the app. Boot loads it automatically.",
+    "zh": "应用程序核心. 靴子自动加载."
+  },
+  {
+    "template": "Core installed",
+    "zh": "核心已安装"
+  },
+  {
+    "template": "Core loaded",
+    "zh": "核心已装入"
+  },
+  {
+    "template": "Core loaded for another mode",
+    "zh": "为其它模式装入核心"
+  },
+  {
+    "template": "Core loaded, but it has no frame copy hook (ephone_qemu_copy_frame). ePhone cannot show its screen safely. The core was unloaded. {0}",
+    "zh": "Core loaded, but it has no frame copy hook (ephone_qemu_copy_frame). ePhone cannot show its screen safely. The core was unloaded. {0}"
+  },
+  {
+    "template": "Core not found",
+    "zh": "找不到核心"
+  },
+  {
+    "template": "Could not clone {0}",
+    "zh": "无法复制{0}"
+  },
+  {
+    "template": "Could not delete {0}",
+    "zh": "无法删除{0}"
+  },
+  {
+    "template": "Could not remove the unfinished phone folder: {0}",
+    "zh": "无法删除未完成的手机文件夹:{0}"
+  },
+  {
+    "template": "Create a phone in one tap. Xubit, Linux, Pixel, Galaxy, Redmi, OnePlus, OPPO, Tecno, Infinix, Mate, Palm, Alcatel, BlackBerry, Windows Phone, Amazon and iPhone each install from a preset and boot on their own engine.",
+    "zh": "在一个水龙头里创建一个手机。 Xubit, Linux, Pixel, Galaxy, Redmi, OnePlus, OPPO, Tecno, Infinix, Mate, Palm, Alcatel, BlackBerry, Windows Phone, Amazon和iPhone 各自从自己引擎上的预设和启动装置安装."
+  },
+  {
+    "template": "Create your first ePhone",
+    "zh": "创建您的第一个电子手机"
+  },
+  {
+    "template": "Created device folder for {0}.",
+    "zh": "为{0}创建了设备文件夹。"
+  },
+  {
+    "template": "Created nand.img ({0} GB sparse NAND).",
+    "zh": "创建了nand.img({0}GB稀疏的NAND)."
+  },
+  {
+    "template": "Creating an isolated device folder",
+    "zh": "创建孤立的设备文件夹"
+  },
+  {
+    "template": "Creating virtual disks and boot arguments",
+    "zh": "创建虚拟磁盘和启动参数"
+  },
+  {
+    "template": "Credits and licenses",
+    "zh": "信贷和许可证"
+  },
+  {
+    "template": "Data disk",
+    "zh": "数据磁盘"
+  },
+  {
+    "template": "Debugger attached",
+    "zh": "已附加调试器"
+  },
+  {
+    "template": "Debugger attached — ePhone will try the JIT core.",
+    "zh": "调试器附着——ePhone将尝试JIT核心."
+  },
+  {
+    "template": "Debugger attached — no JIT core in this build",
+    "zh": "调试器附着- 本建筑中没有JIT核心"
+  },
+  {
+    "template": "Decompressing the kernel…",
+    "zh": "解压内核..."
+  },
+  {
+    "template": "Decompression failed: {0}",
+    "zh": "解压失败:{0}"
+  },
+  {
+    "template": "Decrypting the firmware…",
+    "zh": "解密固件时..."
+  },
+  {
+    "template": "Delete {0}?",
+    "zh": "删除{0}?"
+  },
+  {
+    "template": "Deleted the base archive.",
+    "zh": "已删除基础归档。"
+  },
+  {
+    "template": "Deleted the firmware archive.",
+    "zh": "删除固件存档。"
+  },
+  {
+    "template": "Device check and recommendations",
+    "zh": "设备检查和建议"
+  },
+  {
+    "template": "Device only",
+    "zh": "只有设备"
+  },
+  {
+    "template": "Discord: support and updates",
+    "zh": "Discord: 支持和更新"
+  },
+  {
+    "template": "Docs and help",
+    "zh": "医生和帮助"
+  },
+  {
+    "template": "Docs and phone notes",
+    "zh": "医生和手机记录"
+  },
+  {
+    "template": "Download and add",
+    "zh": "下载和添加"
+  },
+  {
+    "template": "Download finished ({0}).",
+    "zh": "下载完成({0})."
+  },
+  {
+    "template": "Download fit",
+    "zh": "下载适合"
+  },
+  {
+    "template": "Download iPhone OS 3.1.3",
+    "zh": "下载 iPhone OS 3.1.3"
+  },
+  {
+    "template": "Download {0}",
+    "zh": "下载{0}"
+  },
+  {
+    "template": "Downloaded from an outside archive, not from the owner. ePhone does not mirror the file.",
+    "zh": "从外部档案中下载,而不是从所有者那里下载. ePhone 不映射文件。"
+  },
+  {
+    "template": "Downloaded from the owner's server or linked page. Not mirrored by ePhone.",
+    "zh": "从所有者的服务器或链接页面下载. 没有被ePhone镜像."
+  },
+  {
+    "template": "Downloading iPhone OS 3.1.3 from Apple…",
+    "zh": "从苹果下载iPhone OS 3.1.3..."
+  },
+  {
+    "template": "Downloading iPhone OS 3.1.3 from Apple… {0}",
+    "zh": "从苹果下载iPhone OS 3.1.3...{0}"
+  },
+  {
+    "template": "Downloading the base {0}",
+    "zh": "下载底部{0}"
+  },
+  {
+    "template": "Downloading the base {0} ({1}).",
+    "zh": "下载基础{0}({1})."
+  },
+  {
+    "template": "Downloading the {0} image",
+    "zh": "下载{0}图像"
+  },
+  {
+    "template": "Downloading {0} ({1} MB).",
+    "zh": "下载{0}({1}MB)."
+  },
+  {
+    "template": "Downloading {0} ({1}).",
+    "zh": "下载{0}({1})."
+  },
+  {
+    "template": "EDK2 / AAVMF",
+    "zh": "EDK2 / AAVMF 设备"
+  },
+  {
+    "template": "EMULATOR CORE",
+    "zh": "经济、社会和文化权利"
+  },
+  {
+    "template": "Emulator Core",
+    "zh": "模拟核心"
+  },
+  {
+    "template": "Emulator core missing",
+    "zh": "模拟核心缺失"
+  },
+  {
+    "template": "Emulator engines",
+    "zh": "模拟引擎"
+  },
+  {
+    "template": "Enable JIT in StikDebug",
+    "zh": "在 StikDebug 中启用JIT"
+  },
+  {
+    "template": "Encrypted archives are not supported. Use an unencrypted firmware file.",
+    "zh": "不支持加密档案。 使用未加密的固件文件。"
+  },
+  {
+    "template": "Entry point, framebuffer, touch, keys, quit and the JIT hooks. GPL-2.0-or-later.",
+    "zh": "入口,帧缓冲器,触觉,键,退出和JIT钩. GPL -2.0 - 或-later. (原始内容存档于2019-03-0)."
+  },
+  {
+    "template": "Error: {0}",
+    "zh": "错误:{0}"
+  },
+  {
+    "template": "Every brand here has a real system. This list opens the page that publishes each one, so you can read about its source and licence.",
+    "zh": "这里的每个品牌都有一个真正的系统. 此列表打开了每个发布内容的页面, 这样您就可以读取其来源和许可证。"
+  },
+  {
+    "template": "Every phone system expects the hardware it was built for. ePhone gives each brand its own real system files: QuantumOS on Xubit; LineageOS 24 on Pixel; One UI 8, HyperOS 2, OxygenOS 16, ColorOS 16, HiOS 15 and XOS 14 GSIs on the Galaxy, Redmi, OnePlus, OPPO, Tecno and Infinix tiles; OpenHarmony 7.0 on Huawei; Ubuntu Touch on Linux; LuneOS webOS on Palm; BlackBerry 10 on BlackBerry; Windows 10 Mobile 14393 on Windows Phone; iPhone OS 3.1.3 on the iPhone; Firefox OS 1.3 on Alcatel; Fire OS 8.3.3.8 on the Fire tile. Every QEMU tile, including Alcatel and the Fire tile, has its own Guest RAM slider.",
+    "zh": "每个手机系统都期望它建造的硬件. ePhone给每个品牌自己的真系统文件:QuantumOS on Xubit;LineageOS 24 on Pixel;One UI 8,HyperOS 2,OxygenOS 16,ColorOS 16,HiOS 15和XOS 14 GSIs on Galaxy,Redmi,OnePlus,OPPO,Tecno和Infinix瓷砖;OpenHarmony 7.0;Ubuntu Touch on Linux;LuneOS webOS on Palm;BlackBerry 10;Windows 10 Mobile 14393;iPhone iPhone OS 3.1.3 on Alcatel;FireOS 8.3.3.8 on Fire tile. 每个QEMU瓷砖,包括阿尔卡特和火砖,都有自己的GuestRAM滑轮."
+  },
+  {
+    "template": "Everything stays editable: {0}/ holds the unpacked system files.",
+    "zh": "一切都可以编辑:{0}/ 持有无包装的系统文件."
+  },
+  {
+    "template": "Executable memory writable",
+    "zh": "可执行内存可写"
+  },
+  {
+    "template": "Expanding the firmware…",
+    "zh": "扩展固件..."
+  },
+  {
+    "template": "Expanding the root filesystem image…",
+    "zh": "扩展根文件系统镜像..."
+  },
+  {
+    "template": "Expired {0}",
+    "zh": "过期的{0}"
+  },
+  {
+    "template": "Expires {0}",
+    "zh": "过期的{0}"
+  },
+  {
+    "template": "Extra disk",
+    "zh": "额外磁盘"
+  },
+  {
+    "template": "Extracted base {0}%",
+    "zh": "提取基座{0}%"
+  },
+  {
+    "template": "Extracted {0} base file(s).",
+    "zh": "已提取{0}碱性文件(s)."
+  },
+  {
+    "template": "Extracted {0} file(s).",
+    "zh": "已提取{0}文件(s)."
+  },
+  {
+    "template": "Extracted {0}%",
+    "zh": "提取的{0}%"
+  },
+  {
+    "template": "Extracting files…",
+    "zh": "正在提取文件..."
+  },
+  {
+    "template": "Extracting firmware archive...",
+    "zh": "正在提取固件归档..."
+  },
+  {
+    "template": "Extracting the base VM archive...",
+    "zh": "正在提取基础 VM 归档..."
+  },
+  {
+    "template": "Extracting the base {0}",
+    "zh": "提取底座{0}"
+  },
+  {
+    "template": "Extracting {0}",
+    "zh": "提取{0}"
+  },
+  {
+    "template": "FILES ePhone LOOKS FOR",
+    "zh": "指纹电子手机搜索"
+  },
+  {
+    "template": "FOLDERS ePhone SEARCHES",
+    "zh": "基金会ePhone搜索器"
+  },
+  {
+    "template": "Finding the kernel, device tree and root filesystem…",
+    "zh": "查找内核、 设备树和根文件系统..."
+  },
+  {
+    "template": "Finishing the firmware import…",
+    "zh": "正在完成固件导入..."
+  },
+  {
+    "template": "Fire HD 10 update, QEMU ARM",
+    "zh": "Fire HD 10 更新,QEMUARM"
+  },
+  {
+    "template": "Fire OS 8",
+    "zh": "发射操作系统8"
+  },
+  {
+    "template": "Fire OS 8 boots on the Fire tile from Amazon's update.",
+    "zh": "亚马逊最新消息的火力OS 8 靴子在火砖上."
+  },
+  {
+    "template": "Fire OS 8.3.3.8",
+    "zh": "发射OS 8.3.3.8"
+  },
+  {
+    "template": "Fire OS 8.3.3.8 for the Fire HD 10 (13th Gen), the real block update (1.4 GB) from Amazon's update server. ePhone checks the SHA-256 and is not the vendor. Amazon's terms apply.",
+    "zh": "Fire OS 8.3.3.8 for the Fire HD 10 (13th Gen),来自亚马逊更新服务器的真实块更新(1.4GB). ePhone检查了SHA-256,不是卖家. 亚马逊条款适用."
+  },
+  {
+    "template": "Fire OS 8.3.3.8 update (one tap preset)",
+    "zh": "Fire OS 8.3.3.8 更新(一个水龙头预设)"
+  },
+  {
+    "template": "Fire OS 8.3.3.8 · Fire HD 10 · ARM64",
+    "zh": "OS 8.3.3.8-HD 10-ARM64火灾"
+  },
+  {
+    "template": "Fire OS repack project",
+    "zh": "Fire OS 重新包装项目"
+  },
+  {
+    "template": "Fire OS system image rebuilt.",
+    "zh": "Fire OS系统镜像重建."
+  },
+  {
+    "template": "Fire OS system image: {0} block commands, {1} blocks ({2}).",
+    "zh": "Fire OS系统镜像:{0}区块命令,{1}区块({2})."
+  },
+  {
+    "template": "Firefox OS",
+    "zh": "Firefox 操作系统"
+  },
+  {
+    "template": "Firefox OS (Boot2Gecko) is discontinued, but real builds survive. The Alcatel One Touch Fire tile has one preset: it downloads the real Firefox OS 1.3 stock firmware for the Alcatel One Touch Fire (hamachi, 2015 Venezuela ROM, 114 MB tar.xz) from a community Internet Archive copy, checks the MD5 and unpacks the firmware under firefoxos/. ePhone takes the kernel and ramdisk from boot.img, uses the 188 MB system.img as the main disk and adds a data disk. Firefox OS boots on the ARM core with the Guest RAM slider (512 MB to 4 GB, 2 GB default). Mozilla discontinued Firefox OS and the vendor's firmware terms apply.",
+    "zh": "Firefox OS(Boot2Gecko)停用,但真正的建筑幸存. Alcatel One Touch Fire瓷砖有一个预设:它从社区 互联网档案馆的存檔中下载了Alcatel One Touch Fire(hamachi, 2015 VenezuelaROM, 114MBtar.xz)真正的Firefox OS 1.3股票固件,检查MD5并在firefoxos/.ePhone下拆卸固件,从boot.img取内核和Ramdisk,使用188MBsystem.img作为主磁盘,并添加一个数据磁盘. Firefox OS 靴子在ARM核心上配有客机RAM滑翔机(512MB至4GB,2GB默认). Mozilla停止Firefox OS,供应商的固件条款适用."
+  },
+  {
+    "template": "Firefox OS 1.3",
+    "zh": "火狐OS 1.3"
+  },
+  {
+    "template": "Firefox OS 1.3 boots on the Alcatel tile.",
+    "zh": "阿尔卡特瓷砖上的Firefox OS 1.3靴子."
+  },
+  {
+    "template": "Firefox OS 1.3 stock firmware for the Alcatel One Touch Fire (hamachi), from a community Internet Archive copy of the 2015 Venezuela stock ROM. ePhone checks the archive MD5 and is not the vendor. Mozilla discontinued Firefox OS and the vendor's firmware terms apply.",
+    "zh": "Firefox OS 1.3 为Alcatel One Touch Fire (hamachi)的股票固件,来自社区 互联网档案馆的存檔,存档日期2015 Venezuela stockROM. ePhone检查归档的MD5,不是卖家. Mozilla停止Firefox OS,供应商的固件条款适用."
+  },
+  {
+    "template": "Firefox OS 1.3 · ARM · stock firmware (hamachi)",
+    "zh": "Firefox OS 1.3 • ARM 股票固件(hamachi)"
+  },
+  {
+    "template": "Firmware and tools",
+    "zh": "固件和工具"
+  },
+  {
+    "template": "Firmware file ready",
+    "zh": "固件文件准备"
+  },
+  {
+    "template": "Firmware files",
+    "zh": "固件文件"
+  },
+  {
+    "template": "Fits · {0} free",
+    "zh": "{0}免费"
+  },
+  {
+    "template": "Fix emulator core",
+    "zh": "修复模拟器核心"
+  },
+  {
+    "template": "Fixed 128 MB · S5LBox engine · Optimise skips it",
+    "zh": "128MB→ S5LBox 引擎 → 优化跳过它"
+  },
+  {
+    "template": "Fixed VHD from the image",
+    "zh": "从图像中固定 VHD"
+  },
+  {
+    "template": "Fixed at 128 MB: iPhone OS 3 runs on the S5LBox S5L8900 machine, which has 128 MB of RAM.",
+    "zh": "固定在128MB: iPhone OS 3运行于S5LBox S5L8900机上,该机拥有128MBofRAM."
+  },
+  {
+    "template": "Fixed at {0} while the memory iOS gives ePhone stays at this level.",
+    "zh": "固定在{0},而内存iOS则让ePhone停留在这个级别."
+  },
+  {
+    "template": "Fixed at {0}: the current iOS memory headroom leaves no other value.",
+    "zh": "固定在{0}:当前iOS内存头室没有留下其他值."
+  },
+  {
+    "template": "Fixed {0} · S5LBox engine",
+    "zh": "固定{0}→ S5LBox 引擎"
+  },
+  {
+    "template": "Free for ePhone",
+    "zh": "EPhone 免费"
+  },
+  {
+    "template": "Free for ePhone now",
+    "zh": "现在免费使用ePhone"
+  },
+  {
+    "template": "Free image",
+    "zh": "自由图像"
+  },
+  {
+    "template": "Free images can be hosted",
+    "zh": "免费图像可以托管"
+  },
+  {
+    "template": "Free software (LuneOS / webOS-ports)",
+    "zh": "免费软件(LuneOS/webOS-ports)"
+  },
+  {
+    "template": "Free software (UBports, Ubuntu Touch)",
+    "zh": "免费软件( UBports, Ubuntu Touch)"
+  },
+  {
+    "template": "Free space",
+    "zh": "空闲空间"
+  },
+  {
+    "template": "Full credits and licenses",
+    "zh": "全额信贷和许可证"
+  },
+  {
+    "template": "GSI image",
+    "zh": "GSI 图像"
+  },
+  {
+    "template": "Galaxy Emulator Skin",
+    "zh": "银河模拟器皮肤"
+  },
+  {
+    "template": "Get help, report bugs, ask for new features and hear about updates first on the ePhone Discord server.",
+    "zh": "获得帮助,报告错误,请求新功能,并首先在ePhone Discord服务器上听到更新."
+  },
+  {
+    "template": "Guest display: {0}×{1}",
+    "zh": "客座展示:{0}×{1}"
+  },
+  {
+    "template": "Guest is running.",
+    "zh": "宾客在跑"
+  },
+  {
+    "template": "HarmonyOS / EMUI",
+    "zh": "和谐号/EMUI"
+  },
+  {
+    "template": "HiOS 15 GSI",
+    "zh": "(原始内容存档于2019-03-09) (英语). Hios 15 GSI."
+  },
+  {
+    "template": "HiOS 15 · Android 15 · ARM64",
+    "zh": "HiOS 15 机器人 15 ARM64"
+  },
+  {
+    "template": "HiOS has a one-tap GSI preset.",
+    "zh": "HiOS有一个单调GSI预设."
+  },
+  {
+    "template": "Hosted by ePhone under a free licence.",
+    "zh": "由ePhone凭免费许可证托管."
+  },
+  {
+    "template": "Huawei HiSuite",
+    "zh": "华威西套房"
+  },
+  {
+    "template": "Huawei proprietary",
+    "zh": "华威专有公司"
+  },
+  {
+    "template": "Huawei updates real phones through HiSuite and the on-device updater. It publishes no system image and no emulator image that another app can use.",
+    "zh": "华威通过HiSuite和在线设备更新器更新真实手机. 它不发布系统镜像,也不发布另一个应用程序可以使用的模拟图像."
+  },
+  {
+    "template": "Huawei · OpenHarmony 7.0",
+    "zh": "Huawei · 开放和谐 7.0"
+  },
+  {
+    "template": "HyperOS 2 GSI",
+    "zh": "HyperOS 2 全球化学品信息倡议"
+  },
+  {
+    "template": "HyperOS 2 GSI (one tap preset)",
+    "zh": "HyperOS 2 GSI (一个水龙头预设)"
+  },
+  {
+    "template": "HyperOS 2.0.3.0",
+    "zh": "HyperOS 2.0.3.0 数据"
+  },
+  {
+    "template": "HyperOS 2.0.3.0 (Android 15, ARM64) ported from Xiaomi 12S Ultra firmware by beyondgsi. The Redmi / HyperOS 2 GSI preset downloads this raw 6.1 GB image and the free LineageOS 24 VM as the base, checks the archive MD5 and attaches the GSI as the third disk. ePhone links to the item and does not host it.",
+    "zh": "HyperOS 2.0.3.0(Android 15,ARM64)从小米 12S Ultra 固件端口由超格西端端口. Redmi / HyperOS 2 GSI预设了这个原始的6.1GB图像和免费的LineageOS 24 VM作为底盘,检查归档的MD5并附加GSI作为第三盘. ePhone链接到项目而不主机."
+  },
+  {
+    "template": "HyperOS 2.0.3.0 · Android 15 · ARM64",
+    "zh": "HyperOS 2.0.3.0 — Android 15 — ARM64"
+  },
+  {
+    "template": "HyperOS 3 GSI",
+    "zh": "HyperOS 3 GSI 软件"
+  },
+  {
+    "template": "HyperOS 3 GSI in QEMU",
+    "zh": "QEMU中的超OS 3 GSI"
+  },
+  {
+    "template": "HyperOS comes to the Redmi tile as a one-tap GSI preset.",
+    "zh": "HyperOS作为一塔普GSI预设来到Redmi瓷砖."
+  },
+  {
+    "template": "HyperOS fastboot ROM",
+    "zh": "HyperOS 快速启动ROM"
+  },
+  {
+    "template": "HyperOS, One UI, OxygenOS",
+    "zh": "HyperOS, One UI, OxygenOS 软件"
+  },
+  {
+    "template": "If the image and the software needed to run it are free, ePhone can host a copy. Xubit (QuantumOS) is this kind of image. Ubuntu Touch is free software too: ePhone hosts a compressed copy of UBports' mainline amd64 image.",
+    "zh": "如果运行所需的图像和软件是免费的,ePhone可以托管副本. Xubit(QuantumOS)就是这种图像. Ubuntu Touch也是免费软件:ePhone主机为UBports主线AMd64图像的压缩拷贝."
+  },
+  {
+    "template": "Images and trademarks",
+    "zh": "图像和商标"
+  },
+  {
+    "template": "Import IPSW…",
+    "zh": "导入 IPSW..."
+  },
+  {
+    "template": "Import a file…",
+    "zh": "导入文件..."
+  },
+  {
+    "template": "Imported Linux disk · ARM64 UEFI",
+    "zh": "导入的 Linux 磁盘 ^ ARM64UEFI"
+  },
+  {
+    "template": "Imported {0}.",
+    "zh": "进口的{0}."
+  },
+  {
+    "template": "Included in the image",
+    "zh": "包含在图像"
+  },
+  {
+    "template": "Infinix ships XOS only for its phones. The Infinix tile has one preset: it downloads the free LineageOS 24 VM (1.07 GB) as the base disk and the 5.4 GB XOS 14 GSI for Infinix X6882 (build 260116V1721, November 2026) from the free community NOPSGSI project on SourceForge, checks the MD5 and attaches the image as the third disk. In the LineageOS boot menu, set SELinux to Permissive and choose Boot GSI from /dev/block/vdc. ePhone does not host the image and no licence is granted.",
+    "zh": "Infinix飞船XOS只用于它的手机. Infinix瓷砖有一个预设:它从SourceForge上的自由社区NOPSGSI项目下载免费的LineageOS 24 VM(1.07GB)作为底盘和5.4GBXOS 14 GSI为Infinix X6882(建造260116V1721,2026年11月),检查MD5并附图作为第三盘. 在 LineageOS 启动菜单中,将 SELinux 设定为 Permissive,并从/dev/block/vdc.ePhone 中选择 Boot GSI 不托管图像,也不授予许可证."
+  },
+  {
+    "template": "Install StikDebug and its pairing file. Turn on LocalDevVPN.",
+    "zh": "安装 StikDebug 及其配对文件。 打开本地DevVPN。"
+  },
+  {
+    "template": "Install ePhone with AltStore, SideStore, Sideloadly, Feather or Scarlet and a development certificate.",
+    "zh": "安装带有 AltStore, SideStore, Sideloadly, Feather 或 Scarlet 的 ePhone 和开发证书。"
+  },
+  {
+    "template": "Internet Archive",
+    "zh": "互联网档案馆"
+  },
+  {
+    "template": "Internet Archive community ZIP",
+    "zh": "互联网档案馆的社区 ZIP"
+  },
+  {
+    "template": "Internet Archive copy of the MysticGSI ZIP",
+    "zh": "互联网档案馆的存檔,存档日期2013-09-02. MysticGSI ZIP"
+  },
+  {
+    "template": "Internet Archive item by beyondgsi",
+    "zh": "互联网档案馆的存檔,存档日期2013-03-02."
+  },
+  {
+    "template": "It boots to the Windows 10 Mobile Start screen (1024 × 768). The first boot takes extra time under the interpreter; StikDebug JIT speeds it up.",
+    "zh": "它向Windows 10 Mobile Start屏幕(1024 × 768)穿靴. 第一个靴子在解释器下需要额外时间;StikDebugJIT加速."
+  },
+  {
+    "template": "JIT & Signing",
+    "zh": "JIT签名"
+  },
+  {
+    "template": "JIT & signing",
+    "zh": "JIT签名"
+  },
+  {
+    "template": "JIT Details",
+    "zh": "JIT细节"
+  },
+  {
+    "template": "JIT OFF",
+    "zh": "JIT关闭"
+  },
+  {
+    "template": "JIT ON means a JIT core is in this app and either a debugger is attached, or this session already holds a prepared JIT region. ePhone then loads the JIT core. With Xcode or another debugger on a device without TXM, the core makes its own executable mapping. On TXM, it asks StikDebug for executable memory through the universal.js script on the first JIT boot and reuses that region afterwards. If both routes fail, ePhone loads the interpreter core instead. JIT OFF uses the interpreter core.",
+    "zh": "JITON表示这个app中有一个JIT核心,或者附上一个调试器,或者这个会话已经拥有一个准备好的JIT区域. ePhone随后加载JIT核心. 在没有TXM的设备上使用Xcode或另一个调试器,核心可以自行进行可执行映射. 在TXM上,它通过首个JIT靴子上的Universal.js脚本向StikDebug请求可执行内存,并在之后再使用那个区域. 如果两条线路都失败,则ePhone会加载解释器核心.JITOF使用解释器核心."
+  },
+  {
+    "template": "JIT and signing",
+    "zh": "JIT和签名"
+  },
+  {
+    "template": "JIT and signing details",
+    "zh": "JIT和签名细节"
+  },
+  {
+    "template": "JIT is off",
+    "zh": "JIT关闭"
+  },
+  {
+    "template": "JIT is on",
+    "zh": "JIT开始"
+  },
+  {
+    "template": "JIT off — no debugger attached.",
+    "zh": "JIT关闭——不附带调试器."
+  },
+  {
+    "template": "JIT status",
+    "zh": "JIT状态"
+  },
+  {
+    "template": "Join the Discord server",
+    "zh": "加入 Discord 服务器"
+  },
+  {
+    "template": "Keep ePhone open while iPhone OS is downloaded and unpacked.",
+    "zh": "在iPhone OS下载和解包时保持ePhone打开."
+  },
+  {
+    "template": "Keep ePhone open while the files are downloaded and unpacked.",
+    "zh": "在文件下载和解开时保持ePhone打开."
+  },
+  {
+    "template": "Keep the Frameworks folder when you re-sign the IPA, so the signing tool signs the core too.",
+    "zh": "在您重签IPA时保留框架文件夹, 因此签名工具也会在核心上签名。"
+  },
+  {
+    "template": "Kept the raw image {0}.",
+    "zh": "保存原始图像{0}."
+  },
+  {
+    "template": "LLB was not found in the IPSW. Check the BuildManifest paths.",
+    "zh": "在IPSW中找不到LLB. 检查 BuildManifest 路径。"
+  },
+  {
+    "template": "LineageOS 24 for QEMU starts from the bundled UEFI firmware. No Google apps are included.",
+    "zh": "QEMU的线程OS 24从捆绑的UEFI固件开始. 不包括谷歌应用程序."
+  },
+  {
+    "template": "LineageOS 24 · Android 17 · ARM64",
+    "zh": "直系参数 24-Android 17-ARM64"
+  },
+  {
+    "template": "LineageOS base + {0} (vdc)",
+    "zh": "线性OS基地 +{0}(vdc)"
+  },
+  {
+    "template": "Links checked 22 December 2026. ePhone opens these pages and never mirrors the files.",
+    "zh": "链接检查 22 December 2026. ePhone打开这些页面,从不镜像文件."
+  },
+  {
+    "template": "Linux / Imported disk",
+    "zh": "Linux / 导入磁盘"
+  },
+  {
+    "template": "Linux disk: {0}",
+    "zh": "Linux 磁盘:{0}"
+  },
+  {
+    "template": "Linux · Ubuntu Touch",
+    "zh": "Linux – Ubuntu 触摸器"
+  },
+  {
+    "template": "Loaded {0}",
+    "zh": "已装入{0}"
+  },
+  {
+    "template": "Loaded: {0} ({1})",
+    "zh": "已装入:{0}({1})"
+  },
+  {
+    "template": "Local OpenHarmony import detected from the package files.",
+    "zh": "从软件包文件中检测到本地的 OpenHarmony 导入。"
+  },
+  {
+    "template": "Long-running community thread with the original QEMU/ARM32 steps and driver notes for build 15035. It is a manual PC recipe, not a one-tap image. Use a VHD you are licensed to run.",
+    "zh": "长跑社区线与原QEMU/ARM32台阶及驱动笔记共建15035. 这是手动的PC配方,不是一塔普图像. 使用您被许可运行的 VHD。"
+  },
+  {
+    "template": "Looking up Apple's iPhone OS 3.1.3 firmware…",
+    "zh": "寻找苹果公司的iPhone OS 3.1.3固件..."
+  },
+  {
+    "template": "LuneOS (the community webOS build from webOS-ports) x86-64 emulator disk, from the project's GitHub release. ePhone checks the SHA-256 and unpacks the 1.6 GB VMDK disk from a 0.55 GB ZIP. The image is free software and nothing is locked. ePhone sets it up on the x86 core with the PC machine, SeaBIOS, an IDE disk, USB input and an e1000 network card, and gives it the virtio-gpu display because the image's own kernel drives it.",
+    "zh": "LuneOS(社区webOS构建自WebOS-ports)x86-64模拟磁盘,来自该项目的GitHub发布. ePhone检查了SHA-256,从0.55GBZIP中解开1.6GBVMDK磁盘. 图像是自由软件,没有被锁定. ePhone在x86核心上设置了PC机,SeaBIOS,一个IDE磁盘,USB输入和e1000网络卡,并赋予它virtio-gpu显示,因为图像本身的内核驱动."
+  },
+  {
+    "template": "LuneOS (the community webOS build from webOS-ports) x86-64 emulator disk, from the project's own GitHub release. ePhone checks the SHA-256 and unpacks the .vmdk disk; nothing is locked and the image is free software.",
+    "zh": "LuneOS(社区webOS构建自WebOS-ports)x86-64模拟磁盘,来自该项目自己的GitHub发行. ePhone检查了SHA-256并解开.vmdk磁盘;没有锁,图像是自由软件."
+  },
+  {
+    "template": "LuneOS x86-64 VMware disk",
+    "zh": "LuneOS x86-64 VMware 磁盘"
+  },
+  {
+    "template": "LuneOS x86-64 emulator package (May 2023, 548 MB ZIP, SHA-256 52979f54bfd39be00ffd359088370d64ab837220ec41a6d23cdac7e9a41809a6) with one 1.6 GB VMware VMDK disk. The Palm tile preset checks the SHA-256, unpacks the disk and sets it up as an IDE disk on the x86 core with the virtio-gpu display. Free software.",
+    "zh": "LuneOS x86-64模拟器包(2023年5月,548MBZIP,SHA-256 52979f54bd39be00ffd 359088370d64ab837220ec41a6d23cdac7e9a41809a6),带有一台GBVMware VMDK磁盘. 棕榈砖预设检查SHA-256,解开磁盘,将其设置为x86核心上的IDE磁盘,并带有virtio-gpu显示器. 自由软件."
+  },
+  {
+    "template": "LuneOS x86-64: {0} is ready for the x86 core.",
+    "zh": "LuneOS x86-64:{0}为x86核心准备."
+  },
+  {
+    "template": "MIT packaging · OpenHarmony 7.0",
+    "zh": "· OpenHarmony 7.0"
+  },
+  {
+    "template": "Memory is set per phone. The value you save is stored in instance.json, and at the next boot QEMU gets it as its -m argument. RAM above the iPhone headroom can make iOS stop the app, so the range is capped at the headroom.",
+    "zh": "每个手机都有记忆 您所保存的值被存储在instance.json中, 在下一个启动时QEMU将它作为 -m 参数。RAM上方的iPhone头室可以让iOS停止应用,因此范围在头室封顶."
+  },
+  {
+    "template": "Microsoft Download Center",
+    "zh": "微软下载中心"
+  },
+  {
+    "template": "Microsoft SDK licence (community upload; ePhone does not host it)",
+    "zh": "Microsoft SDK 许可证( 社区上传; ePhone 不主机)"
+  },
+  {
+    "template": "Microsoft Windows SDK archive",
+    "zh": "Microsoft Windows SDK 存档"
+  },
+  {
+    "template": "Microsoft proprietary (bring your VHD)",
+    "zh": "微软专有( 将您的 VHD 配置)"
+  },
+  {
+    "template": "Microsoft proprietary (bring your VHD) · guide CC BY-SA",
+    "zh": "微软专有性( Bring your VHD) \\ 指导 CC BY- SA"
+  },
+  {
+    "template": "Microsoft's Windows 10 Mobile 14393 x86 emulator disk, from a community Internet Archive ZIP. ePhone links to it and does not host it. The ZIP is about 2.2 GB and holds a 2.9 GB VHD; setup needs about 6 GB free. It boots on the x86 core to the Windows 10 Mobile Start screen.",
+    "zh": "微软的Windows 10 Mobile 14393 x86模拟器磁盘,来自一个社区 互联网档案馆的存檔,存档日期2009-03-02. ePhone链接到它而不主机. ZIP大约为2.2GB,并持有2.9GBVHD;设置需要约6GB免费. 它在x86核心上靴子到Windows 10 Mobile Start屏幕."
+  },
+  {
+    "template": "Microsoft's Windows 10 Mobile emulator setup, build 14393. It is x86, with a BIOS and an IDE disk. On a PC it needs Windows Hyper-V or VirtualBox. ePhone does not use this installer: its x86 preset downloads a community Internet Archive copy of the 14393 disk.",
+    "zh": "微软的Windows 10移动模拟器设置,构建14393. 它是x86,有一个BIOS和一个IDE磁盘. 在个人电脑上它需要Windows Hyper-V或VirtualBox. ePhone不使用此安装器:其x86预设下载社区 互联网档案馆的存檔,存档日期2013-03-03. 14393磁盘."
+  },
+  {
+    "template": "Moved the Linux disk to {0}",
+    "zh": "将 Linux 磁盘移至{0}"
+  },
+  {
+    "template": "Moved the system image to system.img",
+    "zh": "将系统镜像移动到system.img"
+  },
+  {
+    "template": "Moved {0} to {1}.",
+    "zh": "将{0}移至{1}."
+  },
+  {
+    "template": "My iPhone",
+    "zh": "我的iPhone (英语)."
+  },
+  {
+    "template": "Mystic GSI",
+    "zh": "神秘的GSI (英语)."
+  },
+  {
+    "template": "Mystic GSI One UI folder",
+    "zh": "神秘的GSI (英语). 一个 UI 文件夹"
+  },
+  {
+    "template": "Mystic GSI Oxygen folder",
+    "zh": "神秘的GSI (英语). 氧气文件夹"
+  },
+  {
+    "template": "Mystic GSI folder on SourceForge",
+    "zh": "SourceForge 上的神秘GSI文件夹"
+  },
+  {
+    "template": "Needs {0} more",
+    "zh": "还需要{0}"
+  },
+  {
+    "template": "No .img system image was found. Unzip the GSI and pick the raw system image.",
+    "zh": "未找到 .img 系统镜像。 解开GSI并选择原始系统镜像."
+  },
+  {
+    "template": "No BuildManifest.plist in the IPSW.",
+    "zh": "IPSW里没有BuildManifest.plist."
+  },
+  {
+    "template": "No UEFI firmware. Xubit boots its own kernel and shell. The first boot is slow while QEMU translates code.",
+    "zh": "没有UEFI固件. 舒比特靴子 自己的内核和壳。 第一个靴子很慢,而QEMU翻译代码."
+  },
+  {
+    "template": "No boot.img, kernel or ramdisk was found in this archive. Use a preset with a boot image, or add a Treble boot image.",
+    "zh": "在这个档案中找不到boot.img,内核或ramdisk. 使用带有靴子图像的预设,或者添加Treble靴子图像."
+  },
+  {
+    "template": "No core is in this app build.",
+    "zh": "此应用程序构建中没有核心。"
+  },
+  {
+    "template": "No debugger is attached and the system blocks executable memory. ePhone uses the interpreter core, which does not need JIT.",
+    "zh": "没有附加调试器,系统会阻断可执行内存。 ePhone使用解释器核心,不需要JIT."
+  },
+  {
+    "template": "No ePhones yet",
+    "zh": "还没有电子手机"
+  },
+  {
+    "template": "No embedded provisioning profile",
+    "zh": "无嵌入式描述文件"
+  },
+  {
+    "template": "No framebuffer provider",
+    "zh": "没有帧缓冲器提供者"
+  },
+  {
+    "template": "No image",
+    "zh": "无图像"
+  },
+  {
+    "template": "No log lines yet.",
+    "zh": "还没有日志"
+  },
+  {
+    "template": "No phones yet.",
+    "zh": "还没有手机"
+  },
+  {
+    "template": "No usable firmware payload was found. {0}",
+    "zh": "No usable firmware payload was found. {0}"
+  },
+  {
+    "template": "No {0} core in this build",
+    "zh": "本建筑中没有{0}核心"
+  },
+  {
+    "template": "Not attached",
+    "zh": "未随附"
+  },
+  {
+    "template": "Not enough free space",
+    "zh": "空闲空间不够"
+  },
+  {
+    "template": "Not enough free space to copy the firmware file. Free some space and try again.",
+    "zh": "没有足够的空间复制固件文件。 腾出点空间再试一次"
+  },
+  {
+    "template": "Not enough free space to unpack the image. Free some space and try again.",
+    "zh": "没有足够的空闲空间解开图像。 腾出点空间再试一次"
+  },
+  {
+    "template": "Not enough free space. Need {0}, have {1}.",
+    "zh": "没有足够的空闲空间。 需要{0},拥有{1}."
+  },
+  {
+    "template": "Not enough free space. The iPhone 3G setup needs {0} free, and this iPhone has {1}.",
+    "zh": "没有足够的空闲空间。 iPhone 3G设置需要{0}免费,这个iPhone有{1}."
+  },
+  {
+    "template": "Not every phone image can ship in an app",
+    "zh": "并不是每个手机图像都可以在应用程序中传送"
+  },
+  {
+    "template": "Not granted yet — tap Enable JIT in StikDebug, then Boot",
+    "zh": "尚未获准 – 启动JIT在 StikDebug, 然后是 Boot"
+  },
+  {
+    "template": "Not reported by iOS",
+    "zh": "iOS未报告"
+  },
+  {
+    "template": "Not started (plain files)",
+    "zh": "未启动( 平面文件)"
+  },
+  {
+    "template": "Not used",
+    "zh": "未使用"
+  },
+  {
+    "template": "OPPO ships ColorOS only for its phones. The OPPO tile has one preset: it downloads the free LineageOS 24 VM (1.07 GB) as the base disk and a 4.5 GB ColorOS 16 GSI (an unofficial Mystic GSI port from OPPO/OnePlus ColorOS firmware, build OP64DDL1, from the project's SourceForge folder), checks the MD5 and attaches the image as the third disk. In the LineageOS boot menu, set SELinux to Permissive and choose Boot GSI from /dev/block/vdc. ePhone does not host the image and no licence is granted.",
+    "zh": "OPPO船 ColorOS只用于手机. OPPO瓷砖有一个预设:它将免费的LineageOS 24 VM(1.07GB)作为底盘下载,并装有4.5GBColorOS 16 GSI(从OPPO/OnePlusColorOS固件中一个非官方的神秘GSI端口,从项目SourceForge文件夹中构建OP64DDL1),检查MD5并附上图像作为第三盘. 在 LineageOS 启动菜单中,将 SELinux 设定为 Permissive,并从/dev/block/vdc.ePhone 中选择 Boot GSI 不托管图像,也不授予许可证."
+  },
+  {
+    "template": "On most tiles you can import a file you are licensed to use. It stays in the app's storage and is never uploaded.",
+    "zh": "在大多数牌片上,您可以导入您被许可使用的文件。 它留在应用程序的存储器中,并且从未上传."
+  },
+  {
+    "template": "One UI (Galaxy firmware)",
+    "zh": "一个UI(银河固件)"
+  },
+  {
+    "template": "One UI 8",
+    "zh": "一个UI 8"
+  },
+  {
+    "template": "One UI 8 (Android 16, ARM64) ported from Samsung Galaxy Z Flip 6 (F741B) firmware by Mystic GSI. The preset downloads a community Internet Archive copy of the MysticGSI ZIP (4.5 GB, MD5 checked). The Samsung / One UI 8 GSI preset downloads the free LineageOS 24 VM as the base and attaches this image as the third disk. ePhone does not host the file.",
+    "zh": "1 UI 8(Android 16,ARM64)从三星Galaxy Z Flip 6(F741B)固件端口,由Mystic GSI提供. 预设下载一个社区 互联网档案馆的存檔,存档日期MysticGSI ZIP(4.5GB,MD5检查). Samsung / One UI 8 GSI预设下载免费的LineageOS 24 VM作为底盘,并附此图像作为第三盘. ePhone 不托管文件。"
+  },
+  {
+    "template": "One UI 8 GSI",
+    "zh": "1个UI 8个GSI"
+  },
+  {
+    "template": "One UI 8 GSI (one tap preset)",
+    "zh": "一个UI 8 GSI(一个水龙头预设)"
+  },
+  {
+    "template": "One UI 8 has a one-tap GSI preset.",
+    "zh": "一个UI 8有一个一塔普GSI预设."
+  },
+  {
+    "template": "One UI 8 · Android 16 · ARM64",
+    "zh": "1个UI 8个Android 16个ARM64"
+  },
+  {
+    "template": "One UI GSI",
+    "zh": "一个UI GSI"
+  },
+  {
+    "template": "One-tap preset",
+    "zh": "单塔预设"
+  },
+  {
+    "template": "OnePlus firmware port, no open licence",
+    "zh": "OnePlus 固件端口, 无开放许可证"
+  },
+  {
+    "template": "OnePlus ships OxygenOS only for OnePlus phones. The OnePlus tile has one preset: it downloads the free LineageOS 24 VM (1.07 GB) as the base disk and a 5.0 GB OxygenOS 16 GSI (an unofficial Mystic GSI port from OnePlus OP595DL1 firmware, from the project's SourceForge folder), checks the MD5 and attaches the image as the third disk. In the LineageOS boot menu, set SELinux to Permissive and choose Boot GSI from /dev/block/vdc. ePhone does not host the image and no licence is granted.",
+    "zh": "OnePlus飞船OxygenOS只用于OnePlus手机. OnePlus瓷砖有一个预设:它将免费的LineageOS 24 VM(1.07GB)作为基盘下载,以及一个5.0GBOxygenOS 16 GSI(从OnePlus OP595DL1固件,从项目SourceForge文件夹下载一个非官方的神秘GSI端口),检查MD5,并将图像作为第三盘附加. 在 LineageOS 启动菜单中,将 SELinux 设定为 Permissive,并从/dev/block/vdc.ePhone 中选择 Boot GSI 不托管图像,也不授予许可证."
+  },
+  {
+    "template": "Open HyperOS 3 GSI page",
+    "zh": "打开 HyperOS 3 GSI 页面"
+  },
+  {
+    "template": "Open One UI GSI page",
+    "zh": "打开一个 UI GSI 页面"
+  },
+  {
+    "template": "Open the source page",
+    "zh": "打开源页面"
+  },
+  {
+    "template": "OpenHarmony 7.0",
+    "zh": "打开哈莫尼 7.0"
+  },
+  {
+    "template": "OpenHarmony 7.0 (arm64)",
+    "zh": "OpenHarmony 7.0 (arm64) (英语)."
+  },
+  {
+    "template": "OpenHarmony 7.0 arm64 phone image from harmony-contrib/ohos-qemu. ePhone checks its SHA-256 and uses its own kernel, ramdisk and six disks.",
+    "zh": "OpenHarmony 7.0 arm64 来自和谐的连接/ohos-qemu.ePhone检查其SHA-256的手机图像,并使用自己的内核,ramdisk和六盘."
+  },
+  {
+    "template": "OpenHarmony 7.0 arm64 phone image from the harmony-contrib/ohos-qemu release. ePhone checks the SHA-256 and sets up the upstream six-disk boot recipe with up to 4 cores, never more than the iPhone has. RAM can be set from 1 to 4 GB. The archive is 1.06 GB and needs about 5 GB free to unpack.",
+    "zh": "开机哈莫尼7.0 arm64 手机画面来自和谐-续集/ohos-qemu发布. ePhone检查了SHA-256,并设置了上游六盘的靴子配方,配有最多4个芯片,从未超过iPhone.RAM可以设定为1-4GB. 档案为1.06GB,需要约5GB免费解包."
+  },
+  {
+    "template": "OpenHarmony 7.0 arm64 phone package, 1.06 GB, from harmony-contrib/ohos-qemu. Tap Huawei, then tap Download OpenHarmony 7.0 on its setup screen. ePhone verifies the SHA-256, unpacks the tar.gz and uses the upstream kernel, ramdisk, six disks and command line. ePhone uses up to 4 cores, never more than the iPhone has, and sets RAM from 1 to 4 GB.",
+    "zh": "OpenHarmony 7.0 arm64手机包,1.06GB,来自和谐相间/ohos-qemu.Tap Huawei,然后在其设置屏幕上点击下载OpenHarmony 7.0. ePhone验证SHA-256,解包tar.gz,并使用上游内核,ramdisk,六盘和命令行. ePhone使用最多4个核心,从未超过iPhone拥有,并设置RAM从1到4GB."
+  },
+  {
+    "template": "OpenHarmony 7.0 runs on the Huawei tile as a QEMU phone package.",
+    "zh": "OpenHarmony 7.0作为QEMU手机包在华威瓷砖上运行."
+  },
+  {
+    "template": "OpenHarmony 7.0 · ARM64 · TCG",
+    "zh": "开放和谐 7.0 • ARM64 • TCG"
+  },
+  {
+    "template": "OpenHarmony disk: {0}",
+    "zh": "打开磁盘:{0}"
+  },
+  {
+    "template": "OpenHarmony is the free base of HarmonyOS. The Huawei tile's preset is the OpenHarmony 7.0 one-tap QEMU phone package: it downloads the upstream arm64 archive, checks the SHA-256 and sets up its own kernel, ramdisk and six disks. It runs with up to 4 cores and 1 to 4 GB of RAM. Real HarmonyOS is proprietary and device-only.",
+    "zh": "OpenHarmony是HarmonyOS的自由基地. 华威瓷砖的预设是OpenHarmony 7.0 one-tapQEMU手机包:下载上游arm64存档,检查SHA-256并设置自己的内核,ramdisk和六盘. 其运行时有4个核心,1至4个GB的RAM. Real HarmonyOS是专有的,并且只使用设备."
+  },
+  {
+    "template": "OpenHarmony: Image, ramdisk.img and six raw disks are ready.",
+    "zh": "OpenHarmony:图像,ramdisk.img和6个原始磁盘已经准备好."
+  },
+  {
+    "template": "Opening the firmware archive…",
+    "zh": "打开固件档案..."
+  },
+  {
+    "template": "Opening the firmware file…",
+    "zh": "打开固件文件..."
+  },
+  {
+    "template": "Optimise all phones",
+    "zh": "优化所有手机"
+  },
+  {
+    "template": "Optimise all phones ({0})",
+    "zh": "优化所有手机({0})"
+  },
+  {
+    "template": "Optional helper that grants JIT memory on supported iOS versions.",
+    "zh": "在支持的iOS版本上授予JIT内存的可选帮助器."
+  },
+  {
+    "template": "Original CPU, devices, test ROM and tests in Engine/.",
+    "zh": "原CPU,装置,试验ROM和发动机/.试验"
+  },
+  {
+    "template": "Outside copies are linked, not hosted",
+    "zh": "外部副本已链接,没有托管"
+  },
+  {
+    "template": "Outside source",
+    "zh": "外部来源"
+  },
+  {
+    "template": "Own kernel",
+    "zh": "拥有内核"
+  },
+  {
+    "template": "Owner download",
+    "zh": "所有者下载"
+  },
+  {
+    "template": "Owner images are downloaded or linked",
+    "zh": "下载或链接所有者图像"
+  },
+  {
+    "template": "OxygenOS 16",
+    "zh": "氧气 16"
+  },
+  {
+    "template": "OxygenOS 16 (Android 16, ARM64) ported from OnePlus OP595DL1 firmware by Mystic GSI. The OnePlus / OxygenOS 16 GSI preset downloads the free LineageOS 24 VM as the base and this 5.0 GB ZIP (one 9.5 GB system.img inside), checks its MD5 and attaches it as the third disk. ePhone links to it and does not host it.",
+    "zh": "OxygenOS 16(Android 16,ARM64)从OnePlus OP595DL1固件端口,由Mystic GSI提供. OnePlus / OxygenOS 16 GSI预设了免费的LineageOS 24 VM作为底盘和这个5.0GBZIP(内部一个9.5GBsystem.img),检查其MD5并附加作为第三盘. ePhone链接到它而不主机."
+  },
+  {
+    "template": "OxygenOS 16 GSI",
+    "zh": "氧气 16 GSI"
+  },
+  {
+    "template": "OxygenOS 16 GSI (one tap preset)",
+    "zh": "氧气 16 GSI (一个水龙头预设)"
+  },
+  {
+    "template": "OxygenOS 16 has a one-tap GSI preset.",
+    "zh": "OxygenOS 16有一个单塔普GSI预设."
+  },
+  {
+    "template": "OxygenOS 16 · Android 16 · ARM64",
+    "zh": "Android 16 — ARM64 化学反应"
+  },
+  {
+    "template": "PC guide",
+    "zh": "个人电脑指南"
+  },
+  {
+    "template": "PC installer",
+    "zh": "个人计算机安装器"
+  },
+  {
+    "template": "PROBE SUMMARY",
+    "zh": "概要"
+  },
+  {
+    "template": "Palm webOS lives on as LuneOS from the webOS-ports community. The Palm tile has one preset: it downloads the official LuneOS x86-64 emulator package (May 2023 build, a 548 MB ZIP with one 1.6 GB VMware VMDK disk) from the webOS-ports GitHub release, checks the SHA-256 and unpacks the disk. ePhone sets it up on the x86 core with the PC machine, SeaBIOS, an IDE disk, USB input and an e1000 network card, using the virtio-gpu display so LuneOS uses its own kernel. Nothing is locked. LuneOS is free software.",
+    "zh": "Palm WebOS作为LuneOS生活于网络OS-ports社区. Palm瓷砖有一个预设:它从webOS-ports GitHub发行版下载了官方LuneOS x86-64模拟器包(2023年5月建成,一个548MBZIP配有一台1.6GBVMware VMDK磁盘),检查了SHA-256并解开磁盘. ePhone在x86核心上设置了PC机,SeaBIOS,一台IDE磁盘,USB输入和一台e1000网络卡,使用virtio-gpu显示,所以LuneOS使用自己的内核. 没有锁着 LuneOS是自由软件."
+  },
+  {
+    "template": "Palm · LuneOS",
+    "zh": "棕榈 · LuneOS"
+  },
+  {
+    "template": "Paste a direct https link to a raw ARM64 GSI. The link must point at a file, not a page. Power off the phone before you add it.",
+    "zh": "粘贴一个直接的 https 链接到原始 ARM64 GSI。 链接必须指向文件,而不是页面. 在你加电之前先切断手机"
+  },
+  {
+    "template": "Paste a full https link to a GSI file.",
+    "zh": "粘贴 GSI 文件的完整 https 链接。"
+  },
+  {
+    "template": "Phone images are not bundled. Each preset downloads its image from the source named on the images page, and the owner's terms apply. ePhone is not affiliated with Apple or with the phone brands in the catalogue. iPhone, iPad, iOS and App Store are trademarks of Apple Inc.",
+    "zh": "手机图像没有捆绑。 每个预设从图像页面上命名的源头下载其图像,所有者的条款适用. ePhone不隶属于苹果或目录中的手机品牌. iPhone,iPad,iOS和App Store是苹果公司的商标."
+  },
+  {
+    "template": "Pixel / LineageOS 24",
+    "zh": "像素/线性OS 24"
+  },
+  {
+    "template": "Pixel · LineageOS 24",
+    "zh": "像素 − 线程 24"
+  },
+  {
+    "template": "Plain files · no QEMU boot disk",
+    "zh": "没有QEMU启动磁盘"
+  },
+  {
+    "template": "Plain files · no QEMU boot disk · RAM not used",
+    "zh": "普通文件 ^ 没有QEMU启动磁盘 ^RAM未使用"
+  },
+  {
+    "template": "Plain files: this phone has no QEMU boot disk, so guest RAM does not apply.",
+    "zh": "普通文件:这款手机没有QEMU启动盘,因此嘉宾RAM不适用."
+  },
+  {
+    "template": "Powered off",
+    "zh": "关掉"
+  },
+  {
+    "template": "Powering off...",
+    "zh": "电源关闭..."
+  },
+  {
+    "template": "Preparing the disk",
+    "zh": "准备磁盘"
+  },
+  {
+    "template": "Preparing the iPhone disk…",
+    "zh": "正在准备 iPhone 磁盘..."
+  },
+  {
+    "template": "Preparing the iPhone disk… {0}%",
+    "zh": "正在准备 iPhone 磁盘...{0}%"
+  },
+  {
+    "template": "Preparing the writable iPhone disk…",
+    "zh": "正在准备可写 iPhone 磁盘..."
+  },
+  {
+    "template": "Preparing the writable iPhone disk… {0}%",
+    "zh": "正在准备可写 iPhone 磁盘...{0}%"
+  },
+  {
+    "template": "Preparing the {0} boot chain",
+    "zh": "准备{0}启动链"
+  },
+  {
+    "template": "Preparing {0} · {1}",
+    "zh": "准备{0}→{1}"
+  },
+  {
+    "template": "Previous iPhone still stopping",
+    "zh": "上一个 iPhone 仍然停止"
+  },
+  {
+    "template": "Primary disk",
+    "zh": "主磁盘"
+  },
+  {
+    "template": "Profile present",
+    "zh": "简介"
+  },
+  {
+    "template": "Proprietary (BlackBerry; community upload; ePhone does not host it)",
+    "zh": "专有( BlackBerry; 社区上传; ePhone 不主机)"
+  },
+  {
+    "template": "Proprietary firmware (community upload; ePhone does not host it)",
+    "zh": "专有固件( 社区上传; ePhone 不主机)"
+  },
+  {
+    "template": "QEMU VM recipe and boot evidence for a HyperOS 3 GSI on the LineageOS VM, last updated March 2026. Use it with the Mystic GSI above. The recipe is PC QEMU; ePhone attaches the same GSI on its third virtio disk.",
+    "zh": "QEMUVM配方和靴子证据,用于LineageOS VM上的HyperOS 3 GSI,最近一次更新是2026年3月. 与上面的神秘GSI一起使用. 食谱为PCQEMU;ePhone在其第三Virtio磁盘上附加了相同的GSI."
+  },
+  {
+    "template": "QEMU and the ePhone adapter are GPL-2.0-or-later. Keep the licence and source notices if you share the IPA.",
+    "zh": "QEMU和ePhone适配器为GPL-2.0-或-later. 如果您共享IPA, 请保留许可证和来源通知。"
+  },
+  {
+    "template": "QEMU core",
+    "zh": "QEMU核弹"
+  },
+  {
+    "template": "QEMU core loaded.",
+    "zh": "QEMU核装入."
+  },
+  {
+    "template": "QEMU core started.",
+    "zh": "QEMU核心启动."
+  },
+  {
+    "template": "QEMU did not start (code {0}). {1}",
+    "zh": "QEMU没有启动(代码为{0}.).{1}."
+  },
+  {
+    "template": "QEMU did not stop within 11 seconds.",
+    "zh": "QEMU没有在11秒内停止."
+  },
+  {
+    "template": "QEMU is finishing start-up; waiting for it to stop.",
+    "zh": "QEMU正在完成启动;等待它停止."
+  },
+  {
+    "template": "QEMU will receive",
+    "zh": "QEMU将会收到"
+  },
+  {
+    "template": "QEMU {0}",
+    "zh": "QEMU{0}维基百科中的相关条目: 维基语录链接:名人名言 - 文学作品 - 谚语 - 谚语 - 谚语"
+  },
+  {
+    "template": "QEMU · ARM64",
+    "zh": "- ARM64号卫星"
+  },
+  {
+    "template": "QEMU · {0}",
+    "zh": "QEMU · {0}"
+  },
+  {
+    "template": "QuantumOS 1.0 · ARM64",
+    "zh": "量子OS 1.0-ARM64"
+  },
+  {
+    "template": "QuantumOS boots its own kernel directly. No UEFI or other third-party boot firmware is used. ePhone shows the Xubit boot screen until the shell draws Home.",
+    "zh": "量子OS直接给自己的内核穿靴. 没有使用UEFI或其他第三方靴子固件。 ePhone显示Xubit的靴子屏幕,直到 shell绘制 Home."
+  },
+  {
+    "template": "QuantumOS is drawing its first screen…",
+    "zh": "量子OS正在绘制它的第一个屏幕..."
+  },
+  {
+    "template": "QuantumOS opens its Home screen with the built-in apps and touch input ready. The first boot takes extra time under the interpreter; StikDebug JIT speeds it up.",
+    "zh": "量子OS以内置的应用程序打开其Home屏幕,并可以触摸输入. 第一个靴子在解释器下需要额外时间;StikDebugJIT加速."
+  },
+  {
+    "template": "QuantumOS: attached its own kernel, initramfs and root disk. No UEFI firmware is used.",
+    "zh": "量子OS:附着自己的内核,initramfs和根磁盘. 没有使用UEFI固件."
+  },
+  {
+    "template": "QuantumOS: kernel, initrd.img and system.img are ready.",
+    "zh": "量子OS:内核,initrd.img和system.img都准备好了."
+  },
+  {
+    "template": "RAM and resources",
+    "zh": "RAM和资源"
+  },
+  {
+    "template": "RAM comes from the phone's Guest RAM setting, capped by the memory headroom iOS gives ePhone. Change it in Settings (RAM tuning) at any time.",
+    "zh": "RAM来自手机的GuestRAM设置,由内存头室iOS给ePhone封顶. 随时在设置(RAM调制)中更改."
+  },
+  {
+    "template": "RAM tuned for this iPhone: ",
+    "zh": "RAM调制此iPhone:"
+  },
+  {
+    "template": "RAM tuning",
+    "zh": "RAM调制"
+  },
+  {
+    "template": "RECOMMENDED FOR THIS IPHONE",
+    "zh": "建议用这个手机"
+  },
+  {
+    "template": "Read BuildManifest.plist: {0} components mapped.",
+    "zh": "读取BuildManifest.plist:{0}组件映射."
+  },
+  {
+    "template": "Read from this iPhone when Settings opens. Safe guest memory is the room left for a guest after QEMU and the app.",
+    "zh": "设置打开时读取此 iPhone。 安全的宾客记忆是QEMU和app之后留给客人的房间."
+  },
+  {
+    "template": "Read the image policy",
+    "zh": "读取图像策略"
+  },
+  {
+    "template": "Reading Apple's firmware archive…",
+    "zh": "正在读取 Apple 的固件存档..."
+  },
+  {
+    "template": "Reading Apple's restore manifest…",
+    "zh": "阅读 Apple 的恢复列表..."
+  },
+  {
+    "template": "Reading boot.img and system.img",
+    "zh": "读取boot.img和system.img"
+  },
+  {
+    "template": "Ready for this session",
+    "zh": "为本届会议做好准备"
+  },
+  {
+    "template": "Real Firefox OS 1.3 stock firmware for the Alcatel One Touch Fire (hamachi), 114 MB tar.xz, MD5 c53131c02c7b02911ccb58a294e4c744. The Alcatel tile preset checks the MD5, unpacks the firmware under firefoxos/, takes the kernel and ramdisk from boot.img, uses the 188 MB system.img as the main disk and adds a data disk. Firefox OS boots on the ARM core with the Guest RAM slider (512 MB to 4 GB, 2 GB default).",
+    "zh": "Real Firefox OS 1.3 阿尔卡特一触火(hamachi)的股票固件,114MBtar.xz,MD5 c53131c02c7 b02911ccb58a294e4c744. Alcatel瓷砖预设检查MD5,在firefoxos/下拆卸固件,从boot.img中取出内核和ramdisk,使用188MBsystem.img作为主磁盘,并添加一个数据磁盘. Firefox OS 靴子在ARM核心上配有GuestRAM滑轮(512MB至4GB,2GB默认)."
+  },
+  {
+    "template": "Rebuilding system.img · {0}%",
+    "zh": "重建system.img——{0}%"
+  },
+  {
+    "template": "Received {0}.",
+    "zh": "收到了{0}号"
+  },
+  {
+    "template": "Recommended for this iPhone",
+    "zh": "建议使用此 iPhone"
+  },
+  {
+    "template": "Recommended for this iPhone: {0}. Guest RAM is limited to the memory headroom iOS gives ePhone (up to {1} now). A bigger guest can make iOS stop the app when a phone boots.",
+    "zh": "建议使用此iPhone:{0}. GuestRAM仅限于内存头室iOS给ePhone(现在最多为{1}). 大一点的客人可以在手机靴子时让iOS停止应用."
+  },
+  {
+    "template": "Recommended value is set",
+    "zh": "建议值设定"
+  },
+  {
+    "template": "Replace System Image (GSI)",
+    "zh": "替换系统镜像( GSI)"
+  },
+  {
+    "template": "Return to ePhone and tap Check again, then boot a phone. After the first JIT boot, StikDebug can be closed for this app session.",
+    "zh": "回到ePhone和水龙头检查,然后启动手机。 在首个JIT启动后,StikDebug可以关闭这个应用会话."
+  },
+  {
+    "template": "Root disk",
+    "zh": "根磁盘"
+  },
+  {
+    "template": "S5L8900 emulator core, ARMv6 CPU, iPhone OS 3 boot path and writable disk builder for the iPhone tile. MIT, by j0shua-SYSON.",
+    "zh": "S5L8900模拟器核心,ARMv6CPU,iPhone OS 3 启动路径和iPhone瓦的可书写磁盘构建器. 麻省理工学院,J0shua -Syson。"
+  },
+  {
+    "template": "S5LBox S5L8900",
+    "zh": "S5LBox S5L8900 (英语)."
+  },
+  {
+    "template": "S5LBox S5L8900 · fixed 128 MB RAM",
+    "zh": "S5LBox S5L8900 → 固定128MBRAM"
+  },
+  {
+    "template": "S5LBox engine",
+    "zh": "S5L 盒引擎"
+  },
+  {
+    "template": "STIKDEBUG STEPS",
+    "zh": "STIKDEBUG步骤"
+  },
+  {
+    "template": "SWCompression 4.8.6 and BitByteData 2.0.4",
+    "zh": "SWCompress 4.8.6和BitByteData 2.0.4"
+  },
+  {
+    "template": "Safe guest memory",
+    "zh": "安全的宾客记忆"
+  },
+  {
+    "template": "Safe guest memory now",
+    "zh": "现在安全了"
+  },
+  {
+    "template": "SamMobile firmware archive",
+    "zh": "SamMobile 固件存档"
+  },
+  {
+    "template": "Samsung Developer",
+    "zh": "三星开发者"
+  },
+  {
+    "template": "Samsung developer terms",
+    "zh": "三星开发者术语"
+  },
+  {
+    "template": "Samsung proprietary",
+    "zh": "三星专有"
+  },
+  {
+    "template": "Samsung publishes a frame and a screen size for Android Studio. The system inside is Google's, not One UI. ePhone draws its own Galaxy body.",
+    "zh": "三星发布Android Studio的帧和屏幕尺寸. 里面的系统是Google的,不是One UI. ePhone绘制自己的银河体."
+  },
+  {
+    "template": "Samsung ships One UI only for Galaxy phones. The Samsung tile's one preset downloads the free LineageOS 24 VM as the base disk and a 4.5 GB One UI 8 GSI (an unofficial Mystic GSI port from Galaxy Z Flip 6 F741B firmware, from a community Internet Archive copy), checks the MD5 and attaches it as the third disk. In the LineageOS boot menu, set SELinux to Permissive and choose Boot GSI from /dev/block/vdc. ePhone does not host the image and no licence is granted.",
+    "zh": "三星舰 一个UI只用于银河手机。 三星瓷砖的一款预设下载免费的LineageOS 24 VM作为底盘和4.5GBOne UI 8 GSI(一个来自Galaxy Z Flip 6 F741B固件的非官方神秘GSI端口,来自社区 互联网档案馆的存檔,存档日期2013-03-02.),检查MD5并附加作为第三盘. 在 LineageOS 启动菜单中,将 SELinux 设置为 Permissive,并从/dev/block/vdc.ePhone 中选择 Boot GSI 不托管图像,也不授予许可证."
+  },
+  {
+    "template": "Save the phone again",
+    "zh": "再省下手机"
+  },
+  {
+    "template": "Saving the device",
+    "zh": "保存设备"
+  },
+  {
+    "template": "SeaBIOS and QEMU option ROMs",
+    "zh": "海BIOS和QEMU选项ROM"
+  },
+  {
+    "template": "Secure kernel",
+    "zh": "安全内核"
+  },
+  {
+    "template": "Sets the recommended RAM on every QEMU phone in your library. Only the fixed-RAM iPhone 3G is skipped.",
+    "zh": "设置您图书馆中每部QEMU手机上推荐的RAM。 只有固定的-RAMiPhone 3G被跳过."
+  },
+  {
+    "template": "Setup failed",
+    "zh": "设置失败"
+  },
+  {
+    "template": "Setup finished",
+    "zh": "设置完成"
+  },
+  {
+    "template": "Setup finished. Boot needs a compatible QEMU core and a bootable image.",
+    "zh": "设置完成。 Boot需要一个兼容的QEMU核心和一个可启动的图像."
+  },
+  {
+    "template": "Setup steps, storage needs and notes for every system are in the docs. Get help, report bugs, ask for features and hear about updates first on Discord.",
+    "zh": "每个系统的设置步骤、存储需要和注释都在文档中。 获取帮助,报告错误,询问特性,并首先在Discord上听到更新."
+  },
+  {
+    "template": "Setup unpacks the update, takes the kernel and ramdisk from boot.img and rebuilds system.img from the transfer list and the Brotli system data. userdata.qcow2 holds app data. The Guest RAM slider covers 512 MB to 4 GB, limited to the memory headroom iOS gives ePhone. The first boot takes extra time under the interpreter; StikDebug JIT speeds it up.",
+    "zh": "设置解析更新,从boot.img中取出内核和ramdisk,并从传输列表和Brotli系统数据中重建system.img.userdata.qcow2持有应用数据. GuestRAM滑轮覆盖512MB至4GB,仅限于内存头室iOS给ePhone. 第一个靴子在解释器下需要额外时间;StikDebugJIT加速."
+  },
+  {
+    "template": "Signed firmware for a real Galaxy model: AP, BL, CP and CSC files. It needs the phone's bootloader and chip. A virtual machine cannot start it.",
+    "zh": "真正的银河系统模型的签名固件:AP、BL、CP和CSC文件。 它需要手机的引擎和芯片 虚拟机器无法启动它。"
+  },
+  {
+    "template": "Slide to unlock once the lock screen appears. Press Power or Home to wake the phone after it sleeps.",
+    "zh": "锁屏出现后滑动解锁。 电源或家 在手机睡觉后叫醒。"
+  },
+  {
+    "template": "Some files live on a community archive, not on the owner's server. The Windows 10 Mobile x86 disk, the HyperOS 2 GSI and the One UI 8 GSI are three: the app downloads them from the Internet Archive and ePhone does not mirror them. The OxygenOS 16 GSI comes from Mystic GSI's SourceForge folder. Microsoft's, Xiaomi's, Samsung's or OnePlus's terms still apply.",
+    "zh": "一些文件在社区档案上直播,而不是在主人的服务器上. Windows 10 Mobile x86磁盘,HyperOS 2 GSI和One UI 8 GSI是三款:应用程序从互联网档案馆下载它们,而ePhone并不反映它们. OxygenOS 16 GSI来自神秘GSI的SourceForge文件夹. 微软,小美,三星或OnePlus的条件仍然适用."
+  },
+  {
+    "template": "Starting iPhone OS…",
+    "zh": "开始iPhone OS..."
+  },
+  {
+    "template": "Starting the QuantumOS kernel…",
+    "zh": "启动量子OS内核..."
+  },
+  {
+    "template": "Step 1 of 5 · Device folder",
+    "zh": "5 设备文件夹的第1步"
+  },
+  {
+    "template": "Step 2 of 5 · Downloading firmware",
+    "zh": "· 下载固件"
+  },
+  {
+    "template": "Step 3 of 5 · Extracting and building disks",
+    "zh": "· 提取和建造磁盘"
+  },
+  {
+    "template": "Step 4 of 5 · Installing boot files",
+    "zh": "5步骤4 安装启动文件"
+  },
+  {
+    "template": "Step 5 of 5 · Finalizing",
+    "zh": "步骤5 完成"
+  },
+  {
+    "template": "StikDebug can only attach to an app signed with a development certificate. A distribution or enterprise certificate never works.",
+    "zh": "StikDebug只能附加在已签有开发证书的应用程序上. 分配或企业证书是行不通的。"
+  },
+  {
+    "template": "StikDebug needs iOS 17.4 or later. This device runs iOS {0}. Use Xcode or another debugger to attach to ePhone.",
+    "zh": "StikDebug需要iOS 17.4 或以后需要. 这个设备运行iOS{0}. 使用Xcode或另一个调试器附加到ePhone上."
+  },
+  {
+    "template": "Stock firmware, QEMU ARM",
+    "zh": "股票公司软件,QEMUARM"
+  },
+  {
+    "template": "Stopping…",
+    "zh": "Stopping…"
+  },
+  {
+    "template": "Stored {0} · QEMU gets {1} now · recommended {2}",
+    "zh": "Stored {0} · QEMU gets {1} now · recommended {2}"
+  },
+  {
+    "template": "Stored {0} · Recommended {1}",
+    "zh": "Stored {0} · Recommended {1}"
+  },
+  {
+    "template": "Supplied by you. The file stays on this device; ePhone does not redistribute it.",
+    "zh": "由你供应。 文件留在此设备上; ePhone 不重新分配。"
+  },
+  {
+    "template": "System image URL",
+    "zh": "系统镜像URL"
+  },
+  {
+    "template": "System payload: {0}",
+    "zh": "系统有效载荷:{0}"
+  },
+  {
+    "template": "TECNO ships HiOS only for its phones. The Tecno tile has one preset: it downloads the free LineageOS 24 VM (1.07 GB) as the base disk and the 6.7 GB HiOS 15 GSI for TECNO CM5 (build 112074, December 2026) from the free community NOPSGSI project on SourceForge, checks the MD5 and attaches the image as the third disk. In the LineageOS boot menu, set SELinux to Permissive and choose Boot GSI from /dev/block/vdc. ePhone does not host the image and no licence is granted.",
+    "zh": "TECHNO舰只为它的手机而战. Tecno瓷砖有一个预设:它从SourceForge上的免费社区NOPSGSI项目下载免费LineageOS 24 VM(1.07GB)作为基盘,以及6.7GBHiOS 15 GSI用于TECHNO CM5(建造112074,2026年12月),检查MD5,并将图像作为第三磁盘附加. 在 LineageOS 启动菜单中,将 SELinux 设定为 Permissive,并从/dev/block/vdc.ePhone 中选择 Boot GSI 不托管图像,也不授予许可证."
+  },
+  {
+    "template": "THIS IPHONE",
+    "zh": "这个手机"
+  },
+  {
+    "template": "Tap Boot to start a phone. Swipe a row or long press it for RAM, clone and delete.",
+    "zh": "踢踏靴启动手机。 为RAM刷一行或长按,克隆并删除."
+  },
+  {
+    "template": "Tap Boot to start again. Boot needs a compatible core.",
+    "zh": "踢踏靴重新开始。 Boot需要一个兼容的核心."
+  },
+  {
+    "template": "Tap Boot. A compatible QEMU core must be installed.",
+    "zh": "踢踏靴(英语:Tap Boot). 必须安装兼容的QEMU核."
+  },
+  {
+    "template": "Tap Boot. In the LineageOS boot menu, open Settings and set SELinux to Permissive. Then open Advanced options and choose Boot GSI from /dev/block/vdc. With a GSI attached, the VM uses up to 8 cores, never more than the iPhone has. Its RAM comes from the phone's Guest RAM setting (up to 4 GB), capped by the memory headroom iOS reports for the app. Change it in Settings (RAM tuning).",
+    "zh": "踢踏靴(英语:Tap Boot). 在 LineageOS 启动菜单中,打开设置并设置 SELinux 到 Permissive. 然后打开高级选项并从/dev/block/vdc.中选择 Boot GSI 随着GSI的附着,VM使用高达8个核心,从未超过iPhone拥有. 其RAM来源于手机的GuestRAM设置(最多4GB),该应用程序的内存头室iOS报告封顶,在设置(RAM调制)中更改."
+  },
+  {
+    "template": "Tap Enable JIT in StikDebug below, or in StikDebug long-press ePhone, assign the universal.js script, and attach. Confirm the request and keep StikDebug open.",
+    "zh": "Tap ElectionJIT在下面的StikDebug,或者在StikDebug长压ePhone,指定通用的.js脚本,并附加. 确认请求并保持 StikDebug 打开。"
+  },
+  {
+    "template": "Tap a tile to set up its phone. Fit badges use the free space on this iPhone now.",
+    "zh": "打个瓦子来装手机 合适的徽章现在使用这个iPhone上的空闲空间."
+  },
+  {
+    "template": "Team {0}",
+    "zh": "{0}团队"
+  },
+  {
+    "template": "Test the core",
+    "zh": "测试核心"
+  },
+  {
+    "template": "The 512 MB disk is fixed and holds /home, so notes, the theme and installed add-ons persist. The image uses 2 cores. RAM is set by the guest RAM slider between 512 MB and 2 GB, limited to the memory headroom iOS gives the app.",
+    "zh": "512MB磁盘是固定的,并持有/home,所以注释,主题和安装的加载持续. 图像使用2个核心.RAM由嘉宾RAM滑轮设定在512MB和2GB之间,仅限于内存头室iOS给应用."
+  },
+  {
+    "template": "The ARM64 UEFI firmware in the app. BSD-2-Clause-Patent.",
+    "zh": "应用程序中的ARM64UEFI固件. BSD-2-Clause-Patent."
+  },
+  {
+    "template": "The Android VM has no efi_vars.fd UEFI variable store.",
+    "zh": "Android VM没有efi_vars.fdUEFI可变商店."
+  },
+  {
+    "template": "The Android VM has vda.qcow2 but no vdb.qcow2 data disk.",
+    "zh": "Android VM拥有vda.qcow2,但没有vdb.qcow2数据磁盘."
+  },
+  {
+    "template": "The Android boot image could not be read: {0}",
+    "zh": "无法读取 Android 启动图像:{0}"
+  },
+  {
+    "template": "The Android sparse chunk is not valid: {0}",
+    "zh": "Android 稀疏块无效:{0}"
+  },
+  {
+    "template": "The Android sparse image header is not valid.",
+    "zh": "Android 稀疏图像头头无效."
+  },
+  {
+    "template": "The Android {0} file is missing after extraction.",
+    "zh": "Android{0}文件在提取后丢失."
+  },
+  {
+    "template": "The BlackBerry 10 package has only split .vmdk extents and no disk descriptor. Import the full simulator ZIP with its .vmdk descriptor.",
+    "zh": "BlackBerry 10 套件只拆分 .vmdk 范围,没有磁盘描述符. 以 .vmdk 描述符导入完整的模拟器 ZIP。"
+  },
+  {
+    "template": "The BlackBerry 10 simulator package does not contain a .vmdk disk.",
+    "zh": "BlackBerry 10模拟器包不包含.vmdk磁盘."
+  },
+  {
+    "template": "The Brotli decoder could not start.",
+    "zh": "布罗特利解码器无法启动。"
+  },
+  {
+    "template": "The DEFLATE stream is damaged.",
+    "zh": "DEFLATE溪流受损."
+  },
+  {
+    "template": "The Fire OS update does not contain a readable boot.img.",
+    "zh": "Fire OS更新不包含可读boot.img."
+  },
+  {
+    "template": "The Fire OS update does not contain system.new.dat.br.",
+    "zh": "Fire OS更新不包含系统. new.dat.br."
+  },
+  {
+    "template": "The Fire OS update does not contain system.transfer.list.",
+    "zh": "Fire OS更新不包含系统. transfer.list."
+  },
+  {
+    "template": "The Firefox OS firmware does not contain a readable boot.img.",
+    "zh": "Firefox OS固件不包含可读的boot.img."
+  },
+  {
+    "template": "The Firefox OS firmware does not contain system.img.",
+    "zh": "Firefox OS固件不包含system.img."
+  },
+  {
+    "template": "The GSI is on the third disk. Tap Boot. In the LineageOS boot menu, open Settings and set SELinux to Permissive. Then open Advanced options and choose Boot GSI from /dev/block/vdc. This boot uses {0} MB of RAM and {1} core{2}. You can change the RAM in Settings (RAM tuning). ePhone uses the interpreter core when JIT is off, so it can be slow or stop.",
+    "zh": "GSI在第三盘. 踢踏靴(英语:Tap Boot). 在 LineageOS 启动菜单中,打开设置并设置 SELinux 到 Permissive. 然后打开高级选项并从/dev/block/vdc.中选择 Boot GSI 这种靴子使用{0}MB的RAM和{1}核心{2}. 您可以在设置中更改RAM(RAM调制). ePhone在JIT关机时使用解释器核心,因此可以慢或停机."
+  },
+  {
+    "template": "The GSI is sparse. Converting it to raw...",
+    "zh": "地质调查局很稀少。 正在转换为原始..."
+  },
+  {
+    "template": "The IPSW restore plan is not a bootable NAND. A real IPSW restore is required before Boot.",
+    "zh": "IPSW的修复计划不是一个可以启动的NAND. 在Boot之前需要真正的IPSW恢复."
+  },
+  {
+    "template": "The Linux tile has one preset: Ubuntu Touch by UBports as an x86-64 QEMU image. One tap downloads ePhone's hosted compressed copy of UBports' mainline generic amd64 image (one .img.gz of about 1.19 GB), checks the SHA-256, unpacks the 5 GB disk and sets it up on the x86 core with the PC machine, SeaBIOS, an IDE disk, USB input and an e1000 network card. Ubuntu Touch is free software and includes the OpenStore for apps. ePhone hosts the compressed copy because the image is free software. You can also import your own ARM64 Linux disk: ePhone sets it up with the bundled UEFI firmware.",
+    "zh": "Linux瓷砖有一个预设: Ubuntu Touch by UBports 作为 x86-64QEMU图像. 1个水龙头下载了ePhone托管的UBports主线通用AMd64图像的压缩拷贝(1个.img.gz约1.19GB),检查了SHA-256,解包了5个GB磁盘,并用PC机,SeaBIOS,1个IDE磁盘,USB输入和1个e1000网络卡设置在x86核心上. Ubuntu Touch是免费软件,包括用于应用的OpenStore. ePhone主机为压缩副本,因为图像是自由软件. 也可以导入自己的ARM64 Linux磁盘:ePhone用捆绑的UEFI固件设置."
+  },
+  {
+    "template": "The LuneOS emulator ZIP does not contain a .vmdk disk.",
+    "zh": "LuneOS模拟器ZIP不包含.vmdk磁盘."
+  },
+  {
+    "template": "The LuneOS emulator ZIP has only split .vmdk extents and no disk descriptor.",
+    "zh": "LuneOS模拟器ZIP只拆分了.vmdk范围,没有磁盘描述符."
+  },
+  {
+    "template": "The OpenHarmony package is missing {0}. Use the full upstream arm64 phone tar.gz.",
+    "zh": "OpenHarmony包丢失{0}. 使用全上游臂64手机tar.gz."
+  },
+  {
+    "template": "The PC QEMU recipe for a licensed build 15035 VHD. It needs a prepared VHD, Linaro 32-bit ARM UEFI 15.10/15.12, an ARM32 virtio-blk (viostor) driver and a TrustZone-forced QEMU build. The Windows Phone tile has only the x86 preset; a 32-bit ARM VHD is not offered in the app because the stock ePhone core is not patched for TrustZone. ePhone hosts no Windows files.",
+    "zh": "PCQEMU配方,用于特许建筑15035 VHD. 它需要一个准备好的VHD,Linaro 32位的ARMUEFI15.10/15.12,一个ARM32 virtio-blk(紫色)驱动器和一个信托Zone强制的QEMU建筑. Windows Phone瓷砖只有x86预设;由于股票ePhone核心没有为TrustZone补丁,所以应用程序中不提供32位的ARM VHD. ePhone 主机没有 Windows 文件。"
+  },
+  {
+    "template": "The QCOW2 header has the wrong size.",
+    "zh": "QCOW2头部尺寸错误."
+  },
+  {
+    "template": "The QEMU 10.0.12 source and the shared-library build patch. GPL-2.0-or-later.",
+    "zh": "QEMU10.0.12源头和共享图书馆建设补丁. GPL -2.0 - 或-later. (原始内容存档于2019-03-0)."
+  },
+  {
+    "template": "The QEMU core did not load.",
+    "zh": "QEMU核心没有加载."
+  },
+  {
+    "template": "The QEMU core did not stop. Close ePhone completely from the app switcher and open it again.",
+    "zh": "QEMU核心没有停止. 从应用程序切换器完全关闭ePhone,然后再次打开."
+  },
+  {
+    "template": "The QEMU core is in this app bundle. Boot loads it automatically; the test below is only a check.",
+    "zh": "QEMU核心在这个应用程序包中. Boot自动加载;下面的测试只是检查."
+  },
+  {
+    "template": "The QEMU core is loaded. Boot can start this phone.",
+    "zh": "QEMU核装入. Boot可以启动这个手机。"
+  },
+  {
+    "template": "The QEMU core is shutting down.",
+    "zh": "QEMU核心关闭."
+  },
+  {
+    "template": "The QEMU core stopped during boot.",
+    "zh": "QEMU核在启动时停止."
+  },
+  {
+    "template": "The QEMU core stopped.",
+    "zh": "QEMU核停止."
+  },
+  {
+    "template": "The QuantumOS package is missing Image (the kernel). Use the QuantumOS 1.0 ZIP.",
+    "zh": "量子OS包缺少图像(内核). 使用量子OS 1.0 ZIP."
+  },
+  {
+    "template": "The QuantumOS package is missing initrd.img.",
+    "zh": "量子OS包丢失initrd.img."
+  },
+  {
+    "template": "The QuantumOS package is missing system.img.",
+    "zh": "量子OS包丢失system.img."
+  },
+  {
+    "template": "The RAM setting could not be saved.",
+    "zh": "RAM设置无法保存。"
+  },
+  {
+    "template": "The S5LBox engine could not start.",
+    "zh": "S5LBox 引擎无法启动。"
+  },
+  {
+    "template": "The UEFI firmware copy failed. Reinstall the app with the QEMU core.",
+    "zh": "UEFI固件复制失败。 使用QEMU核心安装应用程序."
+  },
+  {
+    "template": "The Ubuntu Touch download does not contain a disk image (.qcow2 or .img).",
+    "zh": "Ubuntu Touch下载不包含磁盘图像(.qcow2或.img)."
+  },
+  {
+    "template": "The VHD is dynamic: it starts at 2.9 GB with a 10 GB virtual size. Windows writes grow it, so keep free space for it. The storage slider does not resize it.",
+    "zh": "VHD是动态的:它开始于2.9GB,虚拟尺寸为10GB. Windows写作时会长出它,因此保持它的空闲空间. 存储滑块不会调整大小。"
+  },
+  {
+    "template": "The VM boots with the upstream TCG recipe: virt machine, cortex-a57, up to 4 cores (never more than the iPhone has), user-mode network, virtio-gpu and PCI tablet and keyboard.",
+    "zh": "具有上游TCG配方的VM靴子:virt机器,cortex-a57,最多4个核心(比iPhone拥有的更远),用户-mode网络,virtio-gpu和PCI平板电脑和键盘."
+  },
+  {
+    "template": "The VM starts from its own disks and the bundled UEFI firmware. The first boot takes extra time under the interpreter; StikDebug JIT speeds it up.",
+    "zh": "VM从自己的磁盘和捆绑的UEFI固件开始. 第一只靴子在解释器下需要额外时间;StikDebugJIT加速."
+  },
+  {
+    "template": "The Windows Phone tile has a one-tap x86 preset for Microsoft's Windows 10 Mobile 14393 emulator disk. It downloads a 2.2 GB community Internet Archive ZIP, checks its SHA-256, unpacks a 2.9 GB VHD and boots it on the x86 core with q35, Core 2 Duo, 2 cores and an IDE disk, reaching the Windows 10 Mobile Start screen. Windows 10 Mobile build 14393 is the x86 phone emulator image offered on this tile. A 32-bit ARM build 15035 VHD is a PC recipe only: it needs Linaro 32-bit ARM UEFI, an ARM32 virtio-blk driver and a TrustZone-forced QEMU build. Lumia firmware is device-only.",
+    "zh": "Windows Phone瓷砖为微软的Windows 10 Mobile 14393模拟磁盘预设了单塔p x86. 它下载了一台2.2GB社区 互联网档案馆的存檔,存档日期SIP,检查其SHA-256,解包一台2.9GBVHD,并用q35,Core 2 Duo,2个核心和一个IDE磁盘将其靴子放在x86核心上,到达Windows 10 Mobile Start屏幕. Windows 10 Mobile Building 14393是这个瓦片上提供的x86手机模拟器图像. 一个32位的ARM建筑15035 VHD只是PC配方:它需要Linaro 32位的ARMUEFI,一个ARM32 virtio-blk驱动器和一个TrustZone强制的QEMU建筑. 卢米亚固件只是设备"
+  },
+  {
+    "template": "The ZIP entry checksum is wrong",
+    "zh": "ZIP 条目校验值错误"
+  },
+  {
+    "template": "The ZIP entry checksum is wrong.",
+    "zh": "ZIP条目校验值错了."
+  },
+  {
+    "template": "The ZIP is about 2.2 GB and unpacks to a 2.9 GB dynamic VHD that can grow to 10 GB as Windows writes. Keep free space for it. The first boot takes extra time under the interpreter; StikDebug JIT speeds it up.",
+    "zh": "ZIP大约是2.2GB,并解包为2.9GB动态VHD,如Windows所写,它可以生长到10GB. 为它保留自由空间. 第一只靴子在解译器下需要额外时间;StikDebugJIT加速."
+  },
+  {
+    "template": "The ZIP64 end record is damaged.",
+    "zh": "ZIP64端记录受损."
+  },
+  {
+    "template": "The ZIP64 end record offset is not valid.",
+    "zh": "ZIP64端记录偏移无效."
+  },
+  {
+    "template": "The ZIP64 locator is missing.",
+    "zh": "ZIP64定位器不见了."
+  },
+  {
+    "template": "The app adds a QEMU user-mode network card (guest 10.0.2.15, host 10.0.2.2), a virtio tablet and a virtio keyboard, so the guest can be used with touch and has no network setup step.",
+    "zh": "该应用增加了QEMU用户-mode网络卡(客机为10.0.2.15,主机为10.0.2.2),Virtio平板电脑和Virtio键盘,因此客机可用触摸,没有网络设置步骤."
+  },
+  {
+    "template": "The app is signed for development. StikDebug can attach and turn JIT on.",
+    "zh": "该应用签名开发. StikDebug可以附加并打开JIT."
+  },
+  {
+    "template": "The app loads this core on Boot. The test is only a check.",
+    "zh": "应用程序在Boot上加载了这个核心. 测试只是一个检查。"
+  },
+  {
+    "template": "The archive contains an unsafe path: {0}",
+    "zh": "归档包含不安全路径:{0}"
+  },
+  {
+    "template": "The archive does not contain a .qcow2 or .img Linux disk.",
+    "zh": "归档不包含.qcow2或.img Linux磁盘."
+  },
+  {
+    "template": "The archive does not contain a .vhd or .vhdx disk. A raw .img is not a Windows disk.",
+    "zh": "存档不包含.vhd或.vhdx磁盘. 生的 .img 不是 Windows 磁盘。"
+  },
+  {
+    "template": "The archive does not contain an .img or .bin system image.",
+    "zh": "归档不包含.img或.bin系统镜像."
+  },
+  {
+    "template": "The archive does not contain {0}.",
+    "zh": "档案中并不包含{0}."
+  },
+  {
+    "template": "The archive ended early.",
+    "zh": "存档提前结束."
+  },
+  {
+    "template": "The archive entry has a bad size or offset.",
+    "zh": "存档条目大小差或偏移."
+  },
+  {
+    "template": "The archive entry offset is out of range.",
+    "zh": "存档条目偏移范围外."
+  },
+  {
+    "template": "The archive has a bad offset.",
+    "zh": "档案有差错"
+  },
+  {
+    "template": "The archive has no entries.",
+    "zh": "存档没有条目。"
+  },
+  {
+    "template": "The archive is damaged: {0}",
+    "zh": "存档已损坏:{0}"
+  },
+  {
+    "template": "The base is the free LineageOS 24 VM, which supplies the kernel, the two disks and the boot menu. The {0} image is attached as the third disk (vdc).",
+    "zh": "基地是免费的LineageOS 24 VM,供应内核,两盘和靴子菜单.{0}图像作为第三盘(vdc)附着."
+  },
+  {
+    "template": "The boot image geometry is not valid: {0}",
+    "zh": "启动图像几何无效:{0}"
+  },
+  {
+    "template": "The boot image is too small to contain an Android header.",
+    "zh": "靴子图像太小,无法包含一个Android头部."
+  },
+  {
+    "template": "The bundle ships the ARM64 core (Android, Linux ARM64, Huawei, Xubit, GSI and ARM guests) and the x86_64 core (Linux x86 preset, Palm, BlackBerry and Windows Phone). The iPhone uses S5LBox.",
+    "zh": "捆绑船将ARM64核心(Android,Linux ARM64,Huawei,Xubit,GSI和ARM的客人)和x86 64核心(Linux x86预设,Palm,BlackBerry和Windows Phone). iPhone使用S5LBox. 星洲网."
+  },
+  {
+    "template": "The central directory size is not valid.",
+    "zh": "中心目录大小无效。"
+  },
+  {
+    "template": "The core file could not be copied: {0}",
+    "zh": "无法复制核心文件:{0}"
+  },
+  {
+    "template": "The core is signed and loaded. Close this screen and tap Boot.",
+    "zh": "核心被签名加载. 关上这个屏幕,拍拍Boot。"
+  },
+  {
+    "template": "The core must be built for arm64 iOS, export qemu_main (or ephone_qemu_main) and ephone_qemu_copy_frame, and be signed with the same certificate as ePhone. A core without the frame copy hook is unloaded.",
+    "zh": "核心必须用于arm64 iOS,导出 qemu main(或 ephone qemu main)和 ephone qemu copy frame,并用与 ePhone 相同的证书签名. 一个没有帧副本钩的芯片被卸下."
+  },
+  {
+    "template": "The core runs, but it does not export ephone_qemu_framebuffer. Link a qemu-ios fork that provides the display hook.",
+    "zh": "核心运行,但不导出 ephone qemu framebuffer。 链接一个提供显示钩的qemu-ios叉."
+  },
+  {
+    "template": "The device folder could not be removed.",
+    "zh": "设备文件夹无法移除。"
+  },
+  {
+    "template": "The device manifest was not written: {0}",
+    "zh": "设备清单没有写入:{0}"
+  },
+  {
+    "template": "The disk image {0} is missing. Re-create the ePhone or import a firmware file.",
+    "zh": "磁盘图像{0}丢失. 重建ePhone或导入固件文件."
+  },
+  {
+    "template": "The disk size {0} bytes is not valid.",
+    "zh": "磁盘大小{0}字节无效."
+  },
+  {
+    "template": "The download did not finish.",
+    "zh": "下载未完成。"
+  },
+  {
+    "template": "The download did not start.",
+    "zh": "下载未启动。"
+  },
+  {
+    "template": "The download failed: {0}",
+    "zh": "下载失败:{0}"
+  },
+  {
+    "template": "The download link is not valid: {0}",
+    "zh": "下载链接无效:{0}"
+  },
+  {
+    "template": "The download was cancelled.",
+    "zh": "下载被取消."
+  },
+  {
+    "template": "The download was not unpacked. Expected firmware files under {0}/.",
+    "zh": "下载没有解开。{0}/.下的预期固件文件"
+  },
+  {
+    "template": "The downloaded file is empty.",
+    "zh": "下载的文件为空。"
+  },
+  {
+    "template": "The downloaded firmware did not match the expected checksum. Try the download again, or import an iPhone 3G 3.1.3 IPSW file.",
+    "zh": "下载的固件不符合预期的校验值。 再次尝试下载,或导入 iPhone 3G 3.1.3 IPSW 文件."
+  },
+  {
+    "template": "The emulator core is not ready. Setup still works, and Boot stops until the core is ready.",
+    "zh": "模拟器核心还没有准备好。 设置仍然有效,布特停止,直到核心准备好."
+  },
+  {
+    "template": "The executable-memory test passed, but no debugger is attached, so JIT is off. Without a debugger ePhone uses the interpreter core.",
+    "zh": "可执行模块测试通过,但没有附加调试器,因此JIT关闭. 没有调试器 ePhone 使用解释器核心."
+  },
+  {
+    "template": "The file ended at offset {0}.",
+    "zh": "文件以左侧{0}结束."
+  },
+  {
+    "template": "The file is not an Android boot image.",
+    "zh": "文件不是Android的靴子图像。"
+  },
+  {
+    "template": "The firmware could not be unpacked.",
+    "zh": "固件无法拆卸。"
+  },
+  {
+    "template": "The firmware download produced no file.",
+    "zh": "固件下载没有产生文件。"
+  },
+  {
+    "template": "The firmware file could not be created.",
+    "zh": "无法创建固件文件。"
+  },
+  {
+    "template": "The firmware file could not be saved: {0}",
+    "zh": "无法保存固件文件:{0}"
+  },
+  {
+    "template": "The first boot takes extra time under the interpreter; StikDebug JIT speeds it up.",
+    "zh": "第一个靴子在解释器下需要额外时间;StikDebugJIT加速."
+  },
+  {
+    "template": "The guest console is empty.",
+    "zh": "客台为空."
+  },
+  {
+    "template": "The guest stopped with a fault.",
+    "zh": "客有过失而止."
+  },
+  {
+    "template": "The guest system is {0}, an unofficial community GSI port. ePhone links to it and does not host it. The vendor's firmware terms apply and no open licence is granted.",
+    "zh": "客家系统为{0},是非官方社区GSI端口. ePhone链接到它而不主机. 供应商的固件条件适用,不发给公开许可证。"
+  },
+  {
+    "template": "The guest uses this memory only while it runs. Lower values leave more memory for iOS and other apps. Recommended for this iPhone: {0}. Memory headroom now: up to {1} after the 512 MB iOS overhead; a value above the headroom is not used.",
+    "zh": "嘉宾只在运行时使用这个记忆. 下限值为iOS和其他应用程序留下更多的内存. 建议使用此iPhone:{0}. 现在的内存头室:在512MBiOS的俯冲后,最多可达{1};没有使用头室上方的值."
+  },
+  {
+    "template": "The gzip file is damaged.",
+    "zh": "gzip 文件损坏。"
+  },
+  {
+    "template": "The iOS cross-compile recipe for QEMU and its dependencies.",
+    "zh": "QEMU的iOS跨编译配方及其依赖."
+  },
+  {
+    "template": "The iPhone 3G firmware download address could not be found. Check the internet connection and try again, or import an IPSW file.",
+    "zh": "找不到 iPhone 3G 固件下载地址。 检查互联网连接并再次尝试, 或导入 IPSW 文件。"
+  },
+  {
+    "template": "The iPhone disk could not be prepared. {0}",
+    "zh": "The iPhone disk could not be prepared. {0}"
+  },
+  {
+    "template": "The iPhone firmware files are incomplete.",
+    "zh": "iPhone固件文件不完整."
+  },
+  {
+    "template": "The iPhone firmware is incomplete after setup.",
+    "zh": "iPhone固件设置后不全."
+  },
+  {
+    "template": "The iPhone tile uses the S5LBox S5L8900 engine and does not need a QEMU core.",
+    "zh": "iPhone瓦采用S5LBox S5L8900引擎,不需要QEMU核心."
+  },
+  {
+    "template": "The image carries its own 512 MB disk and uses 2 cores. RAM can be set from 512 MB to 2 GB, limited to the memory headroom iOS gives ePhone. The first boot takes extra time under the interpreter; StikDebug JIT speeds it up.",
+    "zh": "图像携带自己的512MB磁盘,并使用2个核心.RAM可以设定从512MB到2GB,仅限于内存头室iOS给ePhone. 首个靴子在解译器下需要额外时间;StikDebugJIT加速."
+  },
+  {
+    "template": "The image carries its own disks, so setup does not resize them. The Guest RAM slider still applies, capped by the iPhone headroom.",
+    "zh": "图像带有自己的磁盘,所以设置不会改变它们的大小. GuestRAM滑轮仍然适用,封顶为iPhone头室."
+  },
+  {
+    "template": "The image checksum does not match. Expected {0}, got {1}. The download was removed; try again.",
+    "zh": "图像校验值不匹配。 预计{0},获得{1}. 下载被删除; 再次尝试。"
+  },
+  {
+    "template": "The image file could not be written. Free some space and try again.",
+    "zh": "无法写入图像文件。 腾出点空间再试一次"
+  },
+  {
+    "template": "The image is a complete PC disk with its own kernel, initrd, bootloader and root filesystem. ePhone runs it on the x86 core with the PC machine, SeaBIOS, an IDE disk, USB tablet and keyboard input and an e1000 network card. No other boot file is needed.",
+    "zh": "该图像是一个完整的PC磁盘,拥有自己的内核,initrd,bootloader和root文件系统. ePhone用PC机,SeaBIOS,一台IDE磁盘,USB平板电脑和键盘输入以及一台e1000网络卡在x86核心上运行. 不需要其他启动文件。"
+  },
+  {
+    "template": "The image is only {0} MB. A GSI must be a full system image, usually several GB.",
+    "zh": "画面只有{0}MB. 一个GSI必须是完整的系统镜像,通常为几个GB."
+  },
+  {
+    "template": "The image is sparse. Converting it to raw...",
+    "zh": "画面稀疏. 正在转换为原始..."
+  },
+  {
+    "template": "The image's own data disk is used; the storage setting does not resize it.",
+    "zh": "图像本身的数据磁盘被使用;存储设置不会调整其大小."
+  },
+  {
+    "template": "The imported Linux disk is set up with the AArch64 UEFI firmware that ships in ePhone. The file stays on this iPhone.",
+    "zh": "进口的Linux磁盘与ePhone中船舶的AArch64UEFI固件搭建. 文件保留在这个iPhone上."
+  },
+  {
+    "template": "The kernel and ramdisk come from boot.img, the 188 MB system.img is the main disk and userdata.qcow2 holds app data. The Guest RAM slider covers 512 MB to 4 GB, limited to the memory headroom iOS gives ePhone. The first boot takes extra time under the interpreter; StikDebug JIT speeds it up.",
+    "zh": "内核和ramdisk来自boot.img,188型MBsystem.img是主磁盘,userdata.qcow2持有应用数据. 客机RAM滑翔机覆盖512MB至4GB,仅限于内存头室iOS给ePhone. 第一个靴子需要在解释器下额外时间;StikDebugJIT加速."
+  },
+  {
+    "template": "The kernel and ramdisk come from boot.img. The 188 MB system.img is the primary disk and userdata.qcow2 holds app data. The phone boots on the ARM engine with the cortex-a15 CPU and 2 cores.",
+    "zh": "内核和拉盘来自boot.img.MBsystem.img是主磁盘,userdata.qcow2持有应用数据. ARM引擎上的手机靴带有皮层-a15CPU和2个核心."
+  },
+  {
+    "template": "The kernel file (kernel) and initramfs (initrd.img) are normal files in the device folder. Replace them or rebuild the image from QuantumOS/ in the ePhone repository. There is no locked bootloader.",
+    "zh": "内核文件(内核)和initramfs(initrd.img)是设备文件夹中的普通文件. 在ePhone寄存器中替换它们或重建来自QuantumOS/的图像. 没有锁定的装货机。"
+  },
+  {
+    "template": "The loaded core does not match this phone. Stop any running phone; the next Boot loads the right core.",
+    "zh": "装入的芯片与这款手机不符. 停止任何运行中的手机; 下一个 Boot 加载右核。"
+  },
+  {
+    "template": "The package fixes the six disks and uses up to 4 cores. RAM can be set from 1 to 4 GB, never more than the memory headroom iOS reports for ePhone. The first boot takes extra time under the interpreter; StikDebug JIT speeds it up.",
+    "zh": "套件修补六盘,使用最多4个核心.RAM可以设定从1到4GB,从未超过ePhone的内存头室iOS报告. 第一个靴子在解释器下需要额外时间;StikDebugJIT加速."
+  },
+  {
+    "template": "The phone could not be copied.",
+    "zh": "无法复制手机。"
+  },
+  {
+    "template": "The phone could not be saved: {0}",
+    "zh": "无法保存手机:{0}"
+  },
+  {
+    "template": "The phone folder could not be created: {0}",
+    "zh": "无法创建手机文件夹:{0}"
+  },
+  {
+    "template": "The phone folder is missing.",
+    "zh": "手机文件夹不见了"
+  },
+  {
+    "template": "The phone has not turned on its screen yet. QEMU's own placeholder is ignored. First boot is slow while QEMU translates code.",
+    "zh": "手机还没有打开屏幕QEMU自己的占位符被忽略. 第一个靴子很慢,而QEMU则翻译代码."
+  },
+  {
+    "template": "The phone manifest could not be saved: {0}",
+    "zh": "无法保存手机清单:{0}"
+  },
+  {
+    "template": "The previous QEMU machine is still running. Wait for it to stop, or close ePhone completely from the app switcher and open it again.",
+    "zh": "之前的QEMU机仍在运行. 等待它停下来,或者完全关闭ePhone 从应用程序切换器再打开它."
+  },
+  {
+    "template": "The previous iPhone is still stopping. Wait a moment and tap Boot again.",
+    "zh": "之前的iPhone仍在停止. 等一下,再拍拍Boot的镜头"
+  },
+  {
+    "template": "The profile has expired. Reinstall ePhone to get a fresh development profile.",
+    "zh": "描述文件已过期。 Reinstall ePhone获得新的开发概况."
+  },
+  {
+    "template": "The project's own free phone system, GPL-3.0-or-later. It uses Debian's ARM64 kernel and BusyBox (GPL-2.0).",
+    "zh": "该项目自己的免费手机系统GPL-3.0-or-later. 它使用Debian的ARM64内核和BusyBox(GPL-2.0)."
+  },
+  {
+    "template": "The real Fire OS 8.3.3.8 block update for the Fire HD 10 (13th Gen), 1.4 GB from Amazon's own update server (SHA-256 4de7898ce718a11e924f33eb9ba504e59c26d79d86515c457d3ac45c44e79e0e). The Fire tile preset checks the SHA-256, unpacks boot.img, system.transfer.list and system.new.dat.br under fireos/, builds a raw system.img from the transfer list and the Brotli system data, and boots Fire OS on the ARM core with its kernel, ramdisk and a data disk. The Guest RAM slider covers 512 MB to 4 GB (2 GB default). Amazon's terms apply; ePhone does not host the file.",
+    "zh": "真实的Fire OS 8.3.3.8 Block更新火HD 10(13th Gen),1.4GB来自亚马逊自己的更新服务器(SHA-256 4de7898ce718a11e924f33eb9ba504e59c26d79d86515c45d3ac45c44e79e0e). Fire瓷砖预设检查SHA-256,将boot.img,system.transform.list和system.new.dat.br 置于fireos/下,从传输列表和Brotli系统数据中构建一个原始的system.img,并将FireOS与它的内核,ramdisk和一个数据磁盘放在ARM核心上. 客机RAM滑轮覆盖512MB至4GB(2GB默认). 亚马逊条款适用;ePhone不托管文件."
+  },
+  {
+    "template": "The real Firefox OS 1.3 stock firmware for the Alcatel One Touch Fire (hamachi), from a community Internet Archive copy of the 2015 Venezuela stock ROM. ePhone checks the archive MD5, unpacks boot.img and system.img under firefoxos/, keeps the kernel and ramdisk from boot.img, the 188 MB system.img as the primary disk and a userdata.qcow2 data disk, and boots Firefox OS on the ARM engine (cortex-a15, 2 cores). The Guest RAM slider covers 512 MB to 4 GB (2 GB default). Mozilla discontinued Firefox OS and the vendor's firmware terms apply.",
+    "zh": "真正的Firefox OS 1.3 阿尔卡特一触即发的股票固件(hamachi),来自社区 互联网档案馆的存檔,存档日期2015 Venezuela stockROM. ePhone在firefoxos/下检查归档的MD5,解开boot.img和system.img,从boot.img,188MBsystem.img作为主磁盘和一个userdata.qcow2数据磁盘保存内核和Ramdisk,并在ARM引擎(cortex-a15,2核心)上靴子Firefox OS. GuestRAM滑轮覆盖512MB至4GB(2GB默认). Mozilla停止Firefox OS,供应商的固件条款适用."
+  },
+  {
+    "template": "The real Windows Phone 8.1 image for developers. It is x86 with a legacy BIOS and an IDE disk, and Microsoft ships it inside an installer. The Windows Phone tile's one-tap preset uses Windows 10 Mobile 14393 instead. ePhone hosts no Microsoft files.",
+    "zh": "开发者真实的Windows Phone 8.1图像. 它的x86带有一个遗留的BIOS和一个IDE磁盘,微软将其装在一个安装器内. Windows Phone瓷砖的单塔预设使用Windows 10 Mobile 14393代替. ePhone主机没有微软文件."
+  },
+  {
+    "template": "The real image, and where it lives",
+    "zh": "真实的形象,以及它所居住的地方"
+  },
+  {
+    "template": "The recommendation comes from the memory iOS reports and the phone's tested defaults. It lowers the risk of a low-memory stop, but it cannot promise that iOS will never stop the app. Close other apps before a boot to free the most memory.",
+    "zh": "推荐来自内存iOS报告和手机测试默认. 降低了低模停机的风险,但无法保证iOS永远不会停止应用. 在靴子前关闭其他应用程序以释放大多数内存."
+  },
+  {
+    "template": "The recommended RAM comes from this iPhone's memory headroom. Optimise all phones sets every QEMU phone to the value recommended for this iPhone. The fixed-RAM iPhone 3G is skipped.",
+    "zh": "建议的RAM来自这个iPhone的记忆头室. 优化所有手机设置每台QEMU手机,达到为这台iPhone推荐的值. 固定的 -RAMiPhone 3G被跳过."
+  },
+  {
+    "template": "The refcount block is too small.",
+    "zh": "重算区块太小了."
+  },
+  {
+    "template": "The refcount table is too small.",
+    "zh": "重计表太小."
+  },
+  {
+    "template": "The root filesystem DMG was not found in the IPSW.",
+    "zh": "IPSW中找不到根文件系统 DMG。"
+  },
+  {
+    "template": "The selected file is empty or cannot be read.",
+    "zh": "选中的文件为空或无法读取。"
+  },
+  {
+    "template": "The server answered with HTTP {0}.",
+    "zh": "服务器以HTTP{0}回答."
+  },
+  {
+    "template": "The simulator disk is sparse: it starts at about 1.9 GB and can grow to its 8 GB virtual size as BlackBerry 10 writes to it. Keep free space on the iPhone for it.",
+    "zh": "模拟器磁盘是稀有的:它从大约1.9GB开始,随着BlackBerry 10的写作,可以成长到它的8GB虚拟尺寸. 为它保留iPhone上的自由空间."
+  },
+  {
+    "template": "The system image could not be copied: {0}",
+    "zh": "系统镜像无法复制:{0}"
+  },
+  {
+    "template": "The system image import was cancelled. The phone was not changed.",
+    "zh": "系统镜像导入被取消。 手机没有换。"
+  },
+  {
+    "template": "The tar.gz archive could not be unpacked.",
+    "zh": "tar.gz存档无法解开。"
+  },
+  {
+    "template": "The userdata image is the data disk. The storage slider does not resize it.",
+    "zh": "用户数据图像是数据磁盘. 存储滑块不会调整大小。"
+  },
+  {
+    "template": "The virtual disk was not created: {0}",
+    "zh": "未创建虚拟磁盘:{0}"
+  },
+  {
+    "template": "The writable disk could not be made.",
+    "zh": "可写入的磁盘无法制作。"
+  },
+  {
+    "template": "The x86 BIOS files are missing from this app bundle. Reinstall the full IPA with the QEMU cores and the pcbios folder.",
+    "zh": "x86BIOS文件在此应用程序包中缺失. 将完整的IPA与QEMU核心和pcbios文件夹一起安装."
+  },
+  {
+    "template": "The x86 BIOS, VGA and network ROMs in pcbios/.",
+    "zh": "X86BIOS, VGA和网络ROM在pcbios/."
+  },
+  {
+    "template": "The {0} build uses {1}. JIT is {2} right now. When JIT is ON, ePhone tries the JIT core first (reusing this session's JIT memory after StikDebug grants it) and falls back to the interpreter core if no JIT memory is available. When JIT is OFF, it uses the interpreter core.",
+    "zh": "{0}建筑使用{1}.JIT是现在的{2}. 当JIT是ON时,ePhone先尝试JIT核心(在StikDebug授予它后重用本会话的JIT内存),如果没有JIT内存,则返回解释器核心. 当JIT关闭时,它使用解释器核心."
+  },
+  {
+    "template": "The {0} {1} is a folder, not a file. QEMU needs a disk image or boot file here.",
+    "zh": "{0}{1}是一个文件夹,不是文件.QEMU在这里需要磁盘映像或启动文件."
+  },
+  {
+    "template": "The {0} {1} is missing from this phone. Re-create the ePhone to install it again.",
+    "zh": "{0}{1}在这款手机上不见了. 重新创建ePhone再次安装."
+  },
+  {
+    "template": "The {0}/ folder has no files after unpacking.",
+    "zh": "{0}/ 文件夹打开后没有文件。"
+  },
+  {
+    "template": "Third-party project (LineageOS tooling, GPL)",
+    "zh": "第三方项目(LineageOS工具、GPL)"
+  },
+  {
+    "template": "This IPA has no QEMU engine",
+    "zh": "这个IPA没有QEMU引擎"
+  },
+  {
+    "template": "This Linux disk uses UEFI. The first boot can take several minutes, especially without JIT.",
+    "zh": "此 Linux 磁盘使用UEFI。 第一只靴子需要几分钟,尤其是没有JIT."
+  },
+  {
+    "template": "This XZ archive unpacks to about {0} MB, which is too large to unpack in memory. Unpack the file on a computer and import the image.",
+    "zh": "这个XZ存档解包到大约{0}MB,这个解包太大,无法在内存中解包. 打开计算机上的文件并导入图像。"
+  },
+  {
+    "template": "This ad-hoc build has no provisioning profile. Re-sign with AltStore, SideStore, Sideloadly, Feather or Scarlet, install, then tap Check again.",
+    "zh": "这个特设建筑没有提供配置. 与 AltStore, SideStore, Sideloadly, Feather 或 Scarlet 重签, 安装, 然后再次调试."
+  },
+  {
+    "template": "This app bundle has no QEMU core. Boot stops until a compatible core is added.",
+    "zh": "这个应用程序捆绑没有QEMU核心. 在添加兼容核心之前, Boot 停止。"
+  },
+  {
+    "template": "This app bundle has no QEMU engine. Boot cannot start until a core is added.",
+    "zh": "这个应用程序捆绑没有QEMU引擎. 在添加核心之前不能启动 Boot。"
+  },
+  {
+    "template": "This app has no engine for this phone.",
+    "zh": "这个应用程序没有这个手机的引擎."
+  },
+  {
+    "template": "This build does not include a QEMU core for {0}. The bundle ships the ARM64 and x86_64 QEMU cores; the iPhone uses S5LBox.",
+    "zh": "该建筑不包括QEMU核用于{0}. 捆绑船ARM64和x86 64QEMU核;iPhone使用S5LBox."
+  },
+  {
+    "template": "This iPhone and device check",
+    "zh": "此 iPhone 设备检查"
+  },
+  {
+    "template": "This image needs about {0} GB free. Only {1} GB is free. Free space, or use a smaller GSI.",
+    "zh": "此图像需要关于{0}GB的免费. 只有{1}GB是免费的. 空闲空间,或使用较小的GSI."
+  },
+  {
+    "template": "This imported Linux disk boots through the AArch64 UEFI firmware that ships in ePhone, so it uses the ARM64 core. The first boot can take several minutes; StikDebug JIT speeds it up.",
+    "zh": "这个通过AArch64UEFI的固件导入了Linux磁盘靴,用于ePhone中的船舶,因此它使用ARM64核心. 第一个靴子需要几分钟;StikDebugJIT加速."
+  },
+  {
+    "template": "This link opens a web page ({0}), not a firmware file. Paste a direct link to the .zip, .xz, .img or .tar.gz file.",
+    "zh": "这个链接打开了一个网页({0}),而不是一个固件文件. 粘贴直接链接到.zip,.xz,.img或.tar.gz文件."
+  },
+  {
+    "template": "This phone has no LineageOS VM. Create a Pixel, Galaxy, Redmi, OnePlus, OPPO, Tecno or Infinix phone first.",
+    "zh": "这款手机没有线程OS VM. 先创建Pixel,Galaxy,Redmi,OnePlus,OPPO,Tecno或Infinix手机."
+  },
+  {
+    "template": "This phone has no boot files that QEMU can start. It needs a kernel or UEFI firmware. A raw GSI disk alone cannot boot.",
+    "zh": "这款手机没有QEMU可以启动的启动文件. 它需要一个内核或UEFI固件. 一个原始的GSI磁盘不能单独启动。"
+  },
+  {
+    "template": "This phone holds plain files and does not start QEMU. A RAM change has no effect on it.",
+    "zh": "此手机持有普通文件, 不启动QEMU。RAM的改变对其没有影响."
+  },
+  {
+    "template": "This phone holds plain files and has no QEMU boot disk, so there is nothing to start. You can open its files in the Files app.",
+    "zh": "这款手机持有普通文件,没有QEMU启动盘,所以没有开始. 您可以在文件应用程序中打开文件。"
+  },
+  {
+    "template": "This preset runs on the x86 core with the PC machine, SeaBIOS, an IDE disk, USB input and an e1000 network card. The first boot takes extra time under the interpreter; StikDebug JIT speeds it up.",
+    "zh": "这个预设与PC机,SeaBIOS,一个IDE磁盘,USB输入和一个e1000网络卡一起运行在x86核心上. 第一个靴子在解释器下需要额外时间;StikDebugJIT加速."
+  },
+  {
+    "template": "This preset targets the Mate body. The guest system is OpenHarmony, not HarmonyOS.",
+    "zh": "这个预设目标为Mate身体. 嘉宾系统是OpenHarmony,而不是HarmonyOS."
+  },
+  {
+    "template": "This removes the device folder, its disks and snapshots. This cannot be undone.",
+    "zh": "这将删除设备文件夹、其磁盘和快照。 这一点是无法消除的。"
+  },
+  {
+    "template": "This signature does not allow a debugger. Install ePhone with AltStore, SideStore or Sideloadly using a development certificate. Distribution certificates never include get-task-allow.",
+    "zh": "此签名不允许调试器。 使用开发证书使用 AltStore, SideStore 或 Sideloadly 安装 ePhone。 分发证书中绝不包括任务记录。"
+  },
+  {
+    "template": "Total space",
+    "zh": "空间共计"
+  },
+  {
+    "template": "Try Again",
+    "zh": "再试一次"
+  },
+  {
+    "template": "UBports mainline generic amd64 image (hosted by ePhone)",
+    "zh": "UBports 主线通用 amd64 图像(由 ePhone 主持)"
+  },
+  {
+    "template": "UEFI firmware",
+    "zh": "UEFI固件"
+  },
+  {
+    "template": "UEFI variables",
+    "zh": "UEFI变量"
+  },
+  {
+    "template": "Ubuntu Touch",
+    "zh": "乌邦图触摸"
+  },
+  {
+    "template": "Ubuntu Touch (UBports) mainline generic amd64 image, a 5 GB raw PC disk with its own kernel, initrd, bootloader and root filesystem. ePhone hosts a compressed .img.gz copy because Ubuntu Touch is free software. The Linux tile's only preset checks the SHA-256, streams out the disk and sets it up on the x86 core with the PC machine, SeaBIOS, an IDE disk, USB input and an e1000 network card. Ubuntu Touch includes the OpenStore for apps.",
+    "zh": "Ubuntu Touch(UBports)主线通用AMd64映像,一个5GB的原始PC磁盘,带有自己的内核,initrd,rootloader和root文件系统. ePhone主机是一个压缩的.img.gz副本,因为Ubuntu Touch是自由软件. Linux瓷砖唯一的预设检查SHA-256,流出磁盘并用PC机,SeaBIOS,一台IDE磁盘,USB输入和一台e1000网络卡设置在x86核心上. Ubuntu Touch包括用于应用的OpenStore."
+  },
+  {
+    "template": "Ubuntu Touch (UBports) x86-64 QEMU image. One tap downloads ePhone's hosted compressed copy of UBports' mainline generic amd64 image (about 1.2 GB, SHA-256 checked), unpacks the 5 GB disk on the phone and sets it up on the x86 core with the PC machine, SeaBIOS, an IDE disk, USB input and an e1000 network card. Ubuntu Touch is free software and includes the OpenStore for apps.",
+    "zh": "Ubuntu Touch (UBports) x86-64QEMU图像. 1个水龙头下载ePhone主机UBports主线通用AMd64图像的压缩拷贝(约1.2GB,SHA-256检查),将手机上的5个GB磁盘解锁,并用PC机,SeaBIOS,一台IDE磁盘,USB输入和一台e1000网络卡设置在x86核心上. Ubuntu Touch是免费软件,包括用于应用的OpenStore."
+  },
+  {
+    "template": "Ubuntu Touch (UBports) x86-64 QEMU image. The image is free software, and ePhone hosts this compressed copy so the Linux tile sets up in one tap with one download (about 1.2 GB) that streams out to a 5 GB disk on the phone.",
+    "zh": "Ubuntu Touch (UBports) x86-64QEMU图像. 图像是免费软件,ePhone主机是这个压缩的拷贝,所以Linux瓷砖设置在一个水龙头中,有一个下载(约1.2GB),流到手机上的5GB磁盘."
+  },
+  {
+    "template": "Ubuntu Touch (UBports) · x86-64 QEMU image",
+    "zh": "Ubuntu Touch( UBports) —— x86-64QEMU图像"
+  },
+  {
+    "template": "Ubuntu Touch (one tap x86-64 preset)",
+    "zh": "Ubuntu 触摸(一个水龙头 x86-64 预设)"
+  },
+  {
+    "template": "Ubuntu Touch uses its own display and the OpenStore for apps. Tap and type through the ePhone display and the USB tablet and keyboard.",
+    "zh": "Ubuntu Touch使用自己的显示器和OpenStore用于应用. 通过 ePhone 显示器和 USB 平板电脑和键盘进行磁带和打字."
+  },
+  {
+    "template": "Ubuntu Touch x86-64 QEMU image, hosted by ePhone, set up for the x86 core.",
+    "zh": "Ubuntu Touch x86-64QEMU影像,由ePhone主持,为x86核心设定."
+  },
+  {
+    "template": "Ubuntu Touch x86-64 image",
+    "zh": "Ubuntu 触摸 x86-64 图像"
+  },
+  {
+    "template": "Ubuntu Touch x86-64: {0} is ready for the x86 core.",
+    "zh": "Ubuntu Touch x86-64:{0}已准备好用于x86核."
+  },
+  {
+    "template": "Unofficial ColorOS 16 GSI port by Mystic GSI (OP64DDL1, March 2026, 4.5 GB ZIP, MD5 4b77c93824bc1200d3ad1c11d60522d6). The OPPO tile preset downloads it with the free LineageOS 24 VM as the base and attaches it as the third disk.",
+    "zh": "由Mystic GSI(OP64DDL1,2026年3月,4.5GBZIP,MD5 4b77c93824bc1200d3ad1c11d60522d6)编写的GSI端口. OPPO的瓷砖预设下载时,以免费的LineageOS 24 VM作为底盘,并附加为第三盘."
+  },
+  {
+    "template": "Unofficial HiOS 15 GSI port for TECNO CM5 (build 112074, December 2026, 6.7 GB ZIP, MD5 d8b98590b9da7bfb3fa34acd9e1c6995) from the free community NOPSGSI project. The Tecno tile preset downloads it with the free LineageOS 24 VM as the base.",
+    "zh": "非官方HiOS 15 GSI端口用于TECHNO CM5(建设112074,2026年12月,6.7GBZIP,MD5 d8b98590b9da7bfb3fa34acd9e1c6995) 来自自由社区NOPSGSI项目. Tecno瓷砖预设下载时以免费的LineageOS 24 VM作为底片."
+  },
+  {
+    "template": "Unofficial XOS 14 GSI port for Infinix X6882 (build 260116V1721, November 2026, 5.4 GB ZIP, MD5 5e2451501fb0d3b7128f8b13b12bc797) from the free community NOPSGSI project. The Infinix tile preset downloads it with the free LineageOS 24 VM as the base.",
+    "zh": "用于Infinix X6882的非官方XOS 14 GSI端口(建设260116V1721,2026年11月,5.4GBZIP,MD5 5e24511501fb0d3b7128f8b13b12bc797) 来自自由社区NOPSGSI项目. Infinix瓷砖预设下载时以免费的LineageOS 24 VM作为底片."
+  },
+  {
+    "template": "Unpacked the archive.",
+    "zh": "解开档案"
+  },
+  {
+    "template": "Unpacked {0} file(s) from {1}.",
+    "zh": "未包装的{0}文件来自{1}."
+  },
+  {
+    "template": "Unpacking {0}",
+    "zh": "解包装{0}"
+  },
+  {
+    "template": "Unsupported archive: {0}",
+    "zh": "不支持的归档:{0}"
+  },
+  {
+    "template": "Upstream QEMU image",
+    "zh": "上游QEMU图像"
+  },
+  {
+    "template": "Use recommended: {0}",
+    "zh": "建议的使用:{0}"
+  },
+  {
+    "template": "Using the kernel file from the archive.",
+    "zh": "使用存档的内核文件。"
+  },
+  {
+    "template": "Using the ramdisk from the archive.",
+    "zh": "使用存档的拉姆盘。"
+  },
+  {
+    "template": "Vendor GSI",
+    "zh": "供应商GSI"
+  },
+  {
+    "template": "Verified the MD5 checksum.",
+    "zh": "验证了 MD5 校验值。"
+  },
+  {
+    "template": "Verified the SHA-256 checksum.",
+    "zh": "验证了SHA-256的校验值."
+  },
+  {
+    "template": "Verified the SHA-256 of {0}.",
+    "zh": "验证了{0}的SHA-256."
+  },
+  {
+    "template": "Verified the base image SHA-256.",
+    "zh": "验证了基础图像SHA-256."
+  },
+  {
+    "template": "Verifying the firmware checksum…",
+    "zh": "正在验证固件校验值..."
+  },
+  {
+    "template": "Verifying the unpacked files…",
+    "zh": "正在校验已解开的文件..."
+  },
+  {
+    "template": "Virtual CPU, memory, devices and disk emulation inside the engines. GPL-2.0-or-later.",
+    "zh": "虚拟CPU,内存,装置和磁盘模拟在引擎内部. GPL -2.0 - 或-later. (原始内容存档于2019-03-0)."
+  },
+  {
+    "template": "Volume Down",
+    "zh": "下调音量"
+  },
+  {
+    "template": "Volume Up",
+    "zh": "向上音量"
+  },
+  {
+    "template": "Volume down",
+    "zh": "音量减少"
+  },
+  {
+    "template": "Volume up",
+    "zh": "调音"
+  },
+  {
+    "template": "WHY JIT IS OFF",
+    "zh": "为什么JIT关闭"
+  },
+  {
+    "template": "WHY THIS LIST IS SHORT",
+    "zh": "为什么这份名单很短"
+  },
+  {
+    "template": "Waiting for the guest display",
+    "zh": "等待客人显示"
+  },
+  {
+    "template": "What ePhone can host, link, or read from your device.",
+    "zh": "ePhone可以主机,链接,或从设备读取."
+  },
+  {
+    "template": "Where One UI, HyperOS, Fire OS, HarmonyOS and Windows Phone live.",
+    "zh": "One UI,HyperOS,Fire OS,HarmonyOS和Windows Phone的直播地点."
+  },
+  {
+    "template": "Windows 10 ARM32 build 15035 (BetaArchive)",
+    "zh": "Windows 10 ARM32 建置 15035 (BetaArchive)"
+  },
+  {
+    "template": "Windows 10 ARM32 build 15035 on QEMU",
+    "zh": "Windows 10 ARM32 在QEMU上建造了 15035"
+  },
+  {
+    "template": "Windows 10 Mobile",
+    "zh": "Windows 10 移动"
+  },
+  {
+    "template": "Windows 10 Mobile 14393",
+    "zh": "Windows 10 移动式 14393"
+  },
+  {
+    "template": "Windows 10 Mobile 14393 (x86 emulator disk)",
+    "zh": "Windows 10 Mobile 14393(x86模拟磁盘)"
+  },
+  {
+    "template": "Windows 10 Mobile 14393 is x86 and has a one-tap preset.",
+    "zh": "Windows 10 Mobile 14393是x86,并有一个单塔预设."
+  },
+  {
+    "template": "Windows 10 Mobile 14393 · x86",
+    "zh": "Windows 10 移动式14393 − x86"
+  },
+  {
+    "template": "Windows 10 Mobile build 14393 (x86) from a community Internet Archive ZIP of Microsoft's emulator disk. ePhone does not host the file. Microsoft's licence applies.",
+    "zh": "Windows 10 Mobile building 14393 (x86) from a community 互联网档案馆的存檔,存档日期2009-10-02. 微软模拟磁盘的ZIP. ePhone 不托管文件。 微软的许可申请."
+  },
+  {
+    "template": "Windows 10 Mobile emulator installer",
+    "zh": "Windows 10 移动模拟器安装器"
+  },
+  {
+    "template": "Windows Phone",
+    "zh": "视窗手机"
+  },
+  {
+    "template": "Windows Phone 8.1 emulator",
+    "zh": "Windows 手机8.1模拟器"
+  },
+  {
+    "template": "Windows Phone uses the x86 Windows 10 Mobile preset. A 32-bit ARM VHD is a PC recipe and is not supported on this tile.",
+    "zh": "Windows Phone使用x86 Windows 10移动预设. 一个32位的ARM VHD是一个PC配方,在这个瓦片上不支持."
+  },
+  {
+    "template": "Windows Phone · x86",
+    "zh": "视窗手机 − x86"
+  },
+  {
+    "template": "Windows x86: {0} is ready for the x86 core (q35).",
+    "zh": "Windows x86:{0}为x86核心(q35)准备."
+  },
+  {
+    "template": "With JIT ON, the JIT core first tries its own executable mapping, which covers Xcode or another debugger without TXM. On TXM devices it asks StikDebug for a 128 MiB executable region through the universal.js script. StikDebug detaches once the region is ready, and ePhone reuses that region for later boots until the app restarts. If no mapping can be made, ePhone falls back to the interpreter core.",
+    "zh": "通过JITON,JIT核心首先尝试自己的可执行映射,它覆盖了Xcode或另一个没有TXM的调试器. 在TXM设备上,它通过通用.js脚本向StikDebug询问128MiB可执行区域. StikDebug在区域准备就绪后进行调试,ePhone在应用程序重新启动前再将该区域重新用于以后的靴子. 如果无法进行映射,ePhone会回到解释核心."
+  },
+  {
+    "template": "Wrote restore-plan.json (LLB / iBoot / kernelcache / DMG).",
+    "zh": "编写restore-plan.json(LLB / iBoot / 内核切片 / DMG)."
+  },
+  {
+    "template": "XOS 14 GSI",
+    "zh": "第14条"
+  },
+  {
+    "template": "XOS 14 · Android 14 · ARM64",
+    "zh": "XOS 14 机器人 14 ARM64"
+  },
+  {
+    "template": "XOS has a one-tap GSI preset.",
+    "zh": "XOS有一个单塔的GSI预设."
+  },
+  {
+    "template": "XZ archives larger than 512 MB are not supported in memory. Unpack the file on a computer and import the image.",
+    "zh": "大于512MB的XZ档案在内存中不支持. 打开计算机上的文件并导入图像。"
+  },
+  {
+    "template": "Xiaomi ROM download",
+    "zh": "小米ROM下载"
+  },
+  {
+    "template": "Xiaomi proprietary",
+    "zh": "小米专有"
+  },
+  {
+    "template": "Xiaomi ships HyperOS as a fastboot package for one model. The Redmi tile has a one-tap HyperOS preset: it downloads the free LineageOS 24 VM as the base and a 6.1 GB raw HyperOS 2 GSI (an unofficial port by beyondgsi, from a community Internet Archive item), checks the copies and attaches the GSI as the third disk. In the LineageOS boot menu, set SELinux to Permissive and choose Boot GSI from /dev/block/vdc. ePhone does not host the GSI and no licence is granted.",
+    "zh": "小米飞船HyperOS作为一个型号的快速启动包. Redmi瓷砖有一个单塔p HyperOS预设:它下载免费的LineageOS 24 VM作为底盘,以及6.1GB原始的HyperOS 2 GSI(一个非官方的端口,来自一个社区 互联网档案馆的项目),检查副本并附加GSI作为第三盘. 在LineageOS的靴子菜单中,将SELinux设置为Permissive,并从/dev/block/vdc.ePhone中选择Boot GSI不托管GSI,也不授予许可证."
+  },
+  {
+    "template": "Xubit / QuantumOS",
+    "zh": "subit / 量子OS"
+  },
+  {
+    "template": "Xubit / QuantumOS 1.0 (Built-in)",
+    "zh": "subit / 量子OS 1.0 (建设中)"
+  },
+  {
+    "template": "Xubit / QuantumOS 1.0 (Free phone)",
+    "zh": "Xubit / 量子OS 1.0 (免费手机)"
+  },
+  {
+    "template": "Xubit is the brand. QuantumOS 1.0 is its free phone system (GPL-3.0-or-later), with its own custom kernel, shell, built-in apps and local store.",
+    "zh": "舒比特是这个品牌. QuantumOS 1.0是它的免费手机系统(GPL-3.0-or-later),有自己的自定义内核,外壳,内置的apps和当地商店."
+  },
+  {
+    "template": "Xubit · QuantumOS",
+    "zh": "Xubit · 量子OS"
+  },
+  {
+    "template": "Xubit's own free phone system, built in the ePhone repository with a custom kernel and the Quantum shell. GPL-3.0-or-later. QuantumOS boots its own kernel directly with no UEFI firmware, with built-in apps and a local store. Offline v1.",
+    "zh": "subit自己的免费手机系统,在ePhone寄存器内建有自定义内核和量子壳. GPL-3.0-或-迟. 量子OS直接用没有UEFI固件的内核靴子,内置应用软件和本地商店. 离线 v1."
+  },
+  {
+    "template": "YOUR FILE",
+    "zh": "你的档案"
+  },
+  {
+    "template": "YOUR PHONES",
+    "zh": "你的手机"
+  },
+  {
+    "template": "Your images stay yours",
+    "zh": "你的影像还是你的"
+  },
+  {
+    "template": "Your imported disk",
+    "zh": "您的导入磁盘"
+  },
+  {
+    "template": "Your imported file",
+    "zh": "您导入的文件"
+  },
+  {
+    "template": "Your phone stays in the Library after setup. Keep ePhone open while the files are downloaded and unpacked.",
+    "zh": "您的手机在设置后留在图书馆。 在文件下载和解开时保持ePhone打开."
+  },
+  {
+    "template": "Your phone stays in the Library after setup. The first boot takes a few minutes: the Apple logo appears first, then the lock screen.",
+    "zh": "您的手机在设置后留在图书馆。 第一个靴子需要几分钟:苹果标志先出现,然后是锁屏."
+  },
+  {
+    "template": "ZIP and XZ extraction and bit-level reads. MIT, by Timofey Solomko.",
+    "zh": "ZIP和XZ提取和比特级读取. 麻省理工学院,由蒂莫菲·索隆科著."
+  },
+  {
+    "template": "ZIP64 archives cannot be used for this entry.",
+    "zh": "ZIP64档案不能用于本条目."
+  },
+  {
+    "template": "about 1.5 GB",
+    "zh": "约1.5GB"
+  },
+  {
+    "template": "base VM + GSI",
+    "zh": "基准 VM + GSI"
+  },
+  {
+    "template": "chunk {0} has an invalid size",
+    "zh": "块{0}大小无效"
+  },
+  {
+    "template": "chunk {0} is truncated",
+    "zh": "{0}块被切换"
+  },
+  {
+    "template": "component sizes are out of range",
+    "zh": "组件大小超出范围"
+  },
+  {
+    "template": "default_boot_device=a003e00.virtio_mmio sn=ephone0001 ip=dhcp loglevel=4 console=ttyAMA0,115200 init=/bin/init ohos.boot.hardware=virt root=/dev/ram0 rw ohos.required_mount.system=/dev/block/vde@/usr@ext4@ro,barrier=1@wait,required ohos.required_mount.vendor=/dev/block/vdd@/vendor@ext4@ro,barrier=1@wait,required ohos.required_mount.sys_prod=/dev/block/vdc@/sys_prod@ext4@rw,barrier=1@wait,required ohos.required_mount.chip_prod=/dev/block/vdb@/chip_prod@ext4@rw,barrier=1@wait,required ohos.required_mount.data=/dev/block/vda@/data@ext4@nosuid,nodev,noatime,barrier=1,data=ordered,noauto_da_alloc@wait,reservedsize=104857600",
+    "zh": "default_boot_device=a003e00.virtio_mmio sn=ephone0001 ip=dhcp loglevel=4 console=ttyAMA0,115200 init=/bin/init ohos.boot.hardware=virt root=/dev/ram0 rw ohos.required_mount.system=/dev/block/vde@/usr@ext4@ro,barrier=1@wait,required ohos.required_mount.vendor=/dev/block/vdd@/vendor@ext4@ro,barrier=1@wait,required ohos.required_mount.sys_prod=/dev/block/vdc@/sys_prod@ext4@rw,barrier=1@wait,required ohos.required_mount.chip_prod=/dev/block/vdb@/chip_prod@ext4@rw,barrier=1@wait,required ohos.required_mount.data=/dev/block/vda@/data@ext4@nosuid,nodev,noatime,barrier=1,data=ordered,noauto_da_alloc@wait,reservedsize=104857600"
+  },
+  {
+    "template": "disk image",
+    "zh": "磁盘图像"
+  },
+  {
+    "template": "don't-care chunk {0} has an invalid size",
+    "zh": "不关心块{0}大小无效"
+  },
+  {
+    "template": "ePhone ARMv6",
+    "zh": "电子手机ARMv6"
+  },
+  {
+    "template": "ePhone ARMv6 engine",
+    "zh": "ePhone ARMv6 引擎"
+  },
+  {
+    "template": "ePhone adapter",
+    "zh": "电子手机适配器"
+  },
+  {
+    "template": "ePhone data",
+    "zh": "电子手机数据"
+  },
+  {
+    "template": "ePhone data is the size of the phone folders in Documents/ePhones.",
+    "zh": "ePhone数据是文件/ePhones.中手机文件夹的大小"
+  },
+  {
+    "template": "ePhone downloads the file, unpacks .xz or .zip, and attaches the image as the third disk. .img, .img.xz and .zip are accepted.",
+    "zh": "ePhone下载文件,解包.xz或.zip,并附图作为第三盘. .img,.img.xz和.zip被接受."
+  },
+  {
+    "template": "ePhone extracts the simulator ZIP from the installer on the phone and deletes the installer and the intermediate ZIP, so only the VMware disk stays under blackberry/. A simulator ZIP or its .vmdk disk imported on the tile is set up the same way. ePhone sets up the VMDK as an IDE disk for the x86 core with the PC machine, SeaBIOS, USB tablet and keyboard input and an e1000 network card.",
+    "zh": "ePhone从手机安装器中提取模拟器ZIP并删除安装器和中间的ZIP,因此只有VMware磁盘留在黑莓/.下. 在瓷砖上导入的模拟器ZIP或其.vmdk磁盘的设置方式相同. ePhone将VMDK设置为x86核心的IDE磁盘,配有PC机,SeaBIOS,USB平板电脑和键盘输入以及e1000网络卡."
+  },
+  {
+    "template": "ePhone found no readable provisioning profile. Install the app with AltStore, SideStore or Sideloadly using a development certificate, then tap Check again.",
+    "zh": "ePhone 找不到可读的供给配置。 使用开发证书使用 AltStore、 SideStore 或 Sideloadly 安装该应用程序, 然后再次点击检查。"
+  },
+  {
+    "template": "ePhone is a native SwiftUI app that runs phone systems with QEMU and the S5LBox S5L8900 engine for classic iPhone.",
+    "zh": "ePhone是一个本地的SwiftUI应用程序,它运行着QEMU和S5LBox S5L8900引擎,用于经典的iPhone."
+  },
+  {
+    "template": "ePhone reads this iPhone each time you open this page.",
+    "zh": "ePhone每次打开此页面都会读取此iPhone."
+  },
+  {
+    "template": "ePhone runs it on the x86 core with q35, Core 2 Duo, 2 cores, 1536 MB RAM by default (1 to 2 GB in the slider), an IDE disk, std VGA, USB tablet and an e1000 network card.",
+    "zh": "ePhone以q35,Core 2 Duo,2个核心,1536MBRAM默认运行于x86核心上(1至2个GB在滑动器中),一个IDE磁盘,std VGA,USB平板电脑和一个e1000网络卡."
+  },
+  {
+    "template": "ePhone sets up OpenHarmony across the six disks. The first boot takes extra time under the interpreter; StikDebug JIT speeds it up.",
+    "zh": "ePhone在六盘上设置了OpenHarmony. 第一个靴子在解释器下需要额外时间;StikDebugJIT加速."
+  },
+  {
+    "template": "ePhone sets up the VMDK as an IDE disk for the x86 core with the PC machine, SeaBIOS, USB tablet and keyboard input, an e1000 network card and the virtio-gpu display.",
+    "zh": "ePhone将VMDK设置为x86核心的IDE磁盘,使用PC机,SeaBIOS,USB平板电脑和键盘输入,e1000网络卡和virtio-gpu显示."
+  },
+  {
+    "template": "ePhone unpacks the update on the phone: the kernel and ramdisk come from boot.img, and system.img is rebuilt from system.transfer.list and the Brotli system data. userdata.qcow2 holds app data. The phone boots on the ARM engine with the cortex-a57 CPU and 2 cores.",
+    "zh": "ePhone解开手机更新:内核和ramdisk来自boot.img,system.img从系统重建. Transfer. 列表和 Brotli 系统数据。userdata.qcow2持有应用数据. ARM发动机上的手机靴带有皮层-a57CPU和2个核心."
+  },
+  {
+    "template": "ePhone uses four simple rules. They keep the app legal and keep your files private.",
+    "zh": "ePhone使用四个简单的规则. 他们把应用程序 合法,并保持您的文件。"
+  },
+  {
+    "template": "ePhone's release page",
+    "zh": "ePhone的发布页面"
+  },
+  {
+    "template": "ePhone/1.0 (iOS)",
+    "zh": "ePhone/1.0(iOS) (英语)."
+  },
+  {
+    "template": "fill chunk {0} has an invalid pattern",
+    "zh": "填充块{0}模式无效"
+  },
+  {
+    "template": "header size {0}",
+    "zh": "标题大小{0}"
+  },
+  {
+    "template": "iOS does not let an app download new executable code and load it. A normal install needs the core inside the signed app. The import below only works on a device that allows unsigned code, for example TrollStore.",
+    "zh": "iOS不允许应用程序下载新的可执行代码并加载. 一个正常的安装需要签名的应用程序内部的核心. 下面的导入只在允许未签名代码的设备上工作,例如TrollStore."
+  },
+  {
+    "template": "iOS version",
+    "zh": "iOS 版本"
+  },
+  {
+    "template": "iOS {0}",
+    "zh": "iOS{0}(英语)."
+  },
+  {
+    "template": "iPad ({0})",
+    "zh": "iPad ({0}) (日语)."
+  },
+  {
+    "template": "iPhone ({0})",
+    "zh": "iPhone ({0}) (英语)."
+  },
+  {
+    "template": "iPhone 11",
+    "zh": "iPhone 11 请检查url=值 (帮助)."
+  },
+  {
+    "template": "iPhone 11 Pro",
+    "zh": "iPhone 11 Pro 软件"
+  },
+  {
+    "template": "iPhone 11 Pro Max",
+    "zh": "iPhone 11 Pro 马克斯"
+  },
+  {
+    "template": "iPhone 12",
+    "zh": "iPhone 12 手机"
+  },
+  {
+    "template": "iPhone 12 Pro",
+    "zh": "iPhone 12 Pro 软件"
+  },
+  {
+    "template": "iPhone 12 Pro Max",
+    "zh": "iPhone 12 Pro 马克斯"
+  },
+  {
+    "template": "iPhone 12 mini",
+    "zh": "iPhone 12小号"
+  },
+  {
+    "template": "iPhone 13",
+    "zh": "iPhone 13 请检查url=值 (帮助)."
+  },
+  {
+    "template": "iPhone 13 Pro",
+    "zh": "iPhone 13 Pro (英语)."
+  },
+  {
+    "template": "iPhone 13 Pro Max",
+    "zh": "iPhone 13 Pro 马克斯"
+  },
+  {
+    "template": "iPhone 13 mini",
+    "zh": "iPhone 13 小型手机"
+  },
+  {
+    "template": "iPhone 14",
+    "zh": "iPhone 14 手机"
+  },
+  {
+    "template": "iPhone 14 Plus",
+    "zh": "iPhone 14 加号"
+  },
+  {
+    "template": "iPhone 14 Pro",
+    "zh": "iPhone 14 Pro 软件"
+  },
+  {
+    "template": "iPhone 14 Pro Max",
+    "zh": "iPhone 14 Pro 马克斯"
+  },
+  {
+    "template": "iPhone 15",
+    "zh": "iPhone 15 手机"
+  },
+  {
+    "template": "iPhone 15 Plus",
+    "zh": "iPhone 15+ 手机"
+  },
+  {
+    "template": "iPhone 15 Pro",
+    "zh": "iPhone 15 Pro (英语)."
+  },
+  {
+    "template": "iPhone 15 Pro Max",
+    "zh": "iPhone 15 Pro 马克斯"
+  },
+  {
+    "template": "iPhone 16",
+    "zh": "iPhone 16 手机"
+  },
+  {
+    "template": "iPhone 16 Plus",
+    "zh": "iPhone 16 附加软件"
+  },
+  {
+    "template": "iPhone 16 Pro",
+    "zh": "iPhone 16 Pro 软件"
+  },
+  {
+    "template": "iPhone 16 Pro Max",
+    "zh": "iPhone 16 Pro 马克斯"
+  },
+  {
+    "template": "iPhone 16e",
+    "zh": "iPhone 16e 手机"
+  },
+  {
+    "template": "iPhone 17",
+    "zh": "iPhone 17 请检查isbn=值 (帮助)."
+  },
+  {
+    "template": "iPhone 17 Pro",
+    "zh": "iPhone 17 Pro (英语)."
+  },
+  {
+    "template": "iPhone 17 Pro Max",
+    "zh": "iPhone 17 Pro 马克斯"
+  },
+  {
+    "template": "iPhone 17e",
+    "zh": "iPhone 17e 手机"
+  },
+  {
+    "template": "iPhone 18 Pro",
+    "zh": "iPhone 18 Pro 软件"
+  },
+  {
+    "template": "iPhone 3G running iPhone OS 3.1.3 (7E18) with the S5LBox S5L8900 engine.",
+    "zh": "iPhone 3G运行iPhone OS 3.1.3 (7E18),配有S5LBox S5L8900引擎."
+  },
+  {
+    "template": "iPhone 3G · iPhone OS 3.1.3 (7E18)",
+    "zh": "iPhone 3G → iPhone OS 3.1.3(7E18)"
+  },
+  {
+    "template": "iPhone 3G · iPhone OS 3.1.3 (7E18, S5LBox engine)",
+    "zh": "iPhone 3G → iPhone OS 3.1.3 (7E18, S5LBox 引擎) 互联网档案馆的存檔,存档日期2013-03-02."
+  },
+  {
+    "template": "iPhone 6s",
+    "zh": "iPhone 6s 手机"
+  },
+  {
+    "template": "iPhone 6s Plus",
+    "zh": "iPhone 6s 附加软件"
+  },
+  {
+    "template": "iPhone Air",
+    "zh": "iPhone 空气"
+  },
+  {
+    "template": "iPhone Duo",
+    "zh": "iPhone 杜奥"
+  },
+  {
+    "template": "iPhone OS 3 runs with the iPhone 3G's fixed 128 MB of RAM. There is no RAM setting to save for this phone.",
+    "zh": "iPhone OS 3与iPhone 3G的固定128MB的RAM运行. 没有RAM设置来保存这款手机."
+  },
+  {
+    "template": "iPhone OS 3 uses the fixed 128 MB of RAM of the iPhone 3G's S5L8900 chip. The S5LBox engine sets this automatically.",
+    "zh": "iPhone OS 3使用iPhone 3G的S5L8900芯片RAM的128MB固定. S5LBox 引擎自动设置此功能."
+  },
+  {
+    "template": "iPhone OS 3.1.3",
+    "zh": "iPhone OS 3.1.3 (英语)."
+  },
+  {
+    "template": "iPhone OS 3.1.3 (7E18)",
+    "zh": "iPhone OS 3.1.3(7E18)"
+  },
+  {
+    "template": "iPhone OS 3.1.3 · {0}",
+    "zh": "iPhone OS 3.1.3 →{0}"
+  },
+  {
+    "template": "iPhone OS could not start.",
+    "zh": "无法启动 iPhone OS。"
+  },
+  {
+    "template": "iPhone OS is ready.",
+    "zh": "iPhone OS准备好了."
+  },
+  {
+    "template": "iPhone OS powered off",
+    "zh": "iPhone OS 已关闭"
+  },
+  {
+    "template": "iPhone SE (1st generation)",
+    "zh": "iPhone SE( 第1代) 互联网档案馆的存檔,存档日期2011-03-05."
+  },
+  {
+    "template": "iPhone SE (2nd generation)",
+    "zh": "iPhone SE( 第2代) (中文(简体) )."
+  },
+  {
+    "template": "iPhone SE (3rd generation)",
+    "zh": "iPhone SE(第3代)"
+  },
+  {
+    "template": "iPhone XR",
+    "zh": "iPhone XR 手机"
+  },
+  {
+    "template": "iPhone XS",
+    "zh": "iPhone XS 手机"
+  },
+  {
+    "template": "iPhone console",
+    "zh": "iPhone 控制台"
+  },
+  {
+    "template": "iPhone memory",
+    "zh": "iPhone 内存"
+  },
+  {
+    "template": "init(coder:) is not used",
+    "zh": "init( 编码器 :) 未使用"
+  },
+  {
+    "template": "kernel.macho, devicetree.bin and rootfs.img in firmware/ come from Apple's 7E18 IPSW. work/rootfs-work.img is this phone's writable disk.",
+    "zh": "固件/中的内核.macho,devicetree.bin和rootfs.img来自苹果的7E18 IPSW./rootfs-work.img是手机的可写磁盘"
+  },
+  {
+    "template": "not enough free space. Free some space and try again.",
+    "zh": "没有足够的空闲空间。 腾出点空间再试一次"
+  },
+  {
+    "template": "not loaded",
+    "zh": "未装入"
+  },
+  {
+    "template": "not shipped",
+    "zh": "未发运"
+  },
+  {
+    "template": "only {0} MB is free; the raw image needs {1} MB",
+    "zh": "只有{0}MB是免费的;原始图像需要{1}MB"
+  },
+  {
+    "template": "page size {0}",
+    "zh": "页面大小{0}"
+  },
+  {
+    "template": "plain files · no guest RAM",
+    "zh": "普通文件 ^ 没有客人RAM"
+  },
+  {
+    "template": "raw chunk {0} has an invalid size",
+    "zh": "原始块{0}大小无效"
+  },
+  {
+    "template": "raw chunk {0} is truncated",
+    "zh": "原块{0}已切换"
+  },
+  {
+    "template": "root=/dev/vda rw console=ttyAMA0 loglevel=3",
+    "zh": "root=/dev/vda rw console=ttyAMA0 loglevel=3"
+  },
+  {
+    "template": "system.img could not be created.",
+    "zh": "无法创建system.img。"
+  },
+  {
+    "template": "system.img could not be written: {0}",
+    "zh": "无法写入system.img:{0}"
+  },
+  {
+    "template": "system.new.dat.br could not be read: {0}",
+    "zh": "无法读取 system.new.dat.br:{0}"
+  },
+  {
+    "template": "system.new.dat.br ended before the transfer list was complete.",
+    "zh": "system.new.dat.br 在转移列表完成前结束."
+  },
+  {
+    "template": "system.new.dat.br is damaged or not Brotli data.",
+    "zh": "system.new.dat.br 损坏与否 Brotli数据."
+  },
+  {
+    "template": "system.transfer.list could not be read: {0}",
+    "zh": "系统. transfer.list 无法读取:{0}"
+  },
+  {
+    "template": "system.transfer.list describes an empty or oversized system image.",
+    "zh": "system.transfer.list描述了一个空的或超大小的系统镜像."
+  },
+  {
+    "template": "system.transfer.list has a damaged block range.",
+    "zh": "system. transfer.list的块范围损坏。"
+  },
+  {
+    "template": "system.transfer.list has an unsupported header.",
+    "zh": "system.transfer.list有一个不支持的标题."
+  },
+  {
+    "template": "system.transfer.list is too short.",
+    "zh": "系统 传输列表太短。"
+  },
+  {
+    "template": "system.transfer.list uses the unsupported command \\\"{0}\\\".",
+    "zh": "system.transfer.list使用不支持的命令\\\"{0}\\\"."
+  },
+  {
+    "template": "tar.xz archives larger than 512 MB are not supported in memory. Unpack the file on a computer and import the files.",
+    "zh": "大于512MB的tar.xz档案在内存中没有支持. 将文件解包到计算机上并导入文件。"
+  },
+  {
+    "template": "the archive did not open. {0}",
+    "zh": "the archive did not open. {0}"
+  },
+  {
+    "template": "the chunks are larger than the declared image",
+    "zh": "块大于已声明的图像"
+  },
+  {
+    "template": "the destination is missing",
+    "zh": "目的地不见了"
+  },
+  {
+    "template": "the download page",
+    "zh": "下载页面"
+  },
+  {
+    "template": "the file is empty or unreadable.",
+    "zh": "文件为空或无法读取。"
+  },
+  {
+    "template": "the file is shorter than the header says",
+    "zh": "文件比信头说的短"
+  },
+  {
+    "template": "the manifest could not be saved. {0}",
+    "zh": "the manifest could not be saved. {0}"
+  },
+  {
+    "template": "the old system image could not be set aside. {0}",
+    "zh": "the old system image could not be set aside. {0}"
+  },
+  {
+    "template": "unknown chunk type {0}",
+    "zh": "未知块类型{0}"
+  },
+  {
+    "template": "webOS (LuneOS)",
+    "zh": "网络OS (LuneOS)"
+  },
+  {
+    "template": "webOS (LuneOS) · x86-64 emulator disk",
+    "zh": "WebOS (LuneOS) − x86- 64 模拟磁盘"
+  },
+  {
+    "template": "webOS continues as LuneOS, on the x86 core.",
+    "zh": "webOS继续作为LuneOS,在x86核心上."
+  },
+  {
+    "template": "webOS-ports LuneOS testing release",
+    "zh": "WebOS-ports LuneOS 测试发布"
+  },
+  {
+    "template": "windows phone",
+    "zh": "窗口手机"
+  },
+  {
+    "template": "x86 VM disk",
+    "zh": "x86 VM 磁盘"
+  },
+  {
+    "template": "x86-64 QEMU image",
+    "zh": "x86-64QEMU图像"
+  },
+  {
+    "template": "x86-64 emulator disk",
+    "zh": "x86-64 模拟磁盘"
+  },
+  {
+    "template": "{0} CPU cores · {1} RAM",
+    "zh": "{0}CPU核 →{1}RAM"
+  },
+  {
+    "template": "{0} Copy",
+    "zh": "{0}复制"
+  },
+  {
+    "template": "{0} MB RAM · {1} cores",
+    "zh": "{0}MBRAM→{1}芯片"
+  },
+  {
+    "template": "{0} RAM · {1}",
+    "zh": "{0}RAM→{1}"
+  },
+  {
+    "template": "{0} RAM · {1} core{2} · range {3} to {4}",
+    "zh": "{0}RAM→{1}核 →{2}→ 范围为{3}至{4}."
+  },
+  {
+    "template": "{0} button",
+    "zh": "{0}按钮"
+  },
+  {
+    "template": "{0} cores · {1} kernel",
+    "zh": "{0}核 *{1}内核"
+  },
+  {
+    "template": "{0} core{1}",
+    "zh": "{0}核{1}"
+  },
+  {
+    "template": "{0} from {1}. ePhone checks the download checksum before unpacking it.",
+    "zh": "{0}来自{1}. ePhone在解包前检查下载校验值."
+  },
+  {
+    "template": "{0} is not a QEMU core for this phone. Choose {1}.",
+    "zh": "{0}不是此手机的QEMU核心. 选择{1}."
+  },
+  {
+    "template": "{0} setup finished",
+    "zh": "{0}设置完成"
+  },
+  {
+    "template": "{0} to {1} MB",
+    "zh": "{0}至{1}MBto."
+  },
+  {
+    "template": "{0} · {1} cores · {2} RAM",
+    "zh": "{0}→{1}核 →{2}→RAM"
+  },
+  {
+    "template": "{0}, fixed RAM",
+    "zh": "{0}, 固定RAM"
+  },
+  {
+    "template": "{0}, plain files, RAM not used",
+    "zh": "{0}, 普通文件,RAM未使用"
+  },
+  {
+    "template": "{0}, {1} or {2}",
+    "zh": "{0},{1}或{2}."
+  },
+  {
+    "template": "{0}: {1} firmware file(s) under {2}/.",
+    "zh": "{0}:{1}固件文件,位于{2}/.之下."
+  },
+  {
+    "template": "{0}\\n\\nMake sure no phone is running, then try again.",
+    "zh": "{0}\\n\\n(英语). 确保没有手机运行,然后再试一次。"
+  }
+]

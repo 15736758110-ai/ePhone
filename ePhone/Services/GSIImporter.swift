@@ -18,13 +18,13 @@ enum GSIImportError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .notAndroidVM:
-            return "This phone has no LineageOS VM. Create a Pixel, Galaxy, Redmi, OnePlus, OPPO, Tecno or Infinix phone first."
+            return "这款手机没有LineageOS VM. 先创建Pixel,Galaxy,Redmi,OnePlus,OPPO,Tecno或Infinix手机."
         case .noImageFound:
-            return "No .img system image was found. Unzip the GSI and pick the raw system image."
+            return "未找到 .img 系统镜像。 解开GSI并选择原始系统镜像."
         case .imageTooSmall(let bytes):
-            return "The image is only \(bytes / 1_048_576) MB. A GSI must be a full system image, usually several GB."
+            return "画面只有\(bytes / 1_048_576)MB. 一个GSI必须是完整的系统镜像,通常为几个GB."
         case .copyFailed(let detail):
-            return "The system image could not be copied: \(detail)"
+            return "系统镜像无法复制:\(detail)"
         case .notEnoughSpace(let message):
             return message
         }
@@ -58,7 +58,7 @@ enum GSIImporter {
         let fileSize = (try? source.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0
         let sourceBytes = Int64(fileSize)
         guard sourceBytes > 0 else {
-            throw GSIImportError.copyFailed("the file is empty or unreadable.")
+            throw GSIImportError.copyFailed("文件为空或无法读取。")
         }
         let needed = requiredSpaceBytes(bytes: sourceBytes,
                                         isRawImage: isRawImage(source),
@@ -85,7 +85,7 @@ enum GSIImporter {
                 throw GSIImportError.copyFailed(error.localizedDescription)
             }
         }
-        log("Received \(source.lastPathComponent).")
+        log("收到了\(source.lastPathComponent)号")
         try checkCancelled()
 
         // Read the magic bytes, not the file name. A redirect or a CDN link
@@ -105,14 +105,14 @@ enum GSIImporter {
             } catch ArchiveError.cancelled {
                 throw ArchiveError.cancelled
             } catch {
-                throw GSIImportError.copyFailed("the archive did not open. \(error.localizedDescription)")
+                throw GSIImportError.copyFailed("归档无法打开。\(error.localizedDescription)")
             }
             try checkCancelled()
             let images = ArchiveExtractor.files(in: unpacked)
                 .filter { $0.pathExtension.lowercased() == "img" }
                 .sorted { ArchiveExtractor.fileSize($0) > ArchiveExtractor.fileSize($1) }
             image = images.first { $0.lastPathComponent.lowercased() == "system.img" } ?? images.first
-            log("Unpacked the archive.")
+            log("解开档案")
         }
 
         guard let image = image else {
@@ -133,7 +133,7 @@ enum GSIImporter {
         try FileManager.default.moveItem(at: image, to: temporary)
 
         if AndroidSparseImage.isSparse(temporary) {
-            log("The image is sparse. Converting it to raw...")
+            log("画面稀疏. 正在转换为原始...")
             let raw = staging.appendingPathComponent("gsi-raw.img")
             do {
                 try AndroidSparseImage.convert(temporary, to: raw, isCancelled: isCancelled)
@@ -143,7 +143,7 @@ enum GSIImporter {
             try checkCancelled()
             try? FileManager.default.removeItem(at: temporary)
             try FileManager.default.moveItem(at: raw, to: temporary)
-            log("Sparse image converted to raw.")
+            log("Sparse 图像转换为原始。")
         }
 
         let finalBytes = ArchiveExtractor.fileSize(temporary)
@@ -151,7 +151,7 @@ enum GSIImporter {
             try? FileManager.default.removeItem(at: temporary)
             throw GSIImportError.imageTooSmall(finalBytes)
         }
-        log("System image: \(ByteCountFormatter.string(fromByteCount: finalBytes, countStyle: .file)).")
+        log("系统镜像:\(ByteCountFormatter.string(fromByteCount: finalBytes, countStyle: .file)).")
 
         let destination = directory.appendingPathComponent(fileName)
         let backup = directory.appendingPathComponent("gsi-old.img")
@@ -162,7 +162,7 @@ enum GSIImporter {
             do {
                 try FileManager.default.moveItem(at: destination, to: backup)
             } catch {
-                throw GSIImportError.copyFailed("the old system image could not be set aside. \(error.localizedDescription)")
+                throw GSIImportError.copyFailed("无法移开旧系统镜像。\(error.localizedDescription)")
             }
         }
         // Put the previous image back, so a failed or cancelled import never
@@ -192,11 +192,11 @@ enum GSIImporter {
             // was cancelled before it.
             restoreOldImage()
             if error is ArchiveError { throw error }
-            throw GSIImportError.copyFailed("the manifest could not be saved. \(error.localizedDescription)")
+            throw GSIImportError.copyFailed("清单保存失败。\(error.localizedDescription)")
         }
         try? FileManager.default.removeItem(at: backup)
         finished = true
-        log("Added the GSI as the third disk (vdc).")
+        log("加入GSI作为第三盘(vdc).")
         return fileName
     }
 
@@ -256,6 +256,6 @@ enum GSIImporter {
               available > 0, available < needed else {
             return nil
         }
-        return "This image needs about \(needed / 1_073_741_824) GB free. Only \(available / 1_073_741_824) GB is free. Free space, or use a smaller GSI."
+        return "此图像需要关于\(needed / 1_073_741_824)GB的免费. 只有\(available / 1_073_741_824)GB是免费的. 空闲空间,或使用较小的GSI."
     }
 }

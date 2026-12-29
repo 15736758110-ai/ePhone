@@ -16,11 +16,11 @@ enum DiskImageError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .cannotCreate(let detail):
-            return "Cannot create the disk image: \(detail)"
+            return "无法创建磁盘镜像:\(detail)"
         case .invalidSize(let size):
-            return "The disk size \(size) bytes is not valid."
+            return "磁盘大小\(size)字节无效."
         case .writeFailed(let detail):
-            return "Cannot write the disk image: \(detail)"
+            return "无法写入磁盘镜像:\(detail)"
         }
     }
 }
@@ -43,7 +43,7 @@ enum DiskImageFactory {
             try manager.removeItem(at: url)
         }
         guard manager.createFile(atPath: url.path, contents: nil, attributes: nil) else {
-            throw DiskImageError.cannotCreate("the file was not created")
+            throw DiskImageError.cannotCreate("文件未创建")
         }
 
         let handle = try FileHandle(forWritingTo: url)
@@ -130,7 +130,7 @@ enum DiskImageFactory {
         header.appendUInt32(UInt32(qcow2HeaderLength))          // header_length
 
         guard header.count == qcow2HeaderLength else {
-            throw DiskImageError.writeFailed("The QCOW2 header has the wrong size.")
+            throw DiskImageError.writeFailed("QCOW2头部尺寸错误.")
         }
 
         var headerCluster = Data(count: clusterSize)
@@ -140,7 +140,7 @@ enum DiskImageFactory {
         for blockIndex in 0..<Int(refBlockCount) {
             let entryOffset = blockIndex * 8
             guard entryOffset + 8 <= refcountTable.count else {
-                throw DiskImageError.writeFailed("The refcount table is too small.")
+                throw DiskImageError.writeFailed("重计表太小.")
             }
             let blockOffset = refcountBlocksOffset + Int64(blockIndex) * Int64(clusterSize)
             refcountTable.replaceSubrange(entryOffset..<(entryOffset + 8),
@@ -153,7 +153,7 @@ enum DiskImageFactory {
             let entryIndex = clusterIndex % Int(refBlockCapacity)
             let byteOffset = blockIndex * clusterSize + entryIndex * 2
             guard byteOffset + 2 <= refcountBlocks.count else {
-                throw DiskImageError.writeFailed("The refcount block is too small.")
+                throw DiskImageError.writeFailed("重算区块太小了.")
             }
             refcountBlocks.replaceSubrange(byteOffset..<(byteOffset + 2), with: encodeUInt16(1))
         }
@@ -166,7 +166,7 @@ enum DiskImageFactory {
             try manager.removeItem(at: url)
         }
         guard manager.createFile(atPath: url.path, contents: nil, attributes: nil) else {
-            throw DiskImageError.cannotCreate("the file was not created")
+            throw DiskImageError.cannotCreate("文件未创建")
         }
 
         let handle = try FileHandle(forWritingTo: url)

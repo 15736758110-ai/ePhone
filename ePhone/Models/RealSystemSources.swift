@@ -29,12 +29,12 @@ enum RealSystemStatus: String {
 
     var label: String {
         switch self {
-        case .pcInstaller: return "PC installer"
-        case .deviceOnly: return "Device only"
-        case .gsi: return "GSI image"
-        case .qemuPreset: return "One-tap preset"
-        case .noImage: return "No image"
-        case .pcGuide: return "PC guide"
+        case .pcInstaller: return "PC 安装器"
+        case .deviceOnly: return "仅设备"
+        case .gsi: return "GSI 镜像"
+        case .qemuPreset: return "一键预设"
+        case .noImage: return "无镜像"
+        case .pcGuide: return "PC 指南"
         }
     }
 
@@ -108,68 +108,68 @@ enum RealSystemsCatalog {
     static let brandNotes: [RealSystemBrandNote] = [
         RealSystemBrandNote(
             brand: .samsung,
-            headline: "One UI 8 has a one-tap GSI preset.",
-            note: "Samsung ships One UI only for Galaxy phones. The Samsung tile's one preset downloads the free LineageOS 24 VM as the base disk and a 4.5 GB One UI 8 GSI (an unofficial Mystic GSI port from Galaxy Z Flip 6 F741B firmware, from a community Internet Archive copy), checks the MD5 and attaches it as the third disk. In the LineageOS boot menu, set SELinux to Permissive and choose Boot GSI from /dev/block/vdc. ePhone does not host the image and no licence is granted."
+            headline: "One UI 8有一个一键GSI预设.",
+            note: "三星舰 One UI只用于银河手机。 三星卡片的一款预设下载免费的LineageOS 24 VM作为底盘和4.5GBOne UI 8 GSI(一个来自Galaxy Z Flip 6 F741B固件的非官方神秘GSI端口,来自社区 互联网档案馆),检查MD5并附加作为第三盘. 在 LineageOS 启动菜单中,将 SELinux 设置为 Permissive,并从/dev/block/vdc.ePhone 中选择 Boot GSI 不托管图像,也不授予许可证."
         ),
         RealSystemBrandNote(
             brand: .xiaomi,
-            headline: "HyperOS comes to the Redmi tile as a one-tap GSI preset.",
-            note: "Xiaomi ships HyperOS as a fastboot package for one model. The Redmi tile has a one-tap HyperOS preset: it downloads the free LineageOS 24 VM as the base and a 6.1 GB raw HyperOS 2 GSI (an unofficial port by beyondgsi, from a community Internet Archive item), checks the copies and attaches the GSI as the third disk. In the LineageOS boot menu, set SELinux to Permissive and choose Boot GSI from /dev/block/vdc. ePhone does not host the GSI and no licence is granted."
+            headline: "HyperOS作为一键GSI预设来到Redmi卡片.",
+            note: "小米飞船HyperOS作为一个型号的快速启动包. Redmi卡片有一个一键 HyperOS预设:它下载免费的LineageOS 24 VM作为底盘,以及6.1GB原始的HyperOS 2 GSI(一个非官方的端口,来自一个社区 互联网档案馆的项目),检查副本并附加GSI作为第三盘. 在LineageOS的启动菜单中,将SELinux设置为Permissive,并从/dev/block/vdc.ePhone中选择Boot GSI不托管GSI,也不授予许可证."
         ),
         RealSystemBrandNote(
             brand: .huawei,
-            headline: "OpenHarmony 7.0 runs on the Huawei tile as a QEMU phone package.",
-            note: "OpenHarmony is the free base of HarmonyOS. The Huawei tile's preset is the OpenHarmony 7.0 one-tap QEMU phone package: it downloads the upstream arm64 archive, checks the SHA-256 and sets up its own kernel, ramdisk and six disks. It runs with up to 4 cores and 1 to 4 GB of RAM. Real HarmonyOS is proprietary and device-only."
+            headline: "OpenHarmony 7.0作为QEMU手机包在华为卡片上运行.",
+            note: "OpenHarmony是HarmonyOS的自由基地. 华为卡片的预设是OpenHarmony 7.0 one-tapQEMU手机包:下载上游arm64存档,检查SHA-256并设置自己的内核,ramdisk和六盘. 其运行时有4个核心,1至4个GB的RAM. Real HarmonyOS是专有的,并且只使用设备."
         ),
         RealSystemBrandNote(
             brand: .amazon,
-            headline: "Fire OS 8 boots on the Fire tile from Amazon's update.",
-            note: "Amazon publishes Fire OS as block update files for Fire tablets. The Fire tile's preset downloads the real Fire OS 8.3.3.8 update for the Fire HD 10 (13th Gen) from Amazon's own update server (1.4 GB) and checks its SHA-256. ePhone unpacks the update, builds a raw system image from the transfer list and the Brotli system data, and boots Fire OS on the ARM core with its own kernel and ramdisk and a data disk. The Guest RAM slider covers 512 MB to 4 GB (2 GB default). Amazon's terms apply."
+            headline: "亚马逊最新消息的火力OS 8 启动在火砖上.",
+            note: "Amazon发布Fire OS作为Fire平板电脑的块更新文件. \"火砖\"预设下载了亚马逊自己的更新服务器(1.4GB)对\"火砖\"(Fire HD 10)(13th Gen)进行真实的OS 8.3.3.8更新,并检查其SHA-256. ePhone解开更新,从传输列表和Brotli系统数据中构建一个原始的系统镜像,并在ARM核心上用自己的内核和ramdisk和一个数据磁盘将Fire OS启动. GuestRAM滑轮覆盖512MB至4GB(2GB默认). 亚马逊条款适用."
         ),
         RealSystemBrandNote(
             brand: .oneplus,
-            headline: "OxygenOS 16 has a one-tap GSI preset.",
-            note: "OnePlus ships OxygenOS only for OnePlus phones. The OnePlus tile has one preset: it downloads the free LineageOS 24 VM (1.07 GB) as the base disk and a 5.0 GB OxygenOS 16 GSI (an unofficial Mystic GSI port from OnePlus OP595DL1 firmware, from the project's SourceForge folder), checks the MD5 and attaches the image as the third disk. In the LineageOS boot menu, set SELinux to Permissive and choose Boot GSI from /dev/block/vdc. ePhone does not host the image and no licence is granted."
+            headline: "OxygenOS 16有一个一键GSI预设.",
+            note: "OnePlus飞船OxygenOS只用于OnePlus手机. OnePlus卡片有一个预设:它将免费的LineageOS 24 VM(1.07GB)作为基盘下载,以及一个5.0GBOxygenOS 16 GSI(从OnePlus OP595DL1固件,从项目SourceForge文件夹下载一个非官方的神秘GSI端口),检查MD5,并将图像作为第三盘附加. 在 LineageOS 启动菜单中,将 SELinux 设定为 Permissive,并从/dev/block/vdc.ePhone 中选择 Boot GSI 不托管图像,也不授予许可证."
         ),
         RealSystemBrandNote(
             brand: .oppo,
-            headline: "ColorOS has a one-tap GSI preset.",
-            note: "OPPO ships ColorOS only for its phones. The OPPO tile has one preset: it downloads the free LineageOS 24 VM (1.07 GB) as the base disk and a 4.5 GB ColorOS 16 GSI (an unofficial Mystic GSI port from OPPO/OnePlus ColorOS firmware, build OP64DDL1, from the project's SourceForge folder), checks the MD5 and attaches the image as the third disk. In the LineageOS boot menu, set SELinux to Permissive and choose Boot GSI from /dev/block/vdc. ePhone does not host the image and no licence is granted."
+            headline: "ColorOS有一个一键GSI预设.",
+            note: "OPPO船 ColorOS只用于手机. OPPO卡片有一个预设:它将免费的LineageOS 24 VM(1.07GB)作为底盘下载,并装有4.5GBColorOS 16 GSI(从OPPO/OnePlusColorOS固件中一个非官方的神秘GSI端口,从项目SourceForge文件夹中构建OP64DDL1),检查MD5并附上图像作为第三盘. 在 LineageOS 启动菜单中,将 SELinux 设定为 Permissive,并从/dev/block/vdc.ePhone 中选择 Boot GSI 不托管图像,也不授予许可证."
         ),
         RealSystemBrandNote(
             brand: .tecno,
-            headline: "HiOS has a one-tap GSI preset.",
-            note: "TECNO ships HiOS only for its phones. The Tecno tile has one preset: it downloads the free LineageOS 24 VM (1.07 GB) as the base disk and the 6.7 GB HiOS 15 GSI for TECNO CM5 (build 112074, December 2026) from the free community NOPSGSI project on SourceForge, checks the MD5 and attaches the image as the third disk. In the LineageOS boot menu, set SELinux to Permissive and choose Boot GSI from /dev/block/vdc. ePhone does not host the image and no licence is granted."
+            headline: "HiOS有一个一键GSI预设.",
+            note: "TECHNO舰只为它的手机而战. Tecno卡片有一个预设:它从SourceForge上的免费社区NOPSGSI项目下载免费LineageOS 24 VM(1.07GB)作为基盘,以及6.7GBHiOS 15 GSI用于TECHNO CM5(建造112074,2026年12月),检查MD5,并将图像作为第三磁盘附加. 在 LineageOS 启动菜单中,将 SELinux 设定为 Permissive,并从/dev/block/vdc.ePhone 中选择 Boot GSI 不托管图像,也不授予许可证."
         ),
         RealSystemBrandNote(
             brand: .infinix,
-            headline: "XOS has a one-tap GSI preset.",
-            note: "Infinix ships XOS only for its phones. The Infinix tile has one preset: it downloads the free LineageOS 24 VM (1.07 GB) as the base disk and the 5.4 GB XOS 14 GSI for Infinix X6882 (build 260116V1721, November 2026) from the free community NOPSGSI project on SourceForge, checks the MD5 and attaches the image as the third disk. In the LineageOS boot menu, set SELinux to Permissive and choose Boot GSI from /dev/block/vdc. ePhone does not host the image and no licence is granted."
+            headline: "XOS有一个单塔的GSI预设.",
+            note: "Infinix飞船XOS只用于它的手机. Infinix卡片有一个预设:它从SourceForge上的自由社区NOPSGSI项目下载免费的LineageOS 24 VM(1.07GB)作为底盘和5.4GBXOS 14 GSI为Infinix X6882(建造260116V1721,2026年11月),检查MD5并附图作为第三盘. 在 LineageOS 启动菜单中,将 SELinux 设定为 Permissive,并从/dev/block/vdc.ePhone 中选择 Boot GSI 不托管图像,也不授予许可证."
         ),
         RealSystemBrandNote(
             brand: .palm,
-            headline: "webOS continues as LuneOS, on the x86 core.",
-            note: "Palm webOS lives on as LuneOS from the webOS-ports community. The Palm tile has one preset: it downloads the official LuneOS x86-64 emulator package (May 2023 build, a 548 MB ZIP with one 1.6 GB VMware VMDK disk) from the webOS-ports GitHub release, checks the SHA-256 and unpacks the disk. ePhone sets it up on the x86 core with the PC machine, SeaBIOS, an IDE disk, USB input and an e1000 network card, using the virtio-gpu display so LuneOS uses its own kernel. Nothing is locked. LuneOS is free software."
+            headline: "webOS继续作为LuneOS,在x86核心上.",
+            note: "Palm WebOS作为LuneOS生活于webOS-ports社区. Palm卡片有一个预设:它从webOS-ports GitHub发行版下载了官方LuneOS x86-64模拟器包(2023年5月建成,一个548MBZIP配有一台1.6GBVMware VMDK磁盘),检查了SHA-256并解开磁盘. ePhone在x86核心上设置了PC机,SeaBIOS,一台IDE磁盘,USB输入和一台e1000网络卡,使用virtio-gpu显示,所以LuneOS使用自己的内核. 没有锁着 LuneOS是自由软件."
         ),
         RealSystemBrandNote(
             brand: .alcatel,
-            headline: "Firefox OS 1.3 boots on the Alcatel tile.",
-            note: "Firefox OS (Boot2Gecko) is discontinued, but real builds survive. The Alcatel One Touch Fire tile has one preset: it downloads the real Firefox OS 1.3 stock firmware for the Alcatel One Touch Fire (hamachi, 2015 Venezuela ROM, 114 MB tar.xz) from a community Internet Archive copy, checks the MD5 and unpacks the firmware under firefoxos/. ePhone takes the kernel and ramdisk from boot.img, uses the 188 MB system.img as the main disk and adds a data disk. Firefox OS boots on the ARM core with the Guest RAM slider (512 MB to 4 GB, 2 GB default). Mozilla discontinued Firefox OS and the vendor's firmware terms apply."
+            headline: "阿尔卡特卡片上的Firefox OS 1.3启动.",
+            note: "Firefox OS(Boot2Gecko)停用,但真正的构建幸存. Alcatel One Touch Fire卡片有一个预设:它从社区 互联网档案馆的存檔中下载了Alcatel One Touch Fire(hamachi, 2015 VenezuelaROM, 114MBtar.xz)真正的Firefox OS 1.3原厂固件,检查MD5并在firefoxos/.ePhone下拆卸固件,从boot.img取内核和Ramdisk,使用188MBsystem.img作为主磁盘,并添加一个数据磁盘. Firefox OS 启动在ARM核心上配有客机RAM滑翔机(512MB至4GB,2GB默认). Mozilla停止Firefox OS,供应商的固件条款适用."
         ),
         RealSystemBrandNote(
             brand: .blackberry,
-            headline: "BlackBerry 10 Simulator, unpacked from the installer for the x86 core.",
-            note: "BlackBerry 10 is discontinued, but BlackBerry's own BlackBerry 10 Device Simulator for Linux (BB10 10.3.1 build 2576, 2015) is the real OS image the company released for app testing. The BlackBerry tile has one preset: it downloads that 1.1 GB simulator installer from a community Internet Archive copy, checks the MD5, pulls the simulator ZIP out of the installer, unpacks the VMware disk under blackberry/ and deletes the installer and the intermediate ZIP. A simulator ZIP or .vmdk disk imported on the tile is set up the same way. ePhone sets it up on the x86 core with the PC machine, SeaBIOS, an IDE disk, USB input and an e1000 network card (2 cores, 1–2 GB RAM). The sparse simulator disk starts at about 1.9 GB and can grow to its 8 GB virtual size as BlackBerry 10 writes, so keep free space for it. The vendor's terms apply."
+            headline: "BlackBerry 10模拟器,从安装器中拆卸,用于x86核心.",
+            note: "BlackBerry 10已停用,但BlackBerry自己的BlackBerry 10设备模拟器(BB10 10.3.1 build 2576, 2015)是公司发布的用于应用测试的真实OS图像. BlackBerry卡片有一个预设:从社区互联网存档副本下载1.1GB模拟器安装器,检查MD5,将模拟器ZIP从安装器中拉出,在黑莓/下解包VMware磁盘,并删除安装器和中间ZIP. 在卡片上导入的模拟器ZIP或.vmdk磁盘的设置方式相同. ePhone用PC机,SeaBIOS,一台IDE磁盘,USB输入和一台e1000网络卡(2个核心,1–2个GBRAM)在x86核心上设置. 稀疏的模拟器磁盘开始于约1.9GB,并可以像BlackBerry 10写的那样成长到它的8GB虚拟大小,因此保持它的空闲空间. 供应商的条件适用。"
         ),
         RealSystemBrandNote(
             brand: .linux,
-            headline: "Ubuntu Touch x86-64 QEMU image, hosted by ePhone, set up for the x86 core.",
-            note: "The Linux tile has one preset: Ubuntu Touch by UBports as an x86-64 QEMU image. One tap downloads ePhone's hosted compressed copy of UBports' mainline generic amd64 image (one .img.gz of about 1.19 GB), checks the SHA-256, unpacks the 5 GB disk and sets it up on the x86 core with the PC machine, SeaBIOS, an IDE disk, USB input and an e1000 network card. Ubuntu Touch is free software and includes the OpenStore for apps. ePhone hosts the compressed copy because the image is free software. You can also import your own ARM64 Linux disk: ePhone sets it up with the bundled UEFI firmware."
+            headline: "Ubuntu Touch x86-64QEMU影像,由ePhone主持,为x86核心设定.",
+            note: "Linux卡片有一个预设: Ubuntu Touch by UBports 作为 x86-64QEMU图像. 1个点击下载了ePhone托管的UBports主线通用AMd64图像的压缩拷贝(1个.img.gz约1.19GB),检查了SHA-256,解包了5个GB磁盘,并用PC机,SeaBIOS,1个IDE磁盘,USB输入和1个e1000网络卡设置在x86核心上. Ubuntu Touch是免费软件,包括用于应用的OpenStore. ePhone主机为压缩副本,因为图像是自由软件. 也可以导入自己的ARM64 Linux磁盘:ePhone用捆绑的UEFI固件设置."
         ),
         RealSystemBrandNote(
             brand: .windowsPhone,
-            headline: "Windows 10 Mobile 14393 is x86 and has a one-tap preset.",
-            note: "The Windows Phone tile has a one-tap x86 preset for Microsoft's Windows 10 Mobile 14393 emulator disk. It downloads a 2.2 GB community Internet Archive ZIP, checks its SHA-256, unpacks a 2.9 GB VHD and boots it on the x86 core with q35, Core 2 Duo, 2 cores and an IDE disk, reaching the Windows 10 Mobile Start screen. Windows 10 Mobile build 14393 is the x86 phone emulator image offered on this tile. A 32-bit ARM build 15035 VHD is a PC recipe only: it needs Linaro 32-bit ARM UEFI, an ARM32 virtio-blk driver and a TrustZone-forced QEMU build. Lumia firmware is device-only."
+            headline: "Windows 10 Mobile 14393是x86,并有一个单塔预设.",
+            note: "Windows Phone卡片为微软的Windows 10 Mobile 14393模拟磁盘预设了一键 x86. 它下载了一台2.2GB社区 互联网档案馆的存檔,存档日期SIP,检查其SHA-256,解包一台2.9GBVHD,并用q35,Core 2 Duo,2个核心和一个IDE磁盘将其启动放在x86核心上,到达Windows 10 Mobile Start屏幕. Windows 10 Mobile Building 14393是这个卡片上提供的x86手机模拟器图像. 一个32位的ARM构建15035 VHD只是PC配方:它需要Linaro 32位的ARMUEFI,一个ARM32 virtio-blk驱动器和一个TrustZone强制的QEMU构建. 卢米亚固件只是设备"
         )
     ]
 
@@ -178,249 +178,249 @@ enum RealSystemsCatalog {
         RealSystemSource(
             id: "samsung-oneui-firmware",
             brand: .samsung,
-            system: "One UI (Galaxy firmware)",
-            sourceName: "SamMobile firmware archive",
+            system: "One UI(银河固件)",
+            sourceName: "SamMobile 固件存档",
             urlString: "https://www.sammobile.com/firmwares/archive/",
-            license: "Samsung proprietary",
+            license: "三星专有",
             status: .deviceOnly,
-            detail: "Signed firmware for a real Galaxy model: AP, BL, CP and CSC files. It needs the phone's bootloader and chip. A virtual machine cannot start it."
+            detail: "真正的银河系统模型的签名固件:AP、BL、CP和CSC文件。 它需要手机的引擎和芯片 虚拟机器无法启动它。"
         ),
         RealSystemSource(
             id: "samsung-emulator-skin",
             brand: .samsung,
-            system: "Galaxy Emulator Skin",
-            sourceName: "Samsung Developer",
+            system: "银河模拟器皮肤",
+            sourceName: "三星开发者",
             urlString: "https://developer.samsung.com/galaxy-emulator-skin",
-            license: "Samsung developer terms",
+            license: "三星开发者术语",
             status: .noImage,
-            detail: "Samsung publishes a frame and a screen size for Android Studio. The system inside is Google's, not One UI. ePhone draws its own Galaxy body."
+            detail: "三星发布Android Studio的帧和屏幕尺寸. 里面的系统是Google的,不是One UI. ePhone绘制自己的银河体."
         ),
         RealSystemSource(
             id: "samsung-oneui-gsi",
             brand: .samsung,
             system: "One UI GSI",
-            sourceName: "Mystic GSI One UI folder",
+            sourceName: "神秘的GSI. 一个 UI 文件夹",
             urlString: oneUIGSIPage,
-            license: "Samsung firmware port, no open licence",
+            license: "三星固件端口,无开放许可证",
             status: .gsi,
-            detail: "An ARM64 system image ported from Samsung firmware. The Samsung tile has a one-tap One UI 8 preset that downloads the free LineageOS 24 VM as the base and attaches the One UI image as the third disk. ePhone does not host it."
+            detail: "从三星固件移植的ARM64系统镜像. 三星卡片有一个单塔One UI 8预设,将免费的LineageOS 24 VM下载作为底盘,并将One UI图像附加为第三盘. ePhone没有主机."
         ),
 
         // MARK: Xiaomi
         RealSystemSource(
             id: "xiaomi-hyperos-rom",
             brand: .xiaomi,
-            system: "HyperOS fastboot ROM",
-            sourceName: "Xiaomi ROM download",
+            system: "HyperOS 快速启动ROM",
+            sourceName: "小米ROM下载",
             urlString: "https://c.mi.com/global/miuidownload/index",
-            license: "Xiaomi proprietary",
+            license: "小米专有",
             status: .deviceOnly,
-            detail: "A 2 GB to 11 GB package for one Xiaomi model. It carries that phone's bootloader, modem and vendor files. It does not boot on a generic machine."
+            detail: "一个XPH0XZ到11个GB包件,用于一个小米型号. 里面装有手机的装货机 调制解调器和供应商文件 它不启动普通机器。"
         ),
 
         // MARK: Huawei
         RealSystemSource(
             id: "xiaomi-hyperos-gsi",
             brand: .xiaomi,
-            system: "HyperOS 3 GSI",
-            sourceName: "Mystic GSI",
+            system: "HyperOS 3 GSI 软件",
+            sourceName: "神秘的GSI.",
             urlString: hyperOSGSIPage,
-            license: "Xiaomi firmware port, no open licence",
+            license: "小米固件端口,没有开放许可证",
             status: .gsi,
-            detail: "An ARM64 system image for the LineageOS VM. The SamuraiArtem project shows a HyperOS 3 GSI booting in QEMU. The Redmi tile also has a one-tap HyperOS preset that uses a different copy (HyperOS 2.0.3.0, from the Internet Archive). You can still save this image yourself and choose Add System Image (GSI) and Boot GSI from /dev/block/vdc. The image is a proprietary port with no open licence; ePhone does not host it."
+            detail: "用于LineageOS VM的ARM64系统镜像. SamuraiArtem项目显示在QEMU推出HyperOS 3 GSI. Redmi牌还有一键HyperOS预设,使用不同的拷贝(HyperOS 2.0.3.0,来自互联网档案馆). 您仍然可以自己保存此图像并从/dev/block/vdc.中选择添加系统镜像( GSI) 和 Boot GSI 该图像是一个没有开放许可证的专有端口;ePhone不提供托管."
         ),
         RealSystemSource(
             id: "xiaomi-hyperos-archive-gsi",
             brand: .xiaomi,
-            system: "HyperOS 2 GSI (one tap preset)",
-            sourceName: "Internet Archive item by beyondgsi",
+            system: "HyperOS 2 GSI (一键预设)",
+            sourceName: "互联网档案馆",
             urlString: hyperOSArchivePage,
-            license: "Xiaomi firmware port, no open licence",
+            license: "小米固件端口,没有开放许可证",
             status: .gsi,
-            detail: "HyperOS 2.0.3.0 (Android 15, ARM64) ported from Xiaomi 12S Ultra firmware by beyondgsi. The Redmi / HyperOS 2 GSI preset downloads this raw 6.1 GB image and the free LineageOS 24 VM as the base, checks the archive MD5 and attaches the GSI as the third disk. ePhone links to the item and does not host it."
+            detail: "HyperOS 2.0.3.0(Android 15,ARM64)从小米 12S Ultra 固件端口由超格西端端口. Redmi / HyperOS 2 GSI预设了这个原始的6.1GB图像和免费的LineageOS 24 VM作为底盘,检查归档的MD5并附加GSI作为第三盘. ePhone链接到项目而不提供托管."
         ),
         RealSystemSource(
             id: "xiaomi-hyperos-qemu-recipe",
             brand: .xiaomi,
-            system: "HyperOS 3 GSI in QEMU",
+            system: "QEMU中的超OS 3 GSI",
             sourceName: "SamuraiArtem/android-lineage-emulator",
             urlString: hyperOSQEMUProof,
-            license: "Third-party project (LineageOS tooling, GPL)",
+            license: "第三方项目(LineageOS工具、GPL)",
             status: .gsi,
-            detail: "QEMU VM recipe and boot evidence for a HyperOS 3 GSI on the LineageOS VM, last updated March 2026. Use it with the Mystic GSI above. The recipe is PC QEMU; ePhone attaches the same GSI on its third virtio disk."
+            detail: "QEMUVM配方和启动证据,用于LineageOS VM上的HyperOS 3 GSI,最近一次更新是2026年3月. 与上面的神秘GSI一起使用. 食谱为PCQEMU;ePhone在其第三Virtio磁盘上附加了相同的GSI."
         ),
 
         RealSystemSource(
             id: "huawei-openharmony-qemu",
             brand: .huawei,
-            system: "OpenHarmony 7.0 (arm64)",
+            system: "OpenHarmony 7.0 (arm64).",
             sourceName: "harmony-contrib/ohos-qemu",
             urlString: "https://github.com/harmony-contrib/ohos-qemu/releases",
-            license: "MIT packaging · OpenHarmony 7.0",
+            license: "· OpenHarmony 7.0",
             status: .qemuPreset,
-            detail: "OpenHarmony 7.0 arm64 phone package, 1.06 GB, from harmony-contrib/ohos-qemu. Tap Huawei, then tap Download OpenHarmony 7.0 on its setup screen. ePhone verifies the SHA-256, unpacks the tar.gz and uses the upstream kernel, ramdisk, six disks and command line. ePhone uses up to 4 cores, never more than the iPhone has, and sets RAM from 1 to 4 GB."
+            detail: "OpenHarmony 7.0 arm64手机包,1.06GB,来自和谐相间/ohos-qemu.Tap Huawei,然后在其设置屏幕上点击下载OpenHarmony 7.0. ePhone验证SHA-256,解包tar.gz,并使用上游内核,ramdisk,六盘和命令行. ePhone使用最多4个核心,从未超过iPhone拥有,并设置RAM从1到4GB."
         ),
         RealSystemSource(
             id: "huawei-harmonyos",
             brand: .huawei,
-            system: "HarmonyOS / EMUI",
-            sourceName: "Huawei HiSuite",
+            system: "和谐号/EMUI",
+            sourceName: "华为西套房",
             urlString: "https://consumer.huawei.com/en/support/hisuite/",
-            license: "Huawei proprietary",
+            license: "华为专有公司",
             status: .deviceOnly,
-            detail: "Huawei updates real phones through HiSuite and the on-device updater. It publishes no system image and no emulator image that another app can use."
+            detail: "华为通过HiSuite和在线设备更新器更新真实手机. 它不发布系统镜像,也不发布另一个应用程序可以使用的模拟图像."
         ),
 
         // MARK: Amazon
         RealSystemSource(
             id: "amazon-fireos-update",
             brand: .amazon,
-            system: "Fire OS 8.3.3.8 update (one tap preset)",
-            sourceName: "Amazon Fire tablet software updates (Fire HD 10, 13th Gen)",
+            system: "Fire OS 8.3.3.8 更新(一键预设)",
+            sourceName: "亚马逊 火平板软件更新(Fire HD 10,13th Gen)",
             urlString: "https://fireos-tablet-src.s3.us-west-2.amazonaws.com/4amHNOvwW4KDYd5xDz75MnJ9nn/update-Fire_HD10_13th_Gen-RS8338_user_3339_0030132734852.bin",
-            license: "Amazon proprietary",
+            license: "亚马逊专有",
             status: .qemuPreset,
-            detail: "The real Fire OS 8.3.3.8 block update for the Fire HD 10 (13th Gen), 1.4 GB from Amazon's own update server (SHA-256 4de7898ce718a11e924f33eb9ba504e59c26d79d86515c457d3ac45c44e79e0e). The Fire tile preset checks the SHA-256, unpacks boot.img, system.transfer.list and system.new.dat.br under fireos/, builds a raw system.img from the transfer list and the Brotli system data, and boots Fire OS on the ARM core with its kernel, ramdisk and a data disk. The Guest RAM slider covers 512 MB to 4 GB (2 GB default). Amazon's terms apply; ePhone does not host the file."
+            detail: "真实的Fire OS 8.3.3.8 Block更新火HD 10(13th Gen),1.4GB来自亚马逊自己的更新服务器(SHA-256 4de7898ce718a11e924f33eb9ba504e59c26d79d86515c45d3ac45c44e79e0e). Fire卡片预设检查SHA-256,将boot.img,system.transform.list和system.new.dat.br 置于fireos/下,从传输列表和Brotli系统数据中构建一个原始的system.img,并将FireOS与它的内核,ramdisk和一个数据磁盘放在ARM核心上. 客机RAM滑轮覆盖512MB至4GB(2GB默认). 亚马逊条款适用;ePhone不托管文件."
         ),
         RealSystemSource(
             id: "amazon-fireos-repack",
             brand: .amazon,
-            system: "Fire OS repack project",
+            system: "Fire OS 重新包装项目",
             sourceName: "worthdoingbadly/fireos-android-emulator-repack",
             urlString: fireOSRepackPage,
-            license: "Amazon proprietary · community scripts",
+            license: "亚马逊专有 ^ 社区脚本",
             status: .pcGuide,
-            detail: "A 2024 community project with scripts that repack the Fire HD 10 (13th gen, Fire OS 8, Android 11, arm64) factory update for the Android Emulator. No prebuilt image is published. ePhone unpacks the update and builds the system image on the Fire tile itself, so no PC repack is needed."
+            detail: "一个2024社区项目,其脚本重新包装了Fire HD 10(13th gen,Fire OS 8,Android 11,arm64)工厂更新的Android模拟器. 没有发布预建图像。 ePhone在火砖本身上解开更新并构建系统镜像,因此不需要PC重新包装."
         ),
         RealSystemSource(
             id: "oneplus-oxygenos-gsi",
             brand: .oneplus,
-            system: "OxygenOS 16 GSI (one tap preset)",
-            sourceName: "Mystic GSI Oxygen folder",
+            system: "OxygenOS 16 GSI (一键预设)",
+            sourceName: "神秘的GSI. 氧气文件夹",
             urlString: oxygenOSGSIPage,
-            license: "OnePlus firmware port, no open licence",
+            license: "OnePlus 固件端口, 无开放许可证",
             status: .gsi,
-            detail: "OxygenOS 16 (Android 16, ARM64) ported from OnePlus OP595DL1 firmware by Mystic GSI. The OnePlus / OxygenOS 16 GSI preset downloads the free LineageOS 24 VM as the base and this 5.0 GB ZIP (one 9.5 GB system.img inside), checks its MD5 and attaches it as the third disk. ePhone links to it and does not host it."
+            detail: "OxygenOS 16(Android 16,ARM64)从OnePlus OP595DL1固件端口,由Mystic GSI提供. OnePlus / OxygenOS 16 GSI预设了免费的LineageOS 24 VM作为底盘和这个5.0GBZIP(内部一个9.5GBsystem.img),检查其MD5并附加作为第三盘. ePhone链接到它而不提供托管."
         ),
         RealSystemSource(
             id: "samsung-oneui-archive-gsi",
             brand: .samsung,
-            system: "One UI 8 GSI (one tap preset)",
-            sourceName: "Internet Archive copy of the MysticGSI ZIP",
+            system: "One UI 8 GSI(一键预设)",
+            sourceName: "互联网档案馆 MysticGSI ZIP",
             urlString: oneUIArchivePage,
-            license: "Samsung firmware port, no open licence",
+            license: "三星固件端口,无开放许可证",
             status: .gsi,
-            detail: "One UI 8 (Android 16, ARM64) ported from Samsung Galaxy Z Flip 6 (F741B) firmware by Mystic GSI. The preset downloads a community Internet Archive copy of the MysticGSI ZIP (4.5 GB, MD5 checked). The Samsung / One UI 8 GSI preset downloads the free LineageOS 24 VM as the base and attaches this image as the third disk. ePhone does not host the file."
+            detail: "1 UI 8(Android 16,ARM64)从三星Galaxy Z Flip 6(F741B)固件端口,由Mystic GSI提供. 预设下载一个社区 互联网档案馆的存檔,存档日期MysticGSI ZIP(4.5GB,MD5检查). Samsung / One UI 8 GSI预设下载免费的LineageOS 24 VM作为底盘,并附此图像作为第三盘. ePhone 不托管文件。"
         ),
         RealSystemSource(
             id: "linux-ubuntutouch-pinephone",
             brand: .linux,
-            system: "Ubuntu Touch (one tap x86-64 preset)",
-            sourceName: "UBports mainline generic amd64 image (hosted by ePhone)",
+            system: "Ubuntu 触摸(一次点击 x86-64 预设)",
+            sourceName: "UBports 主线通用 amd64 图像(由 ePhone 主持)",
             urlString: ubuntuTouchImagePage,
-            license: "Free software (UBports, Ubuntu Touch)",
+            license: "免费软件( UBports, Ubuntu Touch)",
             status: .qemuPreset,
-            detail: "Ubuntu Touch (UBports) mainline generic amd64 image, a 5 GB raw PC disk with its own kernel, initrd, bootloader and root filesystem. ePhone hosts a compressed .img.gz copy because Ubuntu Touch is free software. The Linux tile's only preset checks the SHA-256, streams out the disk and sets it up on the x86 core with the PC machine, SeaBIOS, an IDE disk, USB input and an e1000 network card. Ubuntu Touch includes the OpenStore for apps."
+            detail: "Ubuntu Touch(UBports)主线通用AMd64映像,一个5GB的原始PC磁盘,带有自己的内核,initrd,rootloader和root文件系统. ePhone主机是一个压缩的.img.gz副本,因为Ubuntu Touch是自由软件. Linux卡片唯一的预设检查SHA-256,流出磁盘并用PC机,SeaBIOS,一台IDE磁盘,USB输入和一台e1000网络卡设置在x86核心上. Ubuntu Touch包括用于应用的OpenStore."
         ),
 
         // MARK: Windows Phone
         RealSystemSource(
             id: "windowsphone-81-emulator",
             brand: .windowsPhone,
-            system: "Windows Phone 8.1 emulator",
-            sourceName: "Microsoft Download Center",
+            system: "Windows 手机8.1模拟器",
+            sourceName: "微软下载中心",
             urlString: "https://download.microsoft.com/download/b/b/5/bb55e3e7-6f82-400a-969f-9b5bb116ef3b/MobileTools_EmulatorWP81.exe",
-            license: "Microsoft SDK licence",
+            license: "Microsoft SDK 许可证",
             status: .pcInstaller,
-            detail: "The real Windows Phone 8.1 image for developers. It is x86 with a legacy BIOS and an IDE disk, and Microsoft ships it inside an installer. The Windows Phone tile's one-tap preset uses Windows 10 Mobile 14393 instead. ePhone hosts no Microsoft files."
+            detail: "开发者真实的Windows Phone 8.1图像. 它的x86带有一个遗留的BIOS和一个IDE磁盘,微软将其装在一个安装器内. Windows Phone卡片的单塔预设使用Windows 10 Mobile 14393代替. ePhone主机没有微软文件."
         ),
         RealSystemSource(
             id: "windowsphone-10-mobile-emulator",
             brand: .windowsPhone,
-            system: "Windows 10 Mobile emulator installer",
-            sourceName: "Microsoft Windows SDK archive",
+            system: "Windows 10 移动模拟器安装器",
+            sourceName: "Microsoft Windows SDK 存档",
             urlString: "https://download.microsoft.com/download/E/3/4/E347E8C5-BD79-49AF-941C-D08893A45268/emulator/EmulatorSetup.exe",
-            license: "Microsoft SDK licence",
+            license: "Microsoft SDK 许可证",
             status: .pcInstaller,
-            detail: "Microsoft's Windows 10 Mobile emulator setup, build 14393. It is x86, with a BIOS and an IDE disk. On a PC it needs Windows Hyper-V or VirtualBox. ePhone does not use this installer: its x86 preset downloads a community Internet Archive copy of the 14393 disk."
+            detail: "微软的Windows 10移动模拟器设置,构建14393. 它是x86,有一个BIOS和一个IDE磁盘. 在个人电脑上它需要Windows Hyper-V或VirtualBox. ePhone不使用此安装器:其x86预设下载社区 互联网档案馆 14393磁盘."
         ),
         RealSystemSource(
             id: "windowsphone-10-14393-archive",
             brand: .windowsPhone,
-            system: "Windows 10 Mobile 14393 (x86 emulator disk)",
-            sourceName: "Internet Archive community ZIP",
+            system: "Windows 10 Mobile 14393(x86模拟磁盘)",
+            sourceName: "互联网档案馆的社区 ZIP",
             urlString: "https://archive.org/details/Windows10MobileBuild14393",
-            license: "Microsoft SDK licence (community upload; ePhone does not host it)",
+            license: "Microsoft SDK 许可证( 社区上传; ePhone 不提供托管)",
             status: .qemuPreset,
-            detail: "A community Internet Archive ZIP (2.2 GB) with one 2.9 GB VHD for the Windows 10 Mobile 14393 emulator. Tap Windows Phone, then tap Download Windows 10 Mobile on its setup screen. ePhone verifies the SHA-256, unpacks the ZIP and boots the VHD on the x86 core with q35, Core 2 Duo, 2 cores, 1536 MB RAM and an IDE disk, reaching the Windows 10 Mobile Start screen. This is an outside copy, not Microsoft's server. Microsoft's licence applies."
+            detail: "一个社区 互联网档案馆, 互联网档案馆, A Community Internet Archive ZIP (2.2GB), 配有一台2.9GBVHD,用于Windows 10 Mobile 14393模拟器. Tap Windows Phone,然后在它的设置屏幕上Tap Download Windows 10 Mobile. ePhone验证SHA-256,解开ZIP,并将x86核心上的VHD启动用q35,Core 2 Duo,2个核心,1536MBRAM和一个IDE磁盘,到达Windows 10 Mobile Start屏幕. 这是一份外部副本,不是微软的服务器. 微软的许可申请."
         ),
         RealSystemSource(
             id: "windowsphone-10-arm32-guide",
             brand: .windowsPhone,
-            system: "Windows 10 ARM32 build 15035 on QEMU",
-            sourceName: "BetaWiki installation guide",
+            system: "Windows 10 ARM32 在QEMU上建造了 15035",
+            sourceName: "BetaWiki 安装指南",
             urlString: windowsPhoneGuide,
-            license: "Microsoft proprietary (bring your VHD) · guide CC BY-SA",
+            license: "微软专有性( Bring your VHD) \ 指导 CC BY- SA",
             status: .pcGuide,
-            detail: "The PC QEMU recipe for a licensed build 15035 VHD. It needs a prepared VHD, Linaro 32-bit ARM UEFI 15.10/15.12, an ARM32 virtio-blk (viostor) driver and a TrustZone-forced QEMU build. The Windows Phone tile has only the x86 preset; a 32-bit ARM VHD is not offered in the app because the stock ePhone core is not patched for TrustZone. ePhone hosts no Windows files."
+            detail: "PCQEMU配方,用于特许构建15035 VHD. 它需要一个准备好的VHD,Linaro 32位的ARMUEFI15.10/15.12,一个ARM32 virtio-blk(紫色)驱动器和一个信托Zone强制的QEMU构建. Windows Phone卡片只有x86预设;由于股票ePhone核心没有为TrustZone补丁,所以应用程序中不提供32位的ARM VHD. ePhone 主机没有 Windows 文件。"
         ),
         RealSystemSource(
             id: "windowsphone-10-arm32-thread",
             brand: .windowsPhone,
-            system: "Windows 10 ARM32 build 15035 (BetaArchive)",
-            sourceName: "BetaArchive install thread",
+            system: "Windows 10 ARM32 构建 15035 (BetaArchive)",
+            sourceName: "BetaArchive 安装线程",
             urlString: windowsPhoneThread,
-            license: "Microsoft proprietary (bring your VHD)",
+            license: "微软专有( 将您的 VHD 配置)",
             status: .pcGuide,
-            detail: "Long-running community thread with the original QEMU/ARM32 steps and driver notes for build 15035. It is a manual PC recipe, not a one-tap image. Use a VHD you are licensed to run."
+            detail: "长跑社区线与原QEMU/ARM32台阶及驱动笔记共建15035. 这是手动的PC配方,不是一键图像. 使用您被许可运行的 VHD。"
         )        ,
         RealSystemSource(
             id: "oppo-coloros-gsi", brand: .oppo, system: "ColorOS 16",
-            sourceName: "Mystic GSI folder on SourceForge",
+            sourceName: "SourceForge 上的神秘GSI文件夹",
             urlString: "https://sourceforge.net/projects/mystic-gsi-updates/files/ColorOS/",
-            license: "Proprietary port (no open licence; ePhone does not host it)",
+            license: "专有端口( 无开放许可证; ePhone 不提供托管)",
             status: .qemuPreset,
-            detail: "Unofficial ColorOS 16 GSI port by Mystic GSI (OP64DDL1, March 2026, 4.5 GB ZIP, MD5 4b77c93824bc1200d3ad1c11d60522d6). The OPPO tile preset downloads it with the free LineageOS 24 VM as the base and attaches it as the third disk."
+            detail: "由Mystic GSI(OP64DDL1,2026年3月,4.5GBZIP,MD5 4b77c93824bc1200d3ad1c11d60522d6)编写的GSI端口. OPPO的卡片预设下载时,以免费的LineageOS 24 VM作为底盘,并附加为第三盘."
         ),
         RealSystemSource(
             id: "tecno-hios-gsi", brand: .tecno, system: "HiOS 15",
-            sourceName: "NOPSGSI folder on SourceForge",
+            sourceName: "SourceForge 上的 NOPSGSI 文件夹",
             urlString: "https://sourceforge.net/projects/nopsgsi/files/",
-            license: "Proprietary port (no open licence; ePhone does not host it)",
+            license: "专有端口( 无开放许可证; ePhone 不提供托管)",
             status: .qemuPreset,
-            detail: "Unofficial HiOS 15 GSI port for TECNO CM5 (build 112074, December 2026, 6.7 GB ZIP, MD5 d8b98590b9da7bfb3fa34acd9e1c6995) from the free community NOPSGSI project. The Tecno tile preset downloads it with the free LineageOS 24 VM as the base."
+            detail: "非官方HiOS 15 GSI端口用于TECHNO CM5(建设112074,2026年12月,6.7GBZIP,MD5 d8b98590b9da7bfb3fa34acd9e1c6995) 来自自由社区NOPSGSI项目. Tecno卡片预设下载时以免费的LineageOS 24 VM作为底片."
         ),
         RealSystemSource(
             id: "infinix-xos-gsi", brand: .infinix, system: "XOS 14",
-            sourceName: "NOPSGSI folder on SourceForge",
+            sourceName: "SourceForge 上的 NOPSGSI 文件夹",
             urlString: "https://sourceforge.net/projects/nopsgsi/files/",
-            license: "Proprietary port (no open licence; ePhone does not host it)",
+            license: "专有端口( 无开放许可证; ePhone 不提供托管)",
             status: .qemuPreset,
-            detail: "Unofficial XOS 14 GSI port for Infinix X6882 (build 260116V1721, November 2026, 5.4 GB ZIP, MD5 5e2451501fb0d3b7128f8b13b12bc797) from the free community NOPSGSI project. The Infinix tile preset downloads it with the free LineageOS 24 VM as the base."
+            detail: "用于Infinix X6882的非官方XOS 14 GSI端口(建设260116V1721,2026年11月,5.4GBZIP,MD5 5e24511501fb0d3b7128f8b13b12bc797) 来自自由社区NOPSGSI项目. Infinix卡片预设下载时以免费的LineageOS 24 VM作为底片."
         ),
         RealSystemSource(
-            id: "palm-luneos", brand: .palm, system: "webOS (LuneOS)",
-            sourceName: "webOS-ports LuneOS testing release",
+            id: "palm-luneos", brand: .palm, system: "webOS（LuneOS）",
+            sourceName: "WebOS-ports LuneOS 测试发布",
             urlString: "https://github.com/webOS-ports/luneos-testing/releases",
-            license: "Free software (LuneOS / webOS-ports)",
+            license: "免费软件(LuneOS/webOS-ports)",
             status: .qemuPreset,
-            detail: "LuneOS x86-64 emulator package (May 2023, 548 MB ZIP, SHA-256 52979f54bfd39be00ffd359088370d64ab837220ec41a6d23cdac7e9a41809a6) with one 1.6 GB VMware VMDK disk. The Palm tile preset checks the SHA-256, unpacks the disk and sets it up as an IDE disk on the x86 core with the virtio-gpu display. Free software."
+            detail: "LuneOS x86-64模拟器包(2023年5月,548MBZIP,SHA-256 52979f54bd39be00ffd 359088370d64ab837220ec41a6d23cdac7e9a41809a6),带有一台GBVMware VMDK磁盘. 棕榈砖预设检查SHA-256,解开磁盘,将其设置为x86核心上的IDE磁盘,并带有virtio-gpu显示器. 自由软件."
         ),
         RealSystemSource(
-            id: "alcatel-firefoxos", brand: .alcatel, system: "Firefox OS",
-            sourceName: "Alcatel One Touch Fire stock firmware (Internet Archive)",
+            id: "alcatel-firefoxos", brand: .alcatel, system: "Firefox 操作系统",
+            sourceName: "Alcatel One Touch Fire 原厂固件(互联网档案馆)",
             urlString: "https://archive.org/details/images-hamachi-1.3.0.0-venezuela",
-            license: "Proprietary firmware (community upload; ePhone does not host it)",
+            license: "专有固件( 社区上传; ePhone 不提供托管)",
             status: .qemuPreset,
-            detail: "Real Firefox OS 1.3 stock firmware for the Alcatel One Touch Fire (hamachi), 114 MB tar.xz, MD5 c53131c02c7b02911ccb58a294e4c744. The Alcatel tile preset checks the MD5, unpacks the firmware under firefoxos/, takes the kernel and ramdisk from boot.img, uses the 188 MB system.img as the main disk and adds a data disk. Firefox OS boots on the ARM core with the Guest RAM slider (512 MB to 4 GB, 2 GB default)."
+            detail: "Real Firefox OS 1.3 阿尔卡特一触火(hamachi)的原厂固件,114MBtar.xz,MD5 c53131c02c7 b02911ccb58a294e4c744. Alcatel卡片预设检查MD5,在firefoxos/下拆卸固件,从boot.img中取出内核和ramdisk,使用188MBsystem.img作为主磁盘,并添加一个数据磁盘. Firefox OS 启动在ARM核心上配有GuestRAM滑轮(512MB至4GB,2GB默认)."
         ),
         RealSystemSource(
-            id: "blackberry-10-simulator", brand: .blackberry, system: "BlackBerry 10",
-            sourceName: "BlackBerry 10 Device Simulator (Internet Archive)",
+            id: "blackberry-10-simulator", brand: .blackberry, system: "黑莓10号",
+            sourceName: "BlackBerry 10 设备模拟器( 互联网存档)",
             urlString: "https://archive.org/details/blackberry10-device-simulator",
-            license: "Proprietary (BlackBerry; community upload; ePhone does not host it)",
+            license: "专有( BlackBerry; 社区上传; ePhone 不提供托管)",
             status: .qemuPreset,
-            detail: "BlackBerry 10 Device Simulator for Linux, BB10 10.3.1 build 2576 (2015), 1.1 GB, MD5 656be03a81498b498aeb759cc95e05d6. The BlackBerry tile preset checks the MD5, pulls the simulator ZIP out of the installer, unpacks the VMware disk under blackberry/ and deletes the installer and the intermediate ZIP. ePhone sets it up on the x86 core with the PC machine, SeaBIOS, an IDE disk, USB input and an e1000 network card (2 cores, 1–2 GB RAM). The sparse disk starts at about 1.9 GB and can grow to its 8 GB virtual size. The vendor's terms apply."
+            detail: "BlackBerry 10 设备模拟器用于 Linux, BB10 10.3.1 构建 2576 (2015), 1.1GB, MD5 656be03a81498b498aeb759cc95e05d6. 黑莓卡片预设检查MD5,将模拟器ZIP从安装器中拉出,在黑莓/下拆卸VMware磁盘,并删除安装器和中间ZIP. ePhone用PC机,SeaBIOS,一台IDE磁盘,USB输入和一台e1000网络卡(2个核心,1–2个GBRAM)在x86核心上设置. 稀疏的磁盘开始于约1.9GB,并可以发展到其8GB虚拟尺寸. 供应商的条件适用。"
         )
     ]
 }

@@ -34,7 +34,7 @@ struct RootTabView: View {
                 }
             SettingsView(store: store)
                 .tabItem {
-                    Label("Settings", systemImage: "gear")
+                    Label("设置", systemImage: "gear")
                 }
         }
     }

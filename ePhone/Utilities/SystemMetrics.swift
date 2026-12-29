@@ -30,10 +30,10 @@ enum SystemMetrics {
     /// 3584 -> "3.5 GB", 1280 -> "1.25 GB", 768 -> "768 MB".
     static func ramText(_ mb: Int) -> String {
         if mb >= 1024 {
-            if mb % 1024 == 0 { return "\(mb / 1024) GB" }
+            if mb % 1024 == 0 { return "\(mb / 1024)GB" }
             let gb = Double(mb) / 1024.0
             let exactOneDecimal = (gb * 10).rounded() == gb * 10
-            return String(format: exactOneDecimal ? "%.1f GB" : "%.2f GB", gb)
+            return String(format: exactOneDecimal ? "%.1fGB" : "%.2fGB", gb)
         }
         return "\(mb) MB"
     }
@@ -42,7 +42,7 @@ enum SystemMetrics {
     static func memoryText(_ megabytes: Int) -> String {
         if megabytes >= 1024 {
             let gigabytes = Double(megabytes) / 1024.0
-            return String(format: "%.1f GB", gigabytes)
+            return String(format: "%.1fGB", gigabytes)
         }
         return "\(megabytes) MB"
     }

@@ -23,23 +23,23 @@ enum ArchiveError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .unreadableArchive(let detail):
-            return "Cannot read the archive: \(detail)"
+            return "无法读取归档:\(detail)"
         case .unsupportedArchive(let detail):
-            return "Unsupported archive: \(detail)"
+            return "不支持的归档:\(detail)"
         case .corruptArchive(let detail):
-            return "The archive is damaged: \(detail)"
+            return "存档已损坏:\(detail)"
         case .unsafePath(let path):
-            return "The archive contains an unsafe path: \(path)"
+            return "归档包含不安全路径:\(path)"
         case .encryptionUnsupported:
-            return "Encrypted archives are not supported. Use an unencrypted firmware file."
+            return "不支持加密档案。 使用未加密的固件文件。"
         case .noSpaceNeeded(let required, let free):
-            return "Not enough free space. Need \(ByteCountFormatter.string(fromByteCount: required, countStyle: .file)), have \(ByteCountFormatter.string(fromByteCount: free, countStyle: .file))."
+            return "没有足够的空闲空间。 需要\(ByteCountFormatter.string(fromByteCount: required, countStyle: .file)),拥有\(ByteCountFormatter.string(fromByteCount: free, countStyle: .file))."
         case .noSpace(let detail):
             return detail
         case .decompressionFailed(let detail):
-            return "Decompression failed: \(detail)"
+            return "解压失败:\(detail)"
         case .cancelled:
-            return "Setup was cancelled."
+            return "配置已取消。"
         }
     }
 }
@@ -142,7 +142,7 @@ struct ArchiveExtractor {
             try? FileManager.default.removeItem(at: destination)
         }
         guard FileManager.default.createFile(atPath: destination.path, contents: nil, attributes: nil) else {
-            throw ArchiveError.noSpace("The image file could not be written. Free some space and try again.")
+            throw ArchiveError.noSpace("无法写入图像文件。 腾出点空间再试一次")
         }
         let input: FileHandle
         do {
@@ -235,13 +235,13 @@ struct ArchiveExtractor {
 
         let fileSize = ArchiveExtractor.fileSize(archive)
         guard fileSize >= 22 else {
-            throw ArchiveError.corruptArchive("The ZIP file is too small.")
+            throw ArchiveError.corruptArchive("ZIP文件太小了.")
         }
 
         let tailLength = Int(min(fileSize, 22 + 65_535))
         let tail = try read(handle: handle, offset: fileSize - Int64(tailLength), length: tailLength)
         guard let eocdIndex = findEndOfCentralDirectory(in: tail) else {
-            throw ArchiveError.corruptArchive("The ZIP end record is missing.")
+            throw ArchiveError.corruptArchive("ZIP结束记录缺失.")
         }
 
         var entryCount = UInt64(readUInt16(tail, eocdIndex + 10))
@@ -257,15 +257,15 @@ struct ArchiveExtractor {
         let usesZip64 = sentinelSize || (entryCount == 0xFFFF && hasZip64Locator)
         if usesZip64 {
             guard hasZip64Locator else {
-                throw ArchiveError.corruptArchive("The ZIP64 locator is missing.")
+                throw ArchiveError.corruptArchive("ZIP64定位器不见了.")
             }
             let zip64Offset = readUInt64(tail, eocdIndex - 20 + 8)
             guard zip64Offset <= UInt64(Int64.max) else {
-                throw ArchiveError.corruptArchive("The ZIP64 end record offset is not valid.")
+                throw ArchiveError.corruptArchive("ZIP64端记录偏移无效.")
             }
             let record = try read(handle: handle, offset: Int64(zip64Offset), length: 56)
             guard record.count >= 56, readUInt32(record, 0) == 0x06064B50 else {
-                throw ArchiveError.corruptArchive("The ZIP64 end record is damaged.")
+                throw ArchiveError.corruptArchive("ZIP64端记录受损.")
             }
             entryCount = readUInt64(record, 32)
             centralDirectorySize = readUInt64(record, 40)
@@ -282,12 +282,12 @@ struct ArchiveExtractor {
         }
 
         guard centralDirectorySize > 0, centralDirectorySize < 512 * 1024 * 1024 else {
-            throw ArchiveError.corruptArchive("The central directory size is not valid.")
+            throw ArchiveError.corruptArchive("中心目录大小无效。")
         }
 
         let (patchedOffset, offsetOverflow) = centralDirectoryOffset.addingReportingOverflow(zipPrefix)
         guard !offsetOverflow, patchedOffset <= UInt64(Int64.max) else {
-            throw ArchiveError.corruptArchive("The central directory offset is not valid.")
+            throw ArchiveError.corruptArchive("中央目录偏移无效。")
         }
         centralDirectoryOffset = patchedOffset
         let centralDirectory = try read(handle: handle,
@@ -300,7 +300,7 @@ struct ArchiveExtractor {
         while index < entryCount && cursor + 46 <= centralDirectory.count {
             if isCancelled?() == true { throw ArchiveError.cancelled }
             guard readUInt32(centralDirectory, cursor) == 0x02014B50 else {
-                throw ArchiveError.corruptArchive("The central directory entry \(index) is damaged.")
+                throw ArchiveError.corruptArchive("中心目录条目\(index)损坏.")
             }
 
             let flags = readUInt16(centralDirectory, cursor + 8)
@@ -317,7 +317,7 @@ struct ArchiveExtractor {
             let extraStart = nameStart + nameLength
             let entryEnd = extraStart + extraLength + commentLength
             guard extraStart <= centralDirectory.count, entryEnd <= centralDirectory.count else {
-                throw ArchiveError.corruptArchive("The central directory entry \(index) is truncated.")
+                throw ArchiveError.corruptArchive("中心目录条目\(index)为截图.")
             }
 
             let nameData = centralDirectory.subdata(in: nameStart..<extraStart)
@@ -355,7 +355,7 @@ struct ArchiveExtractor {
             let isDirectory = name.hasSuffix("/") || name.hasSuffix("\\")
             let (entryOffset, offsetOverflow) = localOffset.addingReportingOverflow(zipPrefix)
             guard !offsetOverflow else {
-                throw ArchiveError.corruptArchive("The archive entry offset is out of range.")
+                throw ArchiveError.corruptArchive("存档条目偏移范围外.")
             }
             entries.append(ZipEntry(name: name,
                                     method: method,
@@ -370,7 +370,7 @@ struct ArchiveExtractor {
         }
 
         guard !entries.isEmpty else {
-            throw ArchiveError.corruptArchive("The archive has no entries.")
+            throw ArchiveError.corruptArchive("存档没有条目。")
         }
 
         let totalBytes = entries.reduce(UInt64(0)) { total, entry in
@@ -409,13 +409,13 @@ struct ArchiveExtractor {
             }
 
             guard entry.localHeaderOffset <= UInt64(Int64.max) else {
-                throw ArchiveError.corruptArchive("The local header for \(entry.name) is out of range.")
+                throw ArchiveError.corruptArchive("\(entry.name)的本地信头超出范围.")
             }
             let header = try read(handle: handle,
                                   offset: Int64(entry.localHeaderOffset),
                                   length: 30)
             guard header.count == 30, readUInt32(header, 0) == 0x04034B50 else {
-                throw ArchiveError.corruptArchive("The local header for \(entry.name) is damaged.")
+                throw ArchiveError.corruptArchive("\(entry.name)的本地头被损坏.")
             }
             let localNameLength = Int(readUInt16(header, 26))
             let localExtraLength = Int(readUInt16(header, 28))
@@ -423,13 +423,13 @@ struct ArchiveExtractor {
                 .addingReportingOverflow(30 + UInt64(localNameLength) + UInt64(localExtraLength))
             guard !dataOverflow, dataOffset <= UInt64(Int64.max),
                   entry.compressedSize <= UInt64(Int64.max) else {
-                throw ArchiveError.corruptArchive("The data for \(entry.name) is out of range.")
+                throw ArchiveError.corruptArchive("\(entry.name)的数据超出范围.")
             }
 
             switch entry.method {
             case 0:
                 guard entry.compressedSize == entry.uncompressedSize else {
-                    throw ArchiveError.corruptArchive("The stored entry \(entry.name) has a bad size.")
+                    throw ArchiveError.corruptArchive("存储的条目\(entry.name)尺寸不佳.")
                 }
                 do {
                     try copyRange(from: handle,
@@ -450,7 +450,7 @@ struct ArchiveExtractor {
                                  expectedCRC32: entry.crc32,
                                  isCancelled: isCancelled)
             default:
-                throw ArchiveError.unsupportedArchive("ZIP compression method \(entry.method) is not supported.")
+                throw ArchiveError.unsupportedArchive("不支持ZIP压缩方法\(entry.method).")
             }
 
             extracted.append(destination)
@@ -476,19 +476,19 @@ struct ArchiveExtractor {
         defer { try? handle.close() }
         let fileSize = ArchiveExtractor.fileSize(archive)
         guard fileSize >= 22 else {
-            throw ArchiveError.corruptArchive("The ZIP file is too small.")
+            throw ArchiveError.corruptArchive("ZIP文件太小了.")
         }
         let tailLength = Int(min(fileSize, 22 + 65_535))
         let tail = try read(handle: handle, offset: fileSize - Int64(tailLength), length: tailLength)
         guard let eocdIndex = findEndOfCentralDirectory(in: tail) else {
-            throw ArchiveError.corruptArchive("The ZIP end record is missing.")
+            throw ArchiveError.corruptArchive("ZIP结束记录缺失.")
         }
         let entryCount = UInt64(readUInt16(tail, eocdIndex + 10))
         let centralDirectorySize = UInt64(readUInt32(tail, eocdIndex + 12))
         var centralDirectoryOffset = UInt64(readUInt32(tail, eocdIndex + 16))
         guard entryCount != 0xFFFF, entryCount > 0, centralDirectorySize > 0,
               centralDirectorySize < 512 * 1024 * 1024, centralDirectoryOffset != 0xFFFFFFFF else {
-            throw ArchiveError.unsupportedArchive("ZIP64 archives cannot be used for this entry.")
+            throw ArchiveError.unsupportedArchive("ZIP64档案不能用于本条目.")
         }
         let eocdAbsolute = UInt64(fileSize) - UInt64(tailLength) + UInt64(eocdIndex)
         var zipPrefix: UInt64 = 0
@@ -498,7 +498,7 @@ struct ArchiveExtractor {
         }
         let (patchedOffset, offsetOverflow) = centralDirectoryOffset.addingReportingOverflow(zipPrefix)
         guard !offsetOverflow, patchedOffset <= UInt64(Int64.max) else {
-            throw ArchiveError.corruptArchive("The central directory offset is not valid.")
+            throw ArchiveError.corruptArchive("中央目录偏移无效。")
         }
         centralDirectoryOffset = patchedOffset
         let centralDirectory = try read(handle: handle,
@@ -510,7 +510,7 @@ struct ArchiveExtractor {
         while index < entryCount && cursor + 46 <= centralDirectory.count {
             if isCancelled?() == true { throw ArchiveError.cancelled }
             guard readUInt32(centralDirectory, cursor) == 0x02014B50 else {
-                throw ArchiveError.corruptArchive("The central directory entry \(index) is damaged.")
+                throw ArchiveError.corruptArchive("中心目录条目\(index)损坏.")
             }
             let method = readUInt16(centralDirectory, cursor + 10)
             let crc32 = readUInt32(centralDirectory, cursor + 16)
@@ -524,7 +524,7 @@ struct ArchiveExtractor {
             let extraStart = nameStart + nameLength
             let entryEnd = extraStart + extraLength + commentLength
             guard extraStart <= centralDirectory.count, entryEnd <= centralDirectory.count else {
-                throw ArchiveError.corruptArchive("The central directory entry \(index) is truncated.")
+                throw ArchiveError.corruptArchive("中心目录条目\(index)为截图.")
             }
             let nameData = centralDirectory.subdata(in: nameStart..<extraStart)
             let name = String(data: nameData, encoding: .utf8)
@@ -533,11 +533,11 @@ struct ArchiveExtractor {
                 progress(0.05)
                 let (headerOffset, headerOverflow) = localOffset.addingReportingOverflow(zipPrefix)
                 guard !headerOverflow, headerOffset <= UInt64(Int64.max) else {
-                    throw ArchiveError.corruptArchive("The local header for \(name) is out of range.")
+                    throw ArchiveError.corruptArchive("\(name)的本地信头超出范围.")
                 }
                 let header = try read(handle: handle, offset: Int64(headerOffset), length: 30)
                 guard header.count == 30, readUInt32(header, 0) == 0x04034B50 else {
-                    throw ArchiveError.corruptArchive("The local header for \(name) is damaged.")
+                    throw ArchiveError.corruptArchive("\(name)的本地头被损坏.")
                 }
                 let localNameLength = Int(readUInt16(header, 26))
                 let localExtraLength = Int(readUInt16(header, 28))
@@ -545,7 +545,7 @@ struct ArchiveExtractor {
                     .addingReportingOverflow(30 + UInt64(localNameLength) + UInt64(localExtraLength))
                 guard !dataOverflow, dataOffset <= UInt64(Int64.max),
                       compressedSize <= UInt64(Int64.max) else {
-                    throw ArchiveError.corruptArchive("The data for \(name) is out of range.")
+                    throw ArchiveError.corruptArchive("\(name)的数据超出范围.")
                 }
                 try AppPaths.ensureDirectory(destination.deletingLastPathComponent())
                 if FileManager.default.fileExists(atPath: destination.path) {
@@ -554,7 +554,7 @@ struct ArchiveExtractor {
                 switch method {
                 case 0:
                     guard compressedSize == uncompressedSize else {
-                        throw ArchiveError.corruptArchive("The stored entry \(name) has a bad size.")
+                        throw ArchiveError.corruptArchive("存储的条目\(name)尺寸不佳.")
                     }
                     do {
                         try copyRange(from: handle,
@@ -575,7 +575,7 @@ struct ArchiveExtractor {
                                      expectedCRC32: crc32,
                                      isCancelled: isCancelled)
                 default:
-                    throw ArchiveError.unsupportedArchive("ZIP compression method \(method) is not supported.")
+                    throw ArchiveError.unsupportedArchive("不支持ZIP压缩方法\(method).")
                 }
                 progress(1.0)
                 return destination
@@ -583,7 +583,7 @@ struct ArchiveExtractor {
             cursor = entryEnd
             index += 1
         }
-        throw ArchiveError.corruptArchive("The archive does not contain \(suffix).")
+        throw ArchiveError.corruptArchive("档案中并不包含\(suffix).")
     }
 
     private static func inflateEntry(sourcePath: String,
@@ -614,17 +614,17 @@ struct ArchiveExtractor {
                 throw ArchiveError.cancelled
             }
             let message = String(cString: errorBuffer)
-            throw mapDecoderError(message.isEmpty ? "The DEFLATE stream is damaged." : message)
+            throw mapDecoderError(message.isEmpty ? "DEFLATE溪流受损." : message)
         }
     }
 
     /// Maps a message from the C decoders. A full disk gets a clear free-space
     /// error instead of a decompression error.
     private static func mapDecoderError(_ message: String) -> ArchiveError {
-        if message.hasPrefix("Not enough free space") {
+        if message.hasPrefix("空闲空间不够") {
             return .noSpace(message)
         }
-        if message.hasPrefix("The ZIP entry checksum is wrong") {
+        if message.hasPrefix("ZIP 条目校验值错误") {
             return .corruptArchive(message)
         }
         return .decompressionFailed(message)
@@ -639,7 +639,7 @@ struct ArchiveExtractor {
         let outOfSpace = (nsError.domain == NSCocoaErrorDomain && nsError.code == NSFileWriteOutOfSpaceError)
             || (nsError.domain == NSPOSIXErrorDomain && nsError.code == Int(ENOSPC))
         if outOfSpace {
-            return .noSpace("Not enough free space to unpack the image. Free some space and try again.")
+            return .noSpace("没有足够的空闲空间解开图像。 腾出点空间再试一次")
         }
         return .unreadableArchive(error.localizedDescription)
     }
@@ -656,7 +656,7 @@ struct ArchiveExtractor {
                                   expectedCRC32: UInt32,
                                   isCancelled: (() -> Bool)? = nil) throws {
         guard offset >= 0, length >= 0 else {
-            throw ArchiveError.corruptArchive("The archive entry has a bad size or offset.")
+            throw ArchiveError.corruptArchive("存档条目大小差或偏移.")
         }
         FileManager.default.createFile(atPath: destination.path, contents: nil, attributes: nil)
         do {
@@ -671,7 +671,7 @@ struct ArchiveExtractor {
                 if isCancelled?() == true { throw ArchiveError.cancelled }
                 let wanted = Int(min(Int64(chunkSize), remaining))
                 guard let chunk = try handle.read(upToCount: wanted), !chunk.isEmpty else {
-                    throw ArchiveError.corruptArchive("The archive ended early.")
+                    throw ArchiveError.corruptArchive("存档提前结束.")
                 }
                 try output.write(contentsOf: chunk)
                 chunk.withUnsafeBytes { raw in
@@ -680,7 +680,7 @@ struct ArchiveExtractor {
                 remaining -= Int64(chunk.count)
             }
             guard crc == expectedCRC32 else {
-                throw ArchiveError.corruptArchive("The ZIP entry checksum is wrong.")
+                throw ArchiveError.corruptArchive("ZIP条目校验值错了.")
             }
         } catch {
             try? FileManager.default.removeItem(at: destination)
@@ -724,7 +724,7 @@ struct ArchiveExtractor {
         guard let uncompressed = xzUncompressedSize(of: archive),
               uncompressed > maxXZUncompressedBytes else { return }
         let megabytes = uncompressed / 1_000_000
-        throw ArchiveError.unsupportedArchive("This XZ archive unpacks to about \(megabytes) MB, which is too large to unpack in memory. Unpack the file on a computer and import the image.")
+        throw ArchiveError.unsupportedArchive("这个XZ存档解包到大约\(megabytes)MB,这个解包太大,无法在内存中解包. 打开计算机上的文件并导入图像。")
     }
 
     /// Reads the uncompressed size from the XZ stream index (footer, then
@@ -812,7 +812,7 @@ struct ArchiveExtractor {
         if isCancelled?() == true { throw ArchiveError.cancelled }
         let compressedSize = ArchiveExtractor.fileSize(archive)
         guard compressedSize > 0, compressedSize < maxXZCompressedBytes else {
-            throw ArchiveError.unsupportedArchive("XZ archives larger than 512 MB are not supported in memory. Unpack the file on a computer and import the image.")
+            throw ArchiveError.unsupportedArchive("大于512MB的XZ档案在内存中不支持. 打开计算机上的文件并导入图像。")
         }
         try rejectIfXZBomb(archive: archive)
 
@@ -869,7 +869,7 @@ struct ArchiveExtractor {
                 throw ArchiveError.cancelled
             }
             let message = String(cString: errorBuffer)
-            throw mapDecoderError(message.isEmpty ? "The tar.gz archive could not be unpacked." : message)
+            throw mapDecoderError(message.isEmpty ? "tar.gz存档无法解开。" : message)
         }
         if isCancelled?() == true { throw ArchiveError.cancelled }
         progress(1.0)
@@ -905,7 +905,7 @@ struct ArchiveExtractor {
                 throw ArchiveError.cancelled
             }
             let message = String(cString: errorBuffer)
-            throw mapDecoderError(message.isEmpty ? "The gzip file is damaged." : message)
+            throw mapDecoderError(message.isEmpty ? "gzip 文件损坏。" : message)
         }
         if isCancelled?() == true { throw ArchiveError.cancelled }
         let result = nameUnpackedImage(destination)
@@ -926,7 +926,7 @@ struct ArchiveExtractor {
         if isCancelled?() == true { throw ArchiveError.cancelled }
         let compressedSize = ArchiveExtractor.fileSize(archive)
         guard compressedSize > 0, compressedSize < maxXZCompressedBytes else {
-            throw ArchiveError.unsupportedArchive("tar.xz archives larger than 512 MB are not supported in memory. Unpack the file on a computer and import the files.")
+            throw ArchiveError.unsupportedArchive("大于512MB的tar.xz档案在内存中没有支持. 将文件解包到计算机上并导入文件。")
         }
         try rejectIfXZBomb(archive: archive)
         progress(0.1)
@@ -1005,11 +1005,11 @@ struct ArchiveExtractor {
     private static func read(handle: FileHandle, offset: Int64, length: Int) throws -> Data {
         guard length > 0 else { return Data() }
         guard offset >= 0 else {
-            throw ArchiveError.corruptArchive("The archive has a bad offset.")
+            throw ArchiveError.corruptArchive("档案有差错")
         }
         try handle.seek(toOffset: UInt64(offset))
         guard let data = try handle.read(upToCount: length), data.count == length else {
-            throw ArchiveError.corruptArchive("The file ended at offset \(offset).")
+            throw ArchiveError.corruptArchive("文件以左侧\(offset)结束.")
         }
         return data
     }

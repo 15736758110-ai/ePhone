@@ -43,53 +43,53 @@ struct QEMUCoreReport: Equatable {
 
     var statusTitle: String {
         if !brand.hasShippedCore {
-            return "Core not in this build"
+            return "核心不在这栋楼里"
         }
         if loadedMatchesBrand {
-            return "Core loaded"
+            return "核心已装入"
         }
         if bridgeReportsCore {
-            return "Core loaded for another mode"
+            return "为其它模式装入核心"
         }
         if foundInBundle {
-            return "Core installed"
+            return "核心已安装"
         }
         if isFileFound {
-            return "Core file found"
+            return "已找到核心文件"
         }
-        return "Core not found"
+        return "找不到核心"
     }
 
     var statusDetail: String {
         if !brand.hasShippedCore {
-            return brand.coreUnavailableReason ?? "This build has no core for \(brand.displayName)."
+            return brand.coreUnavailableReason ?? "此构建没有\(brand.displayName)的核心."
         }
         if loadedMatchesBrand {
             return loadedCorePath.isEmpty ? (foundPath ?? "") : loadedCorePath
         }
         if bridgeReportsCore {
-            return "A core is loaded for another phone or mode. The next Boot loads the right core."
+            return "一个核心被加载到另一个手机或模式. 接下来的启动加载右核."
         }
         if foundInBundle {
-            return "The app loads this core on Boot. The test is only a check."
+            return "应用程序在Boot上加载了这个核心. 测试只是一个检查。"
         }
         if isFileFound {
-            return "A core file exists on this device. The app loads it on Boot."
+            return "此设备上存在一个核心文件。 应用装在Boot上."
         }
-        return "This app bundle has no QEMU engine. Boot cannot start until a core is added."
+        return "这个应用程序捆绑没有QEMU引擎. 在添加核心之前不能启动 Boot。"
     }
 
     var jitLabel: String {
         if !brand.hasShippedCore {
-            return "not shipped"
+            return "未内置"
         }
         if loadedMatchesBrand {
-            return ephone_qemu_interpreter_core() == 1 ? "interpreter build" : "JIT build"
+            return ephone_qemu_interpreter_core() == 1 ? "解释器构建" : "JIT 构建"
         }
         if let foundFileName = foundFileName {
-            return foundFileName.contains("-jit") ? "JIT build" : "interpreter build"
+            return foundFileName.contains("-jit") ? "JIT 构建" : "解释器构建"
         }
-        return "not loaded"
+        return "未加载"
     }
 }
 
@@ -100,9 +100,9 @@ enum QEMUCoreError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .notACore(let name, let expected):
-            return "\(name) is not a QEMU core for this phone. Choose \(expected)."
+            return "\(name)不是此手机的QEMU核心. 选择\(expected)."
         case .copyFailed(let detail):
-            return "The core file could not be copied: \(detail)"
+            return "无法复制核心文件:\(detail)"
         }
     }
 }
@@ -303,7 +303,7 @@ enum QEMUCoreSupport {
         let plainName = "lib\(base).dylib"
         guard name.hasSuffix(".dylib"), name.hasPrefix("libqemu-system-"),
               [jitName, interpName, plainName].contains(name) else {
-            throw QEMUCoreError.notACore(name, "\(jitName), \(interpName) or \(plainName)")
+            throw QEMUCoreError.notACore(name, "\(jitName),\(interpName)或\(plainName).")
         }
 
         let didAccess = source.startAccessingSecurityScopedResource()
@@ -386,7 +386,7 @@ enum QEMUCoreSupport {
         }
         guard ephone_qemu_has_framebuffer() == 1 else {
             ephone_qemu_unload_core()
-            return (false, "Core loaded, but it has no frame copy hook (ephone_qemu_copy_frame). ePhone cannot show its screen safely. The core was unloaded. \(message)")
+            return (false, "核心已加载，但缺少画面复制接口（ephone_qemu_copy_frame）。ePhone 无法安全显示其屏幕，因此已卸载该核心。\(message)")
         }
         return (true, message)
     }

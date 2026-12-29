@@ -19,7 +19,7 @@ struct SigningInfo: Equatable {
         var label: String {
             switch self {
             case .present: return "Present"
-            case .missing: return "Missing"
+            case .missing: return "缺失"
             case .unknown: return "Unknown"
             }
         }
@@ -46,36 +46,36 @@ struct SigningInfo: Equatable {
         switch getTaskAllow {
         case .present:
             if isExpired {
-                return "The profile has expired. Reinstall ePhone to get a fresh development profile."
+                return "描述文件已过期。 Reinstall ePhone获得新的开发概况."
             }
-            return "The app is signed for development. StikDebug can attach and turn JIT on."
+            return "该应用签名开发. StikDebug可以附加并打开JIT."
         case .missing:
-            return "This signature does not allow a debugger. Install ePhone with AltStore, SideStore or Sideloadly using a development certificate. Distribution certificates never include get-task-allow."
+            return "此签名不允许调试器。 使用开发证书使用 AltStore, SideStore 或 Sideloadly 安装 ePhone。 分发证书中绝不包括任务记录。"
         case .unknown:
-            return "ePhone found no readable provisioning profile. Install the app with AltStore, SideStore or Sideloadly using a development certificate, then tap Check again."
+            return "ePhone 找不到可读的供给配置。 使用开发证书使用 AltStore、 SideStore 或 Sideloadly 安装该应用程序, 然后再次点击检查。"
         }
     }
 
     var profileSummary: String {
         guard hasProvisioningProfile else {
-            return "No embedded provisioning profile"
+            return "无嵌入式描述文件"
         }
         var parts: [String] = []
         if let name = profileName, !name.isEmpty {
             parts.append(name)
         }
         if let team = teamIdentifier, !team.isEmpty {
-            parts.append("Team \(team)")
+            parts.append("\(team)团队")
         }
         if let date = expirationDate {
             let formatter = DateFormatter()
             formatter.dateStyle = .medium
             formatter.timeStyle = .none
             parts.append(isExpired
-                         ? "Expired \(formatter.string(from: date))"
-                         : "Expires \(formatter.string(from: date))")
+                         ? "过期的\(formatter.string(from: date))"
+                         : "过期的\(formatter.string(from: date))")
         }
-        return parts.isEmpty ? "Profile present" : parts.joined(separator: " · ")
+        return parts.isEmpty ? "简介" : parts.joined(separator: " · ")
     }
 
     /// Reads `embedded.mobileprovision` from the app bundle.

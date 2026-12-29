@@ -38,8 +38,8 @@ enum HardwareButton: String, CaseIterable {
         case .back: return "Back"
         case .search: return "Search"
         case .power: return "Power"
-        case .volumeUp: return "Volume Up"
-        case .volumeDown: return "Volume Down"
+        case .volumeUp: return "调高音量"
+        case .volumeDown: return "调低音量"
         }
     }
 }
@@ -200,7 +200,7 @@ final class QEMUEngineManager: ObservableObject {
             self.ramUsageMB = SystemMetrics.residentMemoryMB()
             self.checkCoreLiveness()
         }
-        appendLog("JIT probe: \(jitStatus.summary)")
+        appendLog("JIT探测器:\(jitStatus.summary)")
     }
 
     deinit {
@@ -226,9 +226,9 @@ final class QEMUEngineManager: ObservableObject {
         guard token == bootRequestToken, !state.isActive else { return }
         if ephone_qemu_is_running() == 1 {
             guard waitAttempts < 40 else {
-                let reason = "The previous QEMU machine is still running. Wait for it to stop, or close ePhone completely from the app switcher and open it again."
+                let reason = "之前的QEMU机仍在运行. 等待它停下来,或者完全关闭ePhone 从应用程序切换器再打开它."
                 state = .failed(reason)
-                appendLog("Boot blocked: a QEMU machine is still running.")
+                appendLog("Boot屏蔽:一台QEMU机仍在运行.")
                 return
             }
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) { [weak self] in
@@ -238,9 +238,9 @@ final class QEMUEngineManager: ObservableObject {
         }
         guard instance.brand.hasShippedCore else {
             let reason = instance.brand.coreUnavailableReason
-                ?? "This build has no core for \(instance.brand.displayName)."
+                ?? "此构建没有\(instance.brand.displayName)的核心."
             state = .failed(reason)
-            appendLog("Boot blocked: \(reason)")
+            appendLog("启动被屏蔽:\(reason)")
             return
         }
 
@@ -249,7 +249,7 @@ final class QEMUEngineManager: ObservableObject {
         ephone_qemu_reset_jit_probe()
         jitStatus = JITDetector.current()
         coreReport = QEMUCoreSupport.report(for: instance.brand, architecture: guestArchitecture)
-        appendLog("Preparing \(instance.brand.displayName) · \(manifest.machine)")
+        appendLog("准备\(instance.brand.displayName)→\(manifest.machine)")
 
         controlQueue.async { [weak self] in
             self?.prepareAndStart(generation: generation)
@@ -281,23 +281,23 @@ final class QEMUEngineManager: ObservableObject {
         let isX86Guest = current.usesX86Guest
         let quantum = profile == "quantumos" || instance.brand == .quantumOS
 
-        let primary = try requireFile(current.primaryDisk, label: "Primary disk")
+        let primary = try requireFile(current.primaryDisk, label: "主磁盘")
         let kernel = try requireFile(current.kernel, label: "Kernel")
         _ = try requireFile(current.ramdisk, label: "Initrd")
-        _ = try requireFile(current.userDataDisk, label: "Data disk")
+        _ = try requireFile(current.userDataDisk, label: "数据磁盘")
         let bios: URL?
         if quantum {
             bios = nil
         } else {
-            bios = try requireFile(current.bios, label: "UEFI firmware")
+            bios = try requireFile(current.bios, label: "UEFI 固件")
         }
         if bios != nil {
-            _ = try requireFile(current.firmwareVars, label: "UEFI variables")
+            _ = try requireFile(current.firmwareVars, label: "UEFI 变量")
         }
 
         if isX86Guest {
             guard primary != nil else {
-                throw EngineError.missingDisk(current.primaryDisk ?? "disk image")
+                throw EngineError.missingDisk(current.primaryDisk ?? "磁盘镜像")
             }
             guard x86BIOSDirectory(videoDevice: current.videoDevice) != nil else {
                 throw EngineError.biosMissing
@@ -306,9 +306,9 @@ final class QEMUEngineManager: ObservableObject {
         }
         // A GSI or an extra disk named in the manifest must exist. Skipping a
         // missing disk silently would boot the wrong device layout.
-        _ = try requireFile(current.gsiDisk, label: "System image")
+        _ = try requireFile(current.gsiDisk, label: "系统镜像")
         for disk in current.extraDisks ?? [] {
-            _ = try requireFile(disk.file, label: "Extra disk")
+            _ = try requireFile(disk.file, label: "额外磁盘")
         }
         if kernel == nil && bios == nil {
             throw EngineError.noBootSource
@@ -340,8 +340,8 @@ final class QEMUEngineManager: ObservableObject {
             }
 
             let corePath = String(cString: ephone_qemu_core_path())
-            appendLog("Loaded \(corePath.isEmpty ? binaryName : (corePath as NSString).lastPathComponent)")
-            if coreResult.message != "QEMU core loaded." {
+            appendLog("已装入\(corePath.isEmpty ? binaryName : (corePath as NSString).lastPathComponent)")
+            if coreResult.message != "QEMU核装入." {
                 appendLog(coreResult.message)
             }
 
@@ -353,7 +353,7 @@ final class QEMUEngineManager: ObservableObject {
             if currentManifest.usesX86Guest, x86BIOSDirectory(videoDevice: currentManifest.videoDevice) == nil {
                 throw EngineError.biosMissing
             }
-            appendLog("QEMU \(arguments.joined(separator: " "))")
+            appendLog("QEMU\(arguments.joined(separator: " "))")
             // Check again right before the core starts, so a stop request
             // during preparation never starts a machine it must then kill.
             guard isCurrentBoot(generation) else { return }
@@ -362,7 +362,7 @@ final class QEMUEngineManager: ObservableObject {
             guard result == 0 else {
                 throw EngineError.startFailed(result, String(cString: ephone_qemu_last_error()))
             }
-            appendLog("QEMU core started.")
+            appendLog("QEMU核心启动.")
 
             DispatchQueue.main.async { [weak self] in
                 guard let self = self else { return }
@@ -378,7 +378,7 @@ final class QEMUEngineManager: ObservableObject {
             }
         } catch {
             let message = error.localizedDescription
-            appendLog("Boot failed: \(message)")
+            appendLog("Boot 失败:\(message)")
             DispatchQueue.main.async { [weak self] in
                 guard let self = self, self.currentGeneration == generation else { return }
                 self.state = .failed(message)
@@ -398,7 +398,7 @@ final class QEMUEngineManager: ObservableObject {
             if ephone_qemu_is_running() == 1 {
                 if self.state == .booting {
                     self.state = .running
-                    self.appendLog("Guest is running.")
+                    self.appendLog("客户机正在运行")
                 }
             } else if self.state == .stopping {
                 self.fps = 0
@@ -408,11 +408,11 @@ final class QEMUEngineManager: ObservableObject {
                 if ephone_qemu_last_exit_clean() == 1 {
                     self.fps = 0
                     self.state = .stopped
-                    self.appendLog("Guest powered off.")
+                    self.appendLog("客机关机了")
                 } else {
                     let message = String(cString: ephone_qemu_last_error())
-                    self.state = .failed(message.isEmpty ? "The QEMU core stopped during boot." : message)
-                    self.appendLog("QEMU stopped: \(message)")
+                    self.state = .failed(message.isEmpty ? "QEMU核在启动时停止." : message)
+                    self.appendLog("QEMU停运:\(message)")
                 }
             }
         }
@@ -438,7 +438,7 @@ final class QEMUEngineManager: ObservableObject {
             return
         }
         state = .stopping
-        appendLog("Powering off...")
+        appendLog("正在关机…")
 
         controlQueue.async { [weak self] in
             ephone_qemu_stop()
@@ -448,13 +448,13 @@ final class QEMUEngineManager: ObservableObject {
                 if stillRunning {
                     // A slow qemu_init() can outlast the 3 second stop wait.
                     // Keep Stopping and let the core finish its pending quit.
-                    self.appendLog("QEMU is finishing start-up; waiting for it to stop.")
+                    self.appendLog("QEMU正在完成启动;等待它停止.")
                     DispatchQueue.main.asyncAfter(deadline: .now() + 8) { [weak self] in
                         guard let self = self, self.state == .stopping else { return }
                         self.fps = 0
                         if ephone_qemu_is_running() == 1 {
-                            self.state = .failed("The QEMU core did not stop. Close ePhone completely from the app switcher and open it again.")
-                            self.appendLog("QEMU did not stop within 11 seconds.")
+                            self.state = .failed("QEMU核心没有停止. 从应用程序切换器完全关闭ePhone,然后再次打开.")
+                            self.appendLog("QEMU没有在11秒内停止.")
                         } else {
                             self.state = .stopped
                         }
@@ -484,11 +484,11 @@ final class QEMUEngineManager: ObservableObject {
         fps = 0
         if ephone_qemu_last_exit_clean() == 1 {
             state = .stopped
-            appendLog("Guest powered off.")
+            appendLog("客机关机了")
         } else {
             let message = String(cString: ephone_qemu_last_error())
-            state = .failed(message.isEmpty ? "The QEMU core stopped." : message)
-            appendLog("QEMU stopped: \(message)")
+            state = .failed(message.isEmpty ? "QEMU核停止." : message)
+            appendLog("QEMU停运:\(message)")
         }
     }
 
@@ -937,7 +937,7 @@ final class QEMUEngineManager: ObservableObject {
             displaySize = newSize
             if lastLoggedFrameSize != newSize {
                 lastLoggedFrameSize = newSize
-                appendLog("Guest display: \(displayWidth)×\(displayHeight)")
+                appendLog("客户机显示:\(displayWidth)×\(displayHeight)")
             }
         }
 
@@ -957,7 +957,7 @@ final class QEMUEngineManager: ObservableObject {
         ephone_qemu_reset_jit_probe()
         jitStatus = JITDetector.current()
         coreReport = QEMUCoreSupport.report(for: instance.brand, architecture: guestArchitecture)
-        appendLog("JIT probe: \(jitStatus.summary)")
+        appendLog("JIT探测器:\(jitStatus.summary)")
     }
 
     /// Re-reads the core search result after a core is imported or installed.
@@ -1026,21 +1026,21 @@ private enum EngineError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .missingDisk(let name):
-            return "The disk image \(name) is missing. Re-create the ePhone or import a firmware file."
+            return "磁盘镜像\(name)丢失. 重建ePhone或导入固件文件."
         case .missingFile(let label, let name):
-            return "The \(label.lowercased()) \(name) is missing from this phone. Re-create the ePhone to install it again."
+            return "\(label.lowercased())\(name)在这款手机上不见了. 重新创建ePhone再次安装."
         case .notAFile(let label, let name):
-            return "The \(label.lowercased()) \(name) is a folder, not a file. QEMU needs a disk image or boot file here."
+            return "\(label.lowercased())\(name)是一个文件夹,不是文件.QEMU在这里需要磁盘映像或启动文件."
         case .noBootSource:
-            return "This phone has no boot files that QEMU can start. It needs a kernel or UEFI firmware. A raw GSI disk alone cannot boot."
+            return "这款手机没有QEMU可以启动的启动文件. 它需要一个内核或UEFI固件. 一个原始的GSI磁盘不能单独启动。"
         case .plainFilesOnly:
-            return "This phone holds plain files and has no QEMU boot disk, so there is nothing to start. You can open its files in the Files app."
+            return "这款手机持有普通文件,没有QEMU启动盘,所以没有开始. 您可以在文件应用程序中打开文件。"
         case .coreMissing(let detail):
-            return detail.isEmpty ? "The QEMU core did not load." : detail
+            return detail.isEmpty ? "QEMU核心没有加载." : detail
         case .biosMissing:
-            return "The x86 BIOS files are missing from this app bundle. Reinstall the full IPA with the QEMU cores and the pcbios folder."
+            return "x86BIOS文件在此应用程序包中缺失. 将完整的IPA与QEMU核心和pcbios文件夹一起安装."
         case .startFailed(let code, let detail):
-            return "QEMU did not start (code \(code)). \(detail)"
+            return "QEMU没有启动(代码为\(code).).\(detail)."
         }
     }
 }

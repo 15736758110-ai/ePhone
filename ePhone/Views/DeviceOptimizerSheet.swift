@@ -29,25 +29,25 @@ struct DeviceOptimizerSheet: View {
     }
 
     private let recommendations: [Recommendation] = [
-        Recommendation(id: "quantumos", name: "Xubit · QuantumOS", detail: "Own kernel",
+        Recommendation(id: "quantumos", name: "Xubit · QuantumOS", detail: "自带内核",
                        brand: .quantumOS, presetID: FirmwareCatalog.quantumOS.id, guestProfile: "quantumos", gsiAttached: false),
-        Recommendation(id: "lineage", name: "Pixel · LineageOS 24", detail: "Android VM",
+        Recommendation(id: "lineage", name: "像素 − 线程 24", detail: "Android 虚拟机",
                        brand: .android, presetID: FirmwareCatalog.androidLineageVM.id, guestProfile: nil, gsiAttached: false),
-        Recommendation(id: "gsi", name: "Vendor GSI", detail: "HyperOS, One UI, OxygenOS",
+        Recommendation(id: "gsi", name: "厂商 GSI", detail: "HyperOS, One UI, OxygenOS 软件",
                        brand: .android, presetID: nil, guestProfile: nil, gsiAttached: true),
-        Recommendation(id: "openharmony", name: "Huawei · OpenHarmony 7.0", detail: "Upstream QEMU image",
+        Recommendation(id: "openharmony", name: "Huawei · OpenHarmony 7.0", detail: "上游 QEMU 镜像",
                        brand: .huawei, presetID: FirmwareCatalog.openHarmonyID, guestProfile: "openharmony", gsiAttached: false),
-        Recommendation(id: "windows-x86", name: "Windows Phone · x86", detail: "Windows 10 Mobile 14393",
+        Recommendation(id: "windows-x86", name: "Windows Phone − x86", detail: "Windows 10 Mobile 14393",
                        brand: .windowsPhone, presetID: FirmwareCatalog.windowsPhoneX86ID, guestProfile: "windows-x86", gsiAttached: false),
-        Recommendation(id: "ubuntu-touch", name: "Linux · Ubuntu Touch", detail: "x86-64 QEMU image",
+        Recommendation(id: "ubuntu-touch", name: "Linux – Ubuntu 触摸器", detail: "x86-64 QEMU 镜像",
                        brand: .linux, presetID: FirmwareCatalog.ubuntuTouchID, guestProfile: "x86-vm", gsiAttached: false),
-        Recommendation(id: "luneos", name: "Palm · LuneOS", detail: "x86-64 emulator disk",
+        Recommendation(id: "luneos", name: "棕榈 · LuneOS", detail: "x86-64 模拟器磁盘",
                        brand: .palm, presetID: FirmwareCatalog.palmLuneOSID, guestProfile: "x86-vm", gsiAttached: false),
-        Recommendation(id: "blackberry10", name: "BlackBerry · 10 Simulator", detail: "x86 VM disk",
+        Recommendation(id: "blackberry10", name: "BlackBerry 10 模拟器", detail: "x86 虚拟机磁盘",
                        brand: .blackberry, presetID: FirmwareCatalog.blackberry10ID, guestProfile: "x86-vm", gsiAttached: false),
-        Recommendation(id: "alcatel", name: "Alcatel · Firefox OS 1.3", detail: "Stock firmware, QEMU ARM",
+        Recommendation(id: "alcatel", name: "阿尔卡特-火狐OS 1.3", detail: "原厂固件，QEMU ARM",
                        brand: .alcatel, presetID: FirmwareCatalog.alcatelFirefoxOSID, guestProfile: nil, gsiAttached: false),
-        Recommendation(id: "amazon", name: "Amazon · Fire OS 8", detail: "Fire HD 10 update, QEMU ARM",
+        Recommendation(id: "amazon", name: "亚马逊-Fire OS 8", detail: "Fire HD 10 更新包，QEMU ARM",
                        brand: .amazon, presetID: FirmwareCatalog.amazonFireOSID, guestProfile: nil, gsiAttached: false)
     ]
 
@@ -62,7 +62,7 @@ struct DeviceOptimizerSheet: View {
                         recommendationsCard
                         phonesCard
                         applyCard
-                        Text("The recommendation comes from the memory iOS reports and the phone's tested defaults. It lowers the risk of a low-memory stop, but it cannot promise that iOS will never stop the app. Close other apps before a boot to free the most memory.")
+                        Text("推荐值根据 iOS 报告的内存和各机型经过测试的默认值计算，可降低因内存不足被系统停止的风险，但不能保证 iOS 绝不会停止 App。启动前关闭其他 App 可释放更多内存。")
                             .font(.system(size: 9, weight: .medium, design: .rounded))
                             .foregroundColor(.white.opacity(0.35))
                             .fixedSize(horizontal: false, vertical: true)
@@ -70,11 +70,11 @@ struct DeviceOptimizerSheet: View {
                     .padding(18)
                 }
             }
-            .navigationTitle("My iPhone")
+            .navigationTitle("我的 iPhone")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
-                    Button("Done") { presentationMode.wrappedValue.dismiss() }
+                    Button("完成") { presentationMode.wrappedValue.dismiss() }
                         .font(.system(size: 15, weight: .bold))
                 }
             }
@@ -93,7 +93,7 @@ struct DeviceOptimizerSheet: View {
             Text([profile.chipName, "iOS \(profile.systemVersion)"].compactMap { $0 }.joined(separator: " · "))
                 .font(.system(size: 11, weight: .medium, design: .rounded))
                 .foregroundColor(.white.opacity(0.5))
-            Text("ePhone reads this iPhone each time you open this page.")
+            Text("每次打开本页面时，ePhone 都会读取本机信息。")
                 .font(.system(size: 9.5, weight: .medium, design: .rounded))
                 .foregroundColor(.white.opacity(0.35))
         }
@@ -101,18 +101,18 @@ struct DeviceOptimizerSheet: View {
 
     private var factsCard: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("THIS IPHONE")
+            Text("本机信息")
                 .font(.system(size: 10, weight: .bold, design: .rounded))
                 .tracking(1.6)
                 .foregroundColor(.white.opacity(0.4))
-            factRow("Model", profile.modelName)
-            factRow("Identifier", profile.modelIdentifier)
-            factRow("Chip", profile.chipName ?? "Not in ePhone's list")
-            factRow("CPU", "\(profile.cpuCores) cores")
-            factRow("iPhone memory", SystemMetrics.memoryText(profile.deviceMemoryMB))
-            factRow("Free for ePhone now", profile.availableToAppMB > 0 ? SystemMetrics.memoryText(profile.availableToAppMB) : "Not reported by iOS")
-            factRow("Safe guest memory now", SystemMetrics.ramText(max(256, GuestResources.headroomAvailableMB())))
-            factRow("iOS version", profile.systemVersion)
+            factRow("型号", profile.modelName)
+            factRow("设备标识", profile.modelIdentifier)
+            factRow("芯片", profile.chipName ?? "不在 ePhone 支持列表中")
+            factRow("CPU", "\(profile.cpuCores)核心设备")
+            factRow("iPhone 内存", SystemMetrics.memoryText(profile.deviceMemoryMB))
+            factRow("当前可供 ePhone 使用", profile.availableToAppMB > 0 ? SystemMetrics.memoryText(profile.availableToAppMB) : "iOS 未报告")
+            factRow("当前客户机安全内存", SystemMetrics.ramText(max(256, GuestResources.headroomAvailableMB())))
+            factRow("iOS 版本", profile.systemVersion)
         }
         .padding(14)
         .background(
@@ -127,7 +127,7 @@ struct DeviceOptimizerSheet: View {
 
     private var recommendationsCard: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("RECOMMENDED FOR THIS IPHONE")
+            Text("本机推荐配置")
                 .font(.system(size: 10, weight: .bold, design: .rounded))
                 .tracking(1.6)
                 .foregroundColor(.white.opacity(0.4))
@@ -163,7 +163,7 @@ struct DeviceOptimizerSheet: View {
             Text(item.name)
                 .font(.system(size: 11.5, weight: .bold, design: .rounded))
                 .foregroundColor(.white.opacity(0.9))
-            Text("\(SystemMetrics.ramText(ram)) RAM · \(cores) core\(cores == 1 ? "" : "s") · range \(SystemMetrics.ramText(limits.minimumMB)) to \(SystemMetrics.ramText(limits.maximumMB))")
+            Text("\(SystemMetrics.ramText(ram)) 内存 · \(cores) 个核心 · 范围 \(SystemMetrics.ramText(limits.minimumMB))–\(SystemMetrics.ramText(limits.maximumMB))")
                 .font(.system(size: 10, weight: .semibold, design: .rounded))
                 .foregroundColor(accent)
             Text(item.detail)
@@ -177,12 +177,12 @@ struct DeviceOptimizerSheet: View {
     /// the user can see whether optimisation took effect.
     private var phonesCard: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("YOUR PHONES")
+            Text("我的手机")
                 .font(.system(size: 10, weight: .bold, design: .rounded))
                 .tracking(1.6)
                 .foregroundColor(.white.opacity(0.4))
             if store.instances.isEmpty {
-                Text("No phones yet.")
+                Text("还没有手机。")
                     .font(.system(size: 10, weight: .medium, design: .rounded))
                     .foregroundColor(.white.opacity(0.5))
             } else {
@@ -219,20 +219,20 @@ struct DeviceOptimizerSheet: View {
                 .font(.system(size: 11.5, weight: .bold, design: .rounded))
                 .foregroundColor(.white.opacity(0.9))
             if plainFiles {
-                Text("Plain files · no QEMU boot disk · RAM not used")
+                Text("普通文件 · 无 QEMU 启动盘 · 不使用内存")
                     .font(.system(size: 10, weight: .semibold, design: .rounded))
                     .foregroundColor(.white.opacity(0.45))
             } else if fixedIPhone {
-                Text("Fixed 128 MB · S5LBox engine · Optimise skips it")
+                Text("固定 128 MB · S5LBox 引擎 · 优化时跳过")
                     .font(.system(size: 10, weight: .semibold, design: .rounded))
                     .foregroundColor(.white.opacity(0.45))
             } else {
-                Text("Stored \(SystemMetrics.ramText(instance.ramMB)) · QEMU gets \(SystemMetrics.ramText(resolved.ramMB)) now · recommended \(SystemMetrics.ramText(recommended))")
+                Text("已保存 \(SystemMetrics.ramText(instance.ramMB)) · QEMU 当前获得 \(SystemMetrics.ramText(resolved.ramMB)) · 推荐 \(SystemMetrics.ramText(recommended))")
                     .font(.system(size: 10, weight: .semibold, design: .rounded))
                     .foregroundColor(instance.ramMB == recommended ? accent : .orange.opacity(0.9))
                     .fixedSize(horizontal: false, vertical: true)
                 if resolved.ramMB != instance.ramMB {
-                    Text("At boot ePhone uses \(SystemMetrics.ramText(resolved.ramMB)) instead of the stored \(SystemMetrics.ramText(instance.ramMB)) (profile limits and iOS headroom).")
+                    Text("启动时 ePhone 将使用 \(SystemMetrics.ramText(resolved.ramMB))，而不是已保存的 \(SystemMetrics.ramText(instance.ramMB))（受描述文件限制和 iOS 可用内存影响）。")
                         .font(.system(size: 9, weight: .medium, design: .rounded))
                         .foregroundColor(.white.opacity(0.4))
                         .fixedSize(horizontal: false, vertical: true)
@@ -244,7 +244,7 @@ struct DeviceOptimizerSheet: View {
     private var applyCard: some View {
         VStack(alignment: .leading, spacing: 10) {
             if store.instances.isEmpty {
-                Text("No phones yet. Each new phone starts at the recommended RAM for this iPhone.")
+                Text("还没有手机。每部新手机都会先使用本机推荐内存。")
                     .font(.system(size: 10, weight: .medium, design: .rounded))
                     .foregroundColor(.white.opacity(0.55))
                     .fixedSize(horizontal: false, vertical: true)
@@ -253,7 +253,7 @@ struct DeviceOptimizerSheet: View {
                     HStack(spacing: 6) {
                         Image(systemName: "wand.and.stars")
                             .font(.system(size: 12, weight: .bold))
-                        Text("Optimise all phones (\(store.instances.count))")
+                        Text("优化全部手机（\(store.instances.count)）")
                             .font(.system(size: 13, weight: .bold, design: .rounded))
                     }
                     .foregroundColor(.black)
@@ -262,7 +262,7 @@ struct DeviceOptimizerSheet: View {
                     .background(Capsule().fill(accent))
                 }
                 .buttonStyle(PlainButtonStyle())
-                Text("Sets the recommended RAM on every QEMU phone in your library. Only the fixed-RAM iPhone 3G is skipped.")
+                Text("为资料库中的每部 QEMU 手机设置推荐内存；仅跳过内存固定的 iPhone 3G。")
                     .font(.system(size: 9.5, weight: .medium, design: .rounded))
                     .foregroundColor(.white.opacity(0.45))
                     .fixedSize(horizontal: false, vertical: true)
@@ -291,18 +291,18 @@ struct DeviceOptimizerSheet: View {
         let summary = store.optimiseRAM(using: fresh)
         var parts: [String] = []
         if summary.updated > 0 {
-            parts.append("updated \(summary.updated) phone\(summary.updated == 1 ? "" : "s")")
+            parts.append("已更新 \(summary.updated) 部手机")
         }
         if summary.unchanged > 0 {
-            parts.append("\(summary.unchanged) already at the recommended RAM")
+            parts.append("\(summary.unchanged) 已处于推荐内存")
         }
         if summary.skipped > 0 {
-            parts.append("skipped \(summary.skipped) phone\(summary.skipped == 1 ? "" : "s") with fixed RAM")
+            parts.append("已跳过 \(summary.skipped) 部固定内存手机")
         }
         if summary.failed > 0 {
-            parts.append("\(summary.failed) could not be saved")
+            parts.append("无法保存 \(summary.failed)")
         }
-        var text = parts.isEmpty ? "No changes." : parts.joined(separator: ", ") + "."
+        var text = parts.isEmpty ? "没有更改。" : parts.joined(separator: ", ") + "."
         if summary.failed > 0, let error = summary.firstError {
             text += " \(error)"
         }

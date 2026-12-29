@@ -35,8 +35,8 @@ struct HomeLibraryView: View {
                         }) {
                             statusRow(icon: "cpu",
                                       tint: .orange,
-                                      title: "Emulator core missing",
-                                      subtitle: "This app has no engine for this phone.")
+                                      title: "模拟核心缺失",
+                                      subtitle: "这个应用程序没有这个手机的引擎.")
                         }
                         .buttonStyle(.plain)
                     }
@@ -67,13 +67,13 @@ struct HomeLibraryView: View {
 
                 Section {
                     Link(destination: docsURL) {
-                        Label("Docs and phone notes", systemImage: "book")
+                        Label("医生和手机记录", systemImage: "book")
                     }
                     Link(destination: discordURL) {
-                        Label("Discord: support and updates", systemImage: "bubble.left.and.bubble.right")
+                        Label("Discord: 支持和更新", systemImage: "bubble.left.and.bubble.right")
                     }
                 } footer: {
-                    Text("Setup steps, storage needs and notes for every system are in the docs. Get help, report bugs, ask for features and hear about updates first on Discord.")
+                    Text("每个系统的设置步骤、存储需要和注释都在文档中。 获取帮助,报告错误,询问特性,并首先在Discord上听到更新.")
                 }
             }
             .listStyle(.insetGrouped)
@@ -81,9 +81,9 @@ struct HomeLibraryView: View {
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button(action: { activeSheet = .create }) {
-                        Label("New ePhone", systemImage: "plus")
+                        Label("新建ePhone", systemImage: "plus")
                     }
-                    .accessibilityLabel("New ePhone")
+                    .accessibilityLabel("新建ePhone")
                 }
             }
         }
@@ -126,8 +126,8 @@ struct HomeLibraryView: View {
         .alert(item: $activeAlert) { alert in
             switch alert {
             case .delete(let instance):
-                return Alert(title: Text("Delete \(instance.name)?"),
-                             message: Text("This removes the device folder, its disks and snapshots. This cannot be undone."),
+                return Alert(title: Text("删除 \(instance.name)？"),
+                             message: Text("这将删除设备文件夹、其磁盘和快照。 这一点是无法消除的。"),
                              primaryButton: .destructive(Text("Delete")) {
                                  delete(instance)
                              },
@@ -158,12 +158,12 @@ struct HomeLibraryView: View {
                 statusRow(icon: "iphone",
                           tint: BrandTheme.accent(.android),
                           title: deviceProfile.modelName,
-                          subtitle: "\(deviceProfile.cpuCores) CPU cores · \(SystemMetrics.memoryText(deviceProfile.deviceMemoryMB)) RAM")
+                          subtitle: "\(deviceProfile.cpuCores)CPU核 →\(SystemMetrics.memoryText(deviceProfile.deviceMemoryMB))RAM")
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("This iPhone and device check")
+            .accessibilityLabel("此 iPhone 设备检查")
         } header: {
-            Text("This iPhone")
+            Text("本机 iPhone")
         }
     }
 
@@ -208,7 +208,7 @@ struct HomeLibraryView: View {
             }
         } header: {
             HStack {
-                Text("Phones")
+                Text("手机")
                 Spacer()
                 if !store.instances.isEmpty {
                     Text("\(store.instances.count)")
@@ -216,7 +216,7 @@ struct HomeLibraryView: View {
             }
         } footer: {
             if !store.instances.isEmpty {
-                Text("Tap Boot to start a phone. Swipe a row or long press it for RAM, clone and delete.")
+                Text("点击“启动”启动手机。 为RAM刷一行或长按,克隆并删除.")
             }
         }
     }
@@ -226,14 +226,14 @@ struct HomeLibraryView: View {
             Image(systemName: "iphone")
                 .font(.system(size: 40, weight: .light))
                 .foregroundColor(.secondary)
-            Text("No ePhones yet")
+            Text("还没有ePhone")
                 .font(.headline)
-                Text("Create a phone in one tap. Xubit, Linux, Pixel, Galaxy, Redmi, OnePlus, OPPO, Tecno, Infinix, Mate, Palm, Alcatel, BlackBerry, Windows Phone, Amazon and iPhone each install from a preset and boot on their own engine.")
+                Text("在一次点击里创建一个手机。 Xubit, Linux, Pixel, Galaxy, Redmi, OnePlus, OPPO, Tecno, Infinix, Mate, Palm, Alcatel, BlackBerry, Windows Phone, Amazon和iPhone 各自从自己引擎上的预设和启动装置安装.")
                 .font(.footnote)
                 .foregroundColor(.secondary)
                 .multilineTextAlignment(.center)
             Button(action: { activeSheet = .create }) {
-                Label("Create your first ePhone", systemImage: "plus")
+                Label("创建您的第一个ePhone", systemImage: "plus")
             }
             .buttonStyle(.borderedProminent)
         }
@@ -262,10 +262,10 @@ struct HomeLibraryView: View {
         store.clone(instance) { success in
             refreshRuntimeState()
             guard !success else { return }
-            let detail = store.lastError ?? "The phone could not be copied."
+            let detail = store.lastError ?? "无法复制手机。"
             // Let the menu or swipe action close before the alert is shown.
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
-                activeAlert = .message(title: "Could not clone \(instance.name)", message: detail)
+                activeAlert = .message(title: "无法复制\(instance.name)", message: detail)
             }
         }
     }
@@ -284,12 +284,12 @@ struct HomeLibraryView: View {
             refreshRuntimeState()
             return
         }
-        let detail = store.lastError ?? "The device folder could not be removed."
+        let detail = store.lastError ?? "设备文件夹无法移除。"
         // The alert binding is cleared while the confirmation alert dismisses,
         // so present the error after that alert has closed.
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
-            activeAlert = .message(title: "Could not delete \(instance.name)",
-                                   message: "\(detail)\n\nMake sure no phone is running, then try again.")
+            activeAlert = .message(title: "无法删除\(instance.name)",
+                                   message: "\(detail)\n\n. 确保没有手机运行,然后再试一次。")
         }
     }
 }
@@ -382,7 +382,7 @@ struct DeviceLibraryRow: View {
             }
             .buttonStyle(.plain)
             .fixedSize()
-            .accessibilityLabel("Boot \(instance.name)")
+            .accessibilityLabel("启动\(instance.name)")
         }
         .padding(.vertical, 4)
         .contextMenu {
@@ -390,10 +390,10 @@ struct DeviceLibraryRow: View {
                 Label("Boot", systemImage: "play.fill")
             }
             Button(action: { afterMenuDismiss(onRAM) }) {
-                Label("Change RAM", systemImage: "memorychip")
+                Label("更改RAM", systemImage: "memorychip")
             }
             Button(action: onClone) {
-                Label(isCloning ? "Cloning…" : "Clone", systemImage: "plus.square.on.square")
+                Label(isCloning ? "正在克隆…" : "Clone", systemImage: "plus.square.on.square")
             }
             .disabled(isCloning)
             Button(role: .destructive, action: onDelete) {
@@ -405,7 +405,7 @@ struct DeviceLibraryRow: View {
                 Label("Delete", systemImage: "trash")
             }
             Button(action: onClone) {
-                Label(isCloning ? "Cloning…" : "Clone", systemImage: "plus.square.on.square")
+                Label(isCloning ? "正在克隆…" : "Clone", systemImage: "plus.square.on.square")
             }
             .disabled(isCloning)
             Button(action: onRAM) {

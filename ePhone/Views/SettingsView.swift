@@ -34,7 +34,7 @@ struct SettingsView: View {
                 aboutSection
             }
             .listStyle(.insetGrouped)
-            .navigationTitle("Settings")
+            .navigationTitle("设置")
             .onAppear { refresh() }
             .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
                 refresh()
@@ -61,18 +61,18 @@ struct SettingsView: View {
 
     private var myIPhoneSection: some View {
         Section {
-            InfoRow(title: "Model", value: profile.modelName)
-            InfoRow(title: "Chip", value: profile.chipName ?? "Not in ePhone's list")
-            InfoRow(title: "iOS", value: profile.systemVersion)
-            InfoRow(title: "CPU", value: "\(profile.cpuCores) core\(profile.cpuCores == 1 ? "" : "s")")
-            InfoRow(title: "Memory", value: SystemMetrics.memoryText(profile.deviceMemoryMB))
-            InfoRow(title: "Free for ePhone",
-                    value: profile.availableToAppMB > 0 ? SystemMetrics.memoryText(profile.availableToAppMB) : "Not reported")
-            InfoRow(title: "Safe guest memory", value: SystemMetrics.ramText(max(256, GuestResources.headroomAvailableMB())))
+            InfoRow(title: "型号", value: profile.modelName)
+            InfoRow(title: "芯片", value: profile.chipName ?? "不在 ePhone 支持列表中")
+            InfoRow(title: "iOS 系统", value: profile.systemVersion)
+            InfoRow(title: "CPU", value: "\(profile.cpuCores) 个核心")
+            InfoRow(title: "内存", value: SystemMetrics.memoryText(profile.deviceMemoryMB))
+            InfoRow(title: "可供 ePhone 使用",
+                    value: profile.availableToAppMB > 0 ? SystemMetrics.memoryText(profile.availableToAppMB) : "未报告")
+            InfoRow(title: "客户机安全内存", value: SystemMetrics.ramText(max(256, GuestResources.headroomAvailableMB())))
         } header: {
-            Text("This iPhone")
+            Text("本机 iPhone")
         } footer: {
-            Text("Read from this iPhone when Settings opens. Safe guest memory is the room left for a guest after QEMU and the app.")
+            Text("打开设置时会读取本机信息。客户机安全内存是扣除 QEMU 和 ePhone 自身占用后，仍可分配给虚拟机的内存空间。")
         }
     }
 
@@ -81,7 +81,7 @@ struct SettingsView: View {
     private var ramSection: some View {
         Section {
             if store.instances.isEmpty {
-                Text("No phones yet. Each new phone starts at the recommended RAM for this iPhone.")
+                Text("还没有手机。每部新手机都会先使用本机推荐内存。")
                     .font(.footnote)
                     .foregroundColor(.secondary)
             } else {
@@ -89,7 +89,7 @@ struct SettingsView: View {
                     ramRow(instance)
                 }
                 Button(action: optimiseAll) {
-                    Label("Optimise all phones", systemImage: "wand.and.stars")
+                    Label("一键优化全部手机", systemImage: "wand.and.stars")
                 }
             }
             if let message = optimizeMessage {
@@ -99,12 +99,12 @@ struct SettingsView: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
             Button(action: { activeSheet = .phoneChecks }) {
-                Label("Device check and recommendations", systemImage: "iphone")
+                Label("设备检查与建议", systemImage: "iphone")
             }
         } header: {
-            Text("RAM tuning")
+            Text("内存调优")
         } footer: {
-            Text("The recommended RAM comes from this iPhone's memory headroom. Optimise all phones sets every QEMU phone to the value recommended for this iPhone. The fixed-RAM iPhone 3G is skipped.")
+            Text("推荐内存根据本机可用内存空间计算。“一键优化全部手机”会把每部 QEMU 手机都设置为本机推荐值；内存固定的 iPhone 3G 会跳过。")
         }
     }
 
@@ -119,13 +119,13 @@ struct SettingsView: View {
         let detail: String
         let color: Color
         if plainFiles {
-            detail = "Plain files · no QEMU boot disk"
+            detail = "普通文件 · 无 QEMU 启动盘"
             color = .secondary
         } else if fixedIPhone {
-            detail = "Fixed \(SystemMetrics.ramText(limits.maximumMB)) · S5LBox engine"
+            detail = "固定 \(SystemMetrics.ramText(limits.maximumMB)) · S5LBox 引擎"
             color = .secondary
         } else {
-            detail = "Stored \(SystemMetrics.ramText(instance.ramMB)) · Recommended \(SystemMetrics.ramText(recommended))"
+            detail = "已保存 \(SystemMetrics.ramText(instance.ramMB)) · 推荐 \(SystemMetrics.ramText(recommended))"
             color = instance.ramMB == recommended ? .green : .orange
         }
         return Button(action: {
@@ -155,7 +155,7 @@ struct SettingsView: View {
         }
         .buttonStyle(.plain)
         .disabled(plainFiles || fixedIPhone)
-        .accessibilityLabel(plainFiles ? "\(instance.name), plain files, RAM not used" : (fixedIPhone ? "\(instance.name), fixed RAM" : "Change RAM for \(instance.name)"))
+        .accessibilityLabel(plainFiles ? "\(instance.name)，普通文件，不使用内存设置" : (fixedIPhone ? "\(instance.name)，固定内存" : "调整 \(instance.name) 的内存"))
     }
 
     private func optimiseAll() {
@@ -164,18 +164,18 @@ struct SettingsView: View {
         let summary = store.optimiseRAM(using: fresh)
         var parts: [String] = []
         if summary.updated > 0 {
-            parts.append("updated \(summary.updated) phone\(summary.updated == 1 ? "" : "s")")
+            parts.append("已更新 \(summary.updated) 部手机")
         }
         if summary.unchanged > 0 {
-            parts.append("\(summary.unchanged) already at the recommended RAM")
+            parts.append("\(summary.unchanged) 已处于推荐内存")
         }
         if summary.skipped > 0 {
-            parts.append("skipped \(summary.skipped) phone\(summary.skipped == 1 ? "" : "s") with fixed RAM")
+            parts.append("已跳过 \(summary.skipped) 部固定内存手机")
         }
         if summary.failed > 0 {
-            parts.append("\(summary.failed) could not be saved")
+            parts.append("无法保存 \(summary.failed)")
         }
-        var text = parts.isEmpty ? "No changes." : parts.joined(separator: ", ") + "."
+        var text = parts.isEmpty ? "没有更改。" : parts.joined(separator: ", ") + "."
         if summary.failed > 0, let error = summary.firstError {
             text += " \(error)"
         }
@@ -190,23 +190,23 @@ struct SettingsView: View {
             InfoRow(title: "JIT",
                     value: jitStatus.badgeText,
                     valueColor: jitStatus.isActive ? .green : .orange)
-            InfoRow(title: "Debugger", value: jitStatus.isDebugged ? "Attached" : "Not attached")
-            InfoRow(title: "JIT core in this build", value: jitStatus.hasJITCore ? "Yes" : "No")
+            InfoRow(title: "调试器", value: jitStatus.isDebugged ? "已附加" : "未附加")
+            InfoRow(title: "此构建包含 JIT 核心", value: jitStatus.hasJITCore ? "是" : "否")
             InfoRow(title: "get-task-allow",
                     value: jitStatus.signing.getTaskAllow.label,
                     valueColor: jitStatus.signing.getTaskAllow == .present ? .green : .orange)
-            InfoRow(title: "Provisioning profile", value: jitStatus.signing.profileSummary)
-            InfoRow(title: "Emulator core",
-                    value: coreTarget.installed ? "Installed" : "Missing",
+            InfoRow(title: "描述文件", value: jitStatus.signing.profileSummary)
+            InfoRow(title: "模拟器核心",
+                    value: coreTarget.installed ? "已安装" : "缺失",
                     valueColor: coreTarget.installed ? .green : .orange)
             Button(action: { activeSheet = .jit }) {
-                Label("JIT and signing details", systemImage: "bolt.horizontal")
+                Label("JIT 与签名详情", systemImage: "bolt.horizontal")
             }
             Button(action: { activeSheet = .core }) {
-                Label("Core setup", systemImage: "cpu")
+                Label("核心设置", systemImage: "cpu")
             }
         } header: {
-            Text("JIT and signing")
+            Text("JIT 与签名")
         } footer: {
             Text(jitStatus.subtitleText)
         }
@@ -216,15 +216,15 @@ struct SettingsView: View {
 
     private var storageSection: some View {
         Section {
-            InfoRow(title: "Free space", value: spaceText(storage.freeBytes))
-            InfoRow(title: "Total space", value: spaceText(storage.totalBytes))
-            InfoRow(title: "ePhone data",
-                    value: storage.dataBytes.map { dataText($0) } ?? "Calculating...")
-            InfoRow(title: "Phones", value: "\(store.instances.count)")
+            InfoRow(title: "可用空间", value: spaceText(storage.freeBytes))
+            InfoRow(title: "总容量", value: spaceText(storage.totalBytes))
+            InfoRow(title: "ePhone 数据",
+                    value: storage.dataBytes.map { dataText($0) } ?? "计算中…")
+            InfoRow(title: "手机", value: "\(store.instances.count)")
         } header: {
-            Text("Storage")
+            Text("存储空间")
         } footer: {
-            Text("ePhone data is the size of the phone folders in Documents/ePhones.")
+            Text("ePhone 数据指 Documents/ePhones 中各手机文件夹占用的空间。")
         }
     }
 
@@ -233,12 +233,12 @@ struct SettingsView: View {
     private var communitySection: some View {
         Section {
             Link(destination: discordURL) {
-                Label("Join the Discord server", systemImage: "bubble.left.and.bubble.right")
+                Label("加入 Discord 服务器", systemImage: "bubble.left.and.bubble.right")
             }
         } header: {
-            Text("Community")
+            Text("社区")
         } footer: {
-            Text("Get help, report bugs, ask for new features and hear about updates first on the ePhone Discord server.")
+            Text("可在 ePhone 的 Discord 服务器获取帮助、反馈问题、提出新功能建议，并第一时间了解更新。")
         }
     }
 
@@ -247,14 +247,14 @@ struct SettingsView: View {
     private var aboutSection: some View {
         Section {
             NavigationLink(destination: CreditsView()) {
-                Label("Credits and licenses", systemImage: "doc.text")
+                Label("致谢与许可", systemImage: "doc.text")
             }
             Link(destination: docsURL) {
-                Label("Docs and help", systemImage: "book")
+                Label("文档与帮助", systemImage: "book")
             }
-            InfoRow(title: "Version", value: versionText)
+            InfoRow(title: "版本", value: versionText)
         } header: {
-            Text("About")
+            Text("关于")
         }
     }
 
@@ -305,7 +305,7 @@ struct SettingsView: View {
     }
 
     private func spaceText(_ bytes: Int64) -> String {
-        guard bytes > 0 else { return "Not reported" }
+        guard bytes > 0 else { return "未报告" }
         return ByteCountFormatter.string(fromByteCount: bytes, countStyle: .file)
     }
 
@@ -364,48 +364,48 @@ struct CreditsView: View {
     var body: some View {
         List {
             Section {
-                Text("ePhone is a native SwiftUI app that runs phone systems with QEMU and the S5LBox S5L8900 engine for classic iPhone.")
+                Text("ePhone 是一款原生 SwiftUI 应用，通过 QEMU 运行多种手机系统，并通过 S5LBox S5L8900 引擎运行经典 iPhone 系统。")
                     .font(.subheadline)
             } header: {
                 Text("ePhone")
             }
 
             Section {
-                creditRow("QEMU", "Virtual CPU, memory, devices and disk emulation inside the engines. GPL-2.0-or-later.")
-                creditRow("UTM", "The QEMU 10.0.12 source and the shared-library build patch. GPL-2.0-or-later.")
-                creditRow("Husk", "The iOS cross-compile recipe for QEMU and its dependencies.")
-                creditRow("ePhone adapter", "Entry point, framebuffer, touch, keys, quit and the JIT hooks. GPL-2.0-or-later.")
-                creditRow("S5LBox engine", "S5L8900 emulator core, ARMv6 CPU, iPhone OS 3 boot path and writable disk builder for the iPhone tile. MIT, by j0shua-SYSON.")
-                creditRow("ePhone ARMv6 engine", "Original CPU, devices, test ROM and tests in Engine/.")
+                creditRow("QEMU", "虚拟CPU,内存,装置和磁盘模拟在引擎内部. GPL -2.0 - 或-later. .")
+                creditRow("UTM", "QEMU10.0.12源头和共享图书馆建设补丁. GPL -2.0 - 或-later. .")
+                creditRow("Husk", "QEMU的iOS跨编译配方及其依赖.")
+                creditRow("ePhone适配器", "入口,帧缓冲器,触觉,键,退出和JIT钩. GPL -2.0 - 或-later. .")
+                creditRow("S5L 盒引擎", "S5L8900模拟器核心,ARMv6CPU,iPhone OS 3 启动路径和iPhone瓦的可书写磁盘构建器. 麻省理工学院,J0shua -Syson。")
+                creditRow("ePhone ARMv6 引擎", "原CPU,装置,试验ROM和发动机/.试验")
             } header: {
-                Text("Emulator engines")
+                Text("模拟器引擎")
             }
 
             Section {
-                creditRow("EDK2 / AAVMF", "The ARM64 UEFI firmware in the app. BSD-2-Clause-Patent.")
-                creditRow("SeaBIOS and QEMU option ROMs", "The x86 BIOS, VGA and network ROMs in pcbios/.")
-                creditRow("SWCompression 4.8.6 and BitByteData 2.0.4", "ZIP and XZ extraction and bit-level reads. MIT, by Timofey Solomko.")
-                creditRow("StikDebug", "Optional helper that grants JIT memory on supported iOS versions.")
-                creditRow("Xubit / QuantumOS", "The project's own free phone system, GPL-3.0-or-later. It uses Debian's ARM64 kernel and BusyBox (GPL-2.0).")
+                creditRow("EDK2 / AAVMF 设备", "应用程序中的ARM64UEFI固件. BSD-2-Clause-Patent.")
+                creditRow("海BIOS和QEMU选项ROM", "X86BIOS, VGA和网络ROM在pcbios/.")
+                creditRow("SWCompress 4.8.6和BitByteData 2.0.4", "ZIP和XZ提取和比特级读取. 麻省理工学院,由蒂莫菲·索隆科著.")
+                creditRow("StikDebug", "在支持的iOS版本上授予JIT内存的可选帮助器.")
+                creditRow("Xubit / QuantumOS", "该项目自己的免费手机系统GPL-3.0-or-later. 它使用Debian的ARM64内核和BusyBox(GPL-2.0).")
             } header: {
-                Text("Firmware and tools")
+                Text("固件与工具")
             }
 
             Section {
-                Text("Phone images are not bundled. Each preset downloads its image from the source named on the images page, and the owner's terms apply. ePhone is not affiliated with Apple or with the phone brands in the catalogue. iPhone, iPad, iOS and App Store are trademarks of Apple Inc.")
+                Text("手机系统镜像没有捆绑。 每个预设从图像页面上命名的源头下载其图像,所有者的条款适用. ePhone不隶属于苹果或目录中的手机品牌. iPhone,iPad,iOS和App Store是苹果公司的商标.")
                     .font(.footnote)
                     .foregroundColor(.secondary)
                 Link(destination: creditsURL) {
-                    Label("Full credits and licenses", systemImage: "safari")
+                    Label("查看完整致谢与许可", systemImage: "safari")
                 }
             } header: {
-                Text("Images and trademarks")
+                Text("镜像与商标")
             } footer: {
-                Text("QEMU and the ePhone adapter are GPL-2.0-or-later. Keep the licence and source notices if you share the IPA.")
+                Text("QEMU和ePhone适配器为GPL-2.0-或-later. 如果您共享IPA, 请保留许可证和来源通知。")
             }
         }
         .listStyle(.insetGrouped)
-        .navigationTitle("Credits")
+        .navigationTitle("致谢")
     }
 
     private func creditRow(_ title: String, _ detail: String) -> some View {

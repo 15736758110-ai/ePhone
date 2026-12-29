@@ -86,7 +86,7 @@ struct PhoneResourcesSheet: View {
 
                         VStack(alignment: .leading, spacing: 12) {
                             HStack {
-                                Text("Guest RAM")
+                                Text("客户机内存")
                                     .font(.system(size: 12, weight: .bold, design: .rounded))
                                     .foregroundColor(.white.opacity(0.85))
                                 Spacer()
@@ -96,10 +96,10 @@ struct PhoneResourcesSheet: View {
                             }
                             if isPlainFiles || limits.minimumMB >= limits.maximumMB {
                                 Text(isPlainFiles
-                                     ? "Plain files: this phone has no QEMU boot disk, so guest RAM does not apply."
+                                     ? "普通文件：这部手机没有 QEMU 启动盘，因此不能设置客户机内存。"
                                      : (isIPhone
-                                        ? "Fixed at 128 MB: iPhone OS 3 runs on the S5LBox S5L8900 machine, which has 128 MB of RAM."
-                                        : "Fixed at \(SystemMetrics.ramText(limits.maximumMB)): the current iOS memory headroom leaves no other value."))
+                                        ? "固定为 128 MB：iPhone OS 3 运行在 S5LBox S5L8900 机型上，该芯片只有 128 MB 内存。"
+                                        : "固定为 \(SystemMetrics.ramText(limits.maximumMB))：当前 iOS 可用内存空间不支持其他数值。"))
                                     .font(.system(size: 10, weight: .semibold, design: .rounded))
                                     .foregroundColor(.white.opacity(0.6))
                                     .fixedSize(horizontal: false, vertical: true)
@@ -111,8 +111,8 @@ struct PhoneResourcesSheet: View {
                                     .accentColor(accent)
                             }
                             Text(isIPhone
-                                 ? "iPhone OS 3 uses the fixed 128 MB of RAM of the iPhone 3G's S5L8900 chip. The S5LBox engine sets this automatically."
-                                 : "The guest uses this memory only while it runs. Lower values leave more memory for iOS and other apps. Recommended for this iPhone: \(SystemMetrics.ramText(recommendedRAM)). Memory headroom now: up to \(SystemMetrics.ramText(headroomCapMB)) after the 512 MB iOS overhead; a value above the headroom is not used.")
+                                 ? "iPhone OS 3 使用 iPhone 3G 的 S5L8900 芯片固定 128 MB 内存，由 S5LBox 引擎自动设置。"
+                                 : "嘉宾只在运行时使用这个记忆. 下限值为iOS和其他应用程序留下更多的内存. 建议使用此iPhone:\(SystemMetrics.ramText(recommendedRAM)). 现在的可用内存空间:在512MBiOS的俯冲后,最多可达\(SystemMetrics.ramText(headroomCapMB));没有使用可用空间上方的值.")
                                 .font(.system(size: 9.5, weight: .medium, design: .rounded))
                                 .foregroundColor(.white.opacity(0.5))
                                 .fixedSize(horizontal: false, vertical: true)
@@ -131,8 +131,8 @@ struct PhoneResourcesSheet: View {
                                         Image(systemName: "wand.and.stars")
                                             .font(.system(size: 10, weight: .bold))
                                         Text(clampedRAM == recommendedRAM
-                                             ? "Recommended value is set"
-                                             : "Use recommended: \(SystemMetrics.ramText(recommendedRAM))")
+                                             ? "已设置为推荐值"
+                                             : "使用推荐值：\(SystemMetrics.ramText(recommendedRAM))")
                                             .font(.system(size: 10.5, weight: .bold, design: .rounded))
                                     }
                                     .foregroundColor(accent)
@@ -156,19 +156,19 @@ struct PhoneResourcesSheet: View {
 
                         VStack(alignment: .leading, spacing: 8) {
                             if isPlainFiles {
-                                factRow("QEMU", "Not started (plain files)")
-                                factRow("Guest RAM", "Not used")
+                                factRow("QEMU", "未启动（普通文件）")
+                                factRow("客户机内存", "未使用")
                             } else if isIPhone {
-                                factRow("Engine", "S5LBox S5L8900 · fixed 128 MB RAM")
-                                factRow("Stored setting", "\(instance.ramMB) MB")
+                                factRow("引擎", "S5LBox S5L8900 · 固定 128 MB 内存")
+                                factRow("已保存设置", "\(instance.ramMB) MB")
                             } else {
-                                factRow("QEMU will receive", "\(previewResources.ramMB) MB RAM · \(previewResources.cpuCount) cores")
-                                factRow("Stored setting", "\(instance.ramMB) MB")
-                                factRow("Recommended for this iPhone", "\(recommendedRAM) MB")
-                                factRow("Allowed range", "\(limits.minimumMB) to \(limits.maximumMB) MB")
+                                factRow("QEMU 实际获得", "\(previewResources.ramMB) MB 内存 · \(previewResources.cpuCount) 个核心")
+                                factRow("已保存设置", "\(instance.ramMB) MB")
+                                factRow("本机推荐值", "\(recommendedRAM) MB")
+                                factRow("允许范围", "\(limits.minimumMB)–\(limits.maximumMB) MB")
                             }
-                            factRow("This iPhone", "\(deviceProfile.modelName) · \(deviceProfile.cpuCores) cores · \(SystemMetrics.memoryText(deviceProfile.deviceMemoryMB)) RAM")
-                            factRow("Architecture", manifest?.resolvedArchitecture(for: instance.brand).displayName ?? instance.brand.architecture.displayName)
+                            factRow("本机 iPhone", "\(deviceProfile.modelName) · \(deviceProfile.cpuCores) 个核心 · \(SystemMetrics.memoryText(deviceProfile.deviceMemoryMB)) 内存")
+                            factRow("架构", manifest?.resolvedArchitecture(for: instance.brand).displayName ?? instance.brand.architecture.displayName)
                         }
                         .padding(14)
                         .background(
@@ -177,7 +177,7 @@ struct PhoneResourcesSheet: View {
                         )
 
                         if isPlainFiles {
-                            Label("This phone holds plain files and does not start QEMU. A RAM change has no effect on it.", systemImage: "info.circle")
+                            Label("这部手机仅保存普通文件，不会启动 QEMU；修改内存对它无效。", systemImage: "info.circle")
                                 .font(.system(size: 9.5, weight: .medium, design: .rounded))
                                 .foregroundColor(.orange.opacity(0.85))
                                 .fixedSize(horizontal: false, vertical: true)
@@ -190,8 +190,8 @@ struct PhoneResourcesSheet: View {
                         }
 
                         Text(isIPhone
-                             ? "iPhone OS 3 runs with the iPhone 3G's fixed 128 MB of RAM. There is no RAM setting to save for this phone."
-                             : "Memory is set per phone. The value you save is stored in instance.json, and at the next boot QEMU gets it as its -m argument. RAM above the iPhone headroom can make iOS stop the app, so the range is capped at the headroom.")
+                             ? "iPhone OS 3 使用 iPhone 3G 固定的 128 MB 内存，这部手机没有可保存的内存设置。"
+                             : "每个手机都有记忆 您所保存的值被存储在instance.json中, 在下一个启动时QEMU将它作为 -m 参数。RAM上方的iPhone可用空间可以让iOS停止应用,因此范围在可用空间封顶.")
                             .font(.system(size: 9, weight: .medium, design: .rounded))
                             .foregroundColor(.white.opacity(0.35))
                             .fixedSize(horizontal: false, vertical: true)
@@ -199,14 +199,14 @@ struct PhoneResourcesSheet: View {
                     .padding(18)
                 }
             }
-            .navigationTitle("RAM and resources")
+            .navigationTitle("内存与资源")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarLeading) {
-                    Button("Cancel") { presentationMode.wrappedValue.dismiss() }
+                    Button("取消") { presentationMode.wrappedValue.dismiss() }
                 }
                 ToolbarItem(placement: .navigationBarTrailing) {
-                    Button("Save") { save() }
+                    Button("保存") { save() }
                         .font(.system(size: 15, weight: .bold))
                         .disabled(isPlainFiles || isIPhone)
                 }
@@ -220,7 +220,7 @@ struct PhoneResourcesSheet: View {
         if store.setRAM(clampedRAM, for: instance) {
             presentationMode.wrappedValue.dismiss()
         } else {
-            saveError = store.lastError ?? "The RAM setting could not be saved."
+            saveError = store.lastError ?? "内存设置保存失败。"
         }
     }
 

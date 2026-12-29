@@ -30,11 +30,11 @@ struct FirmwareRulesView: View {
                     .padding(.bottom, 28)
                 }
             }
-            .navigationTitle("Image rules")
+            .navigationTitle("镜像规则")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
-                    Button("Done") { presentationMode.wrappedValue.dismiss() }
+                    Button("完成") { presentationMode.wrappedValue.dismiss() }
                 }
             }
         }
@@ -62,12 +62,12 @@ struct FirmwareRulesView: View {
                     .foregroundColor(.cyan.opacity(0.9))
             }
 
-            Text("Not every phone image can ship in an app")
+            Text("并非每个手机镜像都能内置在 App 中")
                 .font(.system(size: 20, weight: .heavy, design: .rounded))
                 .foregroundColor(.white)
                 .fixedSize(horizontal: false, vertical: true)
 
-            Text("ePhone uses four simple rules. They keep the app legal and keep your files private.")
+            Text("ePhone 采用四条简单规则，以保证合规并保护你的文件隐私。")
                 .font(.system(size: 11, weight: .medium, design: .rounded))
                 .foregroundColor(.white.opacity(0.5))
                 .fixedSize(horizontal: false, vertical: true)
@@ -78,23 +78,23 @@ struct FirmwareRulesView: View {
         VStack(spacing: 9) {
             ruleCard(icon: "shippingbox.fill",
                      color: .green,
-                     title: "Free images can be hosted",
-                     text: "If the image and the software needed to run it are free, ePhone can host a copy. Xubit (QuantumOS) is this kind of image. Ubuntu Touch is free software too: ePhone hosts a compressed copy of UBports' mainline amd64 image.")
+                     title: "自由镜像可以托管",
+                     text: "如果镜像及其运行所需软件均为自由软件，ePhone 可以托管副本。Xubit（QuantumOS）就属于这类镜像；Ubuntu Touch 也是自由软件，ePhone 托管了 UBports 主线 amd64 镜像的压缩副本。")
 
             ruleCard(icon: "arrow.down.circle.fill",
                      color: .orange,
-                     title: "Owner images are downloaded or linked",
-                     text: "Apple and vendor images stay on the owner's server. The app downloads from that server or opens its page. ePhone does not mirror the file.")
+                     title: "官方镜像仅下载或提供链接",
+                     text: "Apple 和各厂商镜像仍保存在所有者的服务器上。App 会从对应服务器下载或打开其页面，ePhone 不会转存该文件。")
 
             ruleCard(icon: "globe",
                      color: .orange,
-                     title: "Outside copies are linked, not hosted",
-                     text: "Some files live on a community archive, not on the owner's server. The Windows 10 Mobile x86 disk, the HyperOS 2 GSI and the One UI 8 GSI are three: the app downloads them from the Internet Archive and ePhone does not mirror them. The OxygenOS 16 GSI comes from Mystic GSI's SourceForge folder. Microsoft's, Xiaomi's, Samsung's or OnePlus's terms still apply.")
+                     title: "外部副本仅提供链接，不托管",
+                     text: "部分文件位于社区归档而非所有者服务器，例如 Windows 10 Mobile x86 磁盘、HyperOS 2 GSI 和 One UI 8 GSI：App 会从互联网档案馆下载，ePhone 不转存这些文件。OxygenOS 16 GSI 来自 Mystic GSI 的 SourceForge 文件夹；Microsoft、小米、三星或 OnePlus 的许可条款仍然适用。")
 
             ruleCard(icon: "lock.shield.fill",
                      color: .cyan,
-                     title: "Your images stay yours",
-                     text: "On most tiles you can import a file you are licensed to use. It stays in the app's storage and is never uploaded.")
+                     title: "你的镜像始终属于你",
+                     text: "在大多数卡片中，你可以导入自己有权使用的文件。文件只保存在 App 存储中，绝不会被上传。")
         }
     }
 
@@ -136,7 +136,7 @@ struct FirmwareRulesView: View {
 
     private var catalogue: some View {
         VStack(alignment: .leading, spacing: 9) {
-            Text("CURRENT CATALOGUE")
+            Text("当前目录")
                 .font(.system(size: 9, weight: .bold, design: .rounded))
                 .tracking(1.5)
                 .foregroundColor(.white.opacity(0.35))
@@ -206,7 +206,7 @@ struct FirmwareRulesView: View {
                 Image(systemName: "info.circle.fill")
                     .font(.system(size: 12, weight: .bold))
                     .foregroundColor(.orange.opacity(0.85))
-                Text("A file being online does not give ePhone the right to redistribute it. Apple and Microsoft system images are not bundled.")
+                Text("文件可以在线获取，并不代表 ePhone 有权重新分发它。Apple 和 Microsoft 系统镜像不会内置在安装包中。")
                     .font(.system(size: 9.5, weight: .medium, design: .rounded))
                     .foregroundColor(.white.opacity(0.48))
                     .fixedSize(horizontal: false, vertical: true)
@@ -215,7 +215,7 @@ struct FirmwareRulesView: View {
             if let url = URL(string: "https://ephone-ios.github.io/ePhone/images/") {
                 Link(destination: url) {
                     HStack(spacing: 6) {
-                        Text("Read the image policy")
+                        Text("查看镜像政策")
                             .font(.system(size: 11, weight: .bold, design: .rounded))
                         Image(systemName: "arrow.up.right")
                             .font(.system(size: 9, weight: .bold))

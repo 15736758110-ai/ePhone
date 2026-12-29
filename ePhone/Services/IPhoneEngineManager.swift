@@ -129,8 +129,8 @@ final class IPhoneEngineManager: ObservableObject {
         Self.workerGate.unlock()
         if otherWorkers > 0 {
             guard waitAttempts < 40 else {
-                state = .failed("The previous iPhone is still stopping. Wait a moment and tap Boot again.")
-                statusLine = "Previous iPhone still stopping"
+                state = .failed("之前的iPhone仍在停止. 等一下,再点击“启动”")
+                statusLine = "上一个 iPhone 仍然停止"
                 return
             }
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) { [weak self] in
@@ -156,7 +156,7 @@ final class IPhoneEngineManager: ObservableObject {
         _ = finished.wait(timeout: .now())
 
         state = .starting
-        statusLine = "Starting iPhone OS…"
+        statusLine = "开始iPhone OS..."
         consoleText = ""
         instructionCount = 0
         hasFrame = false
@@ -235,12 +235,12 @@ final class IPhoneEngineManager: ObservableObject {
 
         let readiness = s5l_iphone_probe(fw, work, &detail, detail.count)
         if readiness == S5L_IPHONE_NEEDS_WORK_IMAGE {
-            publishStatus("Preparing the iPhone disk…")
+            publishStatus("正在准备 iPhone 磁盘...")
             // A copy of about 450 MB: report progress and let Power Off or a
             // closed screen cancel it through the S5LBox cancel callback.
             let progressBox = InstallProgressBox { [weak self] _, _, done, total in
                 let fraction = total > 0 ? min(1.0, Double(done) / Double(total)) : 0
-                self?.publishStatus("Preparing the iPhone disk… \(Int(fraction * 100))%")
+                self?.publishStatus("正在准备 iPhone 磁盘...\(Int(fraction * 100))%")
             }
             let progressPointer = Unmanaged.passUnretained(progressBox).toOpaque()
             let enginePointer = Unmanaged.passUnretained(self).toOpaque()
@@ -259,12 +259,12 @@ final class IPhoneEngineManager: ObservableObject {
                 return
             }
             if rc != 0 {
-                finishWithFailure("The iPhone disk could not be prepared. \(cString(detail))")
+                finishWithFailure("无法准备 iPhone 磁盘。\(cString(detail))")
                 return
             }
         } else if readiness != S5L_IPHONE_READY {
             let reason = cString(detail)
-            finishWithFailure(reason.isEmpty ? "The iPhone firmware files are incomplete." : reason)
+            finishWithFailure(reason.isEmpty ? "iPhone固件文件不完整." : reason)
             return
         }
 
@@ -274,7 +274,7 @@ final class IPhoneEngineManager: ObservableObject {
         }
 
         guard let iphone = s5l_iphone_create() else {
-            finishWithFailure("The S5LBox engine could not start.")
+            finishWithFailure("S5LBox 引擎无法启动。")
             return
         }
         defer { s5l_iphone_destroy(iphone) }
@@ -283,11 +283,11 @@ final class IPhoneEngineManager: ObservableObject {
         let rc = s5l_iphone_start(iphone, fw, work, &summary, summary.count, &detail, detail.count)
         if rc != 0 {
             let reason = cString(detail)
-            finishWithFailure(reason.isEmpty ? "iPhone OS could not start." : reason)
+            finishWithFailure(reason.isEmpty ? "无法启动 iPhone OS。" : reason)
             return
         }
 
-        publish(.running, status: "Booting iPhone OS…")
+        publish(.running, status: "启动 iPhone OS...")
 
         var lastFrameAt: UInt64 = 0
         var lastReportAt: UInt64 = 0
@@ -338,9 +338,9 @@ final class IPhoneEngineManager: ObservableObject {
                 publishFrame(iphone)
                 saveThumbnail()
                 if result == 1 {
-                    publish(.stopped, status: "iPhone OS powered off")
+                    publish(.stopped, status: "iPhone OS 已关闭")
                 } else {
-                    let reason = status.isEmpty ? "The guest stopped with a fault." : status
+                    let reason = status.isEmpty ? "客有过失而止." : status
                     publish(.failed(reason), status: status.isEmpty ? "Fault" : status)
                 }
                 return
@@ -535,7 +535,7 @@ final class IPhoneInstaller: ObservableObject {
     static let expectedSHA256 = "31eb8734ddf0a86d21a850e437028b902f2f085c81ccf3dd39471f1596438cf3"
     static let expectedBytes: Int64 = 239_139_281
     static let requiredFreeBytes: Int64 = 1_500_000_000
-    static let requiredFreeText = "about 1.5 GB"
+    static let requiredFreeText = "约1.5GB"
 
     private let lock = NSLock()
     private var cancellation: InstallCancellation?
@@ -555,7 +555,7 @@ final class IPhoneInstaller: ObservableObject {
     func start(name: String, localIPSW: URL? = nil) {
         guard !isBusy, phase != .finished else { return }
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        let finalName = trimmed.isEmpty ? "iPhone 3G" : trimmed
+        let finalName = trimmed.isEmpty ? "iPhone 3G 手机" : trimmed
 
         let cancel = InstallCancellation()
         lock.lock()
@@ -567,7 +567,7 @@ final class IPhoneInstaller: ObservableObject {
         createdInstance = nil
         progress = 0
         phase = localIPSW == nil ? .downloading : .importing
-        stageText = localIPSW == nil ? "Looking up Apple's iPhone OS 3.1.3 firmware…" : "Opening the firmware file…"
+        stageText = localIPSW == nil ? "寻找苹果公司的iPhone OS 3.1.3固件..." : "打开固件文件..."
 
         DispatchQueue.global(qos: .userInitiated).async { [weak self] in
             self?.runInstall(name: finalName, localIPSW: localIPSW, cancel: cancel)
@@ -584,7 +584,7 @@ final class IPhoneInstaller: ObservableObject {
 
         let free = AppPaths.freeSpaceBytes()
         if free > 0 && free < Self.requiredFreeBytes {
-            finish(.failed, error: "Not enough free space. The iPhone 3G setup needs \(Self.requiredFreeText) free, and this iPhone has \(ByteCountFormatter.string(fromByteCount: free, countStyle: .file)).")
+            finish(.failed, error: "没有足够的空闲空间。 iPhone 3G设置需要\(Self.requiredFreeText)免费,这个iPhone有\(ByteCountFormatter.string(fromByteCount: free, countStyle: .file)).")
             return
         }
 
@@ -611,26 +611,26 @@ final class IPhoneInstaller: ObservableObject {
         if let local = localIPSW {
             ipswURL = local
         } else {
-            updateMain(phase: .downloading, stage: "Contacting Apple's firmware list…", progress: 0.02)
+            updateMain(phase: .downloading, stage: "正在联系苹果公司的固件列表...", progress: 0.02)
             let source = Self.resolveSource(cancel: cancel)
             if cancel.isCancelled {
                 finishCancelled()
                 return
             }
             guard let remoteURL = source.url else {
-                finish(.failed, error: "The iPhone 3G firmware download address could not be found. Check the internet connection and try again, or import an IPSW file.")
+                finish(.failed, error: "找不到 iPhone 3G 固件下载地址。 检查互联网连接并再次尝试, 或导入 IPSW 文件。")
                 return
             }
-            updateMain(phase: .downloading, stage: "Downloading iPhone OS 3.1.3 from Apple…", progress: 0.04)
+            updateMain(phase: .downloading, stage: "从苹果下载iPhone OS 3.1.3...", progress: 0.04)
             let downloaded = DownloadBox.download(remoteURL, cancellation: cancel) { fraction, done, total in
                 let sizeText: String
                 if total > 0 {
-                    sizeText = "\(ByteCountFormatter.string(fromByteCount: done, countStyle: .file)) of \(ByteCountFormatter.string(fromByteCount: total, countStyle: .file))"
+                    sizeText = "\(ByteCountFormatter.string(fromByteCount: done, countStyle: .file)) / \(ByteCountFormatter.string(fromByteCount: total, countStyle: .file))"
                 } else {
                     sizeText = "\(Int(fraction * 100))%"
                 }
                 self.updateMain(phase: .downloading,
-                                stage: "Downloading iPhone OS 3.1.3 from Apple… \(sizeText)",
+                                stage: "从苹果下载iPhone OS 3.1.3...\(sizeText)",
                                 progress: 0.04 + 0.31 * fraction)
             }
             switch downloaded {
@@ -660,14 +660,14 @@ final class IPhoneInstaller: ObservableObject {
             try AppPaths.ensureDirectory(firmwareDir)
             try AppPaths.ensureDirectory(workDir)
         } catch {
-            finish(.failed, error: "The phone folder could not be created: \(error.localizedDescription)")
+            finish(.failed, error: "无法创建手机文件夹:\(error.localizedDescription)")
             return
         }
 
         if localIPSW == nil {
-            updateMain(phase: .importing, stage: "Verifying the firmware checksum…", progress: 0.35)
+            updateMain(phase: .importing, stage: "正在验证固件校验值...", progress: 0.35)
         } else {
-            updateMain(phase: .importing, stage: "Reading Apple's firmware archive…", progress: 0.35)
+            updateMain(phase: .importing, stage: "正在读取 Apple 的固件存档...", progress: 0.35)
         }
 
         if downloadedIPSW != nil {
@@ -679,7 +679,7 @@ final class IPhoneInstaller: ObservableObject {
             }
             guard digest == Self.expectedSHA256 else {
                 cleanup(directory)
-                finish(.failed, error: "The downloaded firmware did not match the expected checksum. Try the download again, or import an iPhone 3G 3.1.3 IPSW file.")
+                finish(.failed, error: "下载的固件不符合预期的校验值。 再次尝试下载,或导入 iPhone 3G 3.1.3 IPSW 文件.")
                 return
             }
         }
@@ -718,7 +718,7 @@ final class IPhoneInstaller: ObservableObject {
         guard importRC == 0 else {
             let reason = Self.text(from: detail)
             cleanup(directory)
-            finish(.failed, error: reason.isEmpty ? "The firmware could not be unpacked." : reason)
+            finish(.failed, error: reason.isEmpty ? "固件无法拆卸。" : reason)
             return
         }
 
@@ -727,11 +727,11 @@ final class IPhoneInstaller: ObservableObject {
             downloadedIPSW = nil
         }
 
-        updateMain(phase: .preparing, stage: "Preparing the writable iPhone disk…", progress: 0.75)
+        updateMain(phase: .preparing, stage: "正在准备可写 iPhone 磁盘...", progress: 0.75)
         let copyBox = InstallProgressBox { [weak self] _, _, done, total in
             let fraction = total > 0 ? min(1.0, Double(done) / Double(total)) : 0
             self?.updateMain(phase: .preparing,
-                             stage: "Preparing the writable iPhone disk… \(Int(fraction * 100))%",
+                             stage: "正在准备可写 iPhone 磁盘...\(Int(fraction * 100))%",
                              progress: 0.75 + 0.24 * fraction)
         }
         lock.lock()
@@ -758,7 +758,7 @@ final class IPhoneInstaller: ObservableObject {
         guard provisionRC == 0 else {
             let reason = Self.text(from: provisionDetail)
             cleanup(directory)
-            finish(.failed, error: reason.isEmpty ? "The writable disk could not be made." : reason)
+            finish(.failed, error: reason.isEmpty ? "可写入的磁盘无法制作。" : reason)
             return
         }
 
@@ -767,7 +767,7 @@ final class IPhoneInstaller: ObservableObject {
         guard readiness == S5L_IPHONE_READY else {
             let reason = Self.text(from: probeDetail)
             cleanup(directory)
-            finish(.failed, error: reason.isEmpty ? "The iPhone firmware is incomplete after setup." : reason)
+            finish(.failed, error: reason.isEmpty ? "iPhone固件设置后不全." : reason)
             return
         }
 
@@ -784,14 +784,14 @@ final class IPhoneInstaller: ObservableObject {
                                       extraQEMUArgs: [],
                                       displayWidth: 320,
                                       displayHeight: 480,
-                                      notes: ["iPhone 3G running iPhone OS 3.1.3 (7E18) with the S5LBox S5L8900 engine.",
-                                              "kernel.macho, devicetree.bin and rootfs.img in firmware/ come from Apple's 7E18 IPSW. work/rootfs-work.img is this phone's writable disk."],
+                                      notes: ["iPhone 3G运行iPhone OS 3.1.3 (7E18),配有S5LBox S5L8900引擎.",
+                                              "固件/中的内核.macho,devicetree.bin和rootfs.img来自苹果的7E18 IPSW./rootfs-work.img是手机的可写磁盘"],
                                       installedAt: Date())
         do {
             try manifest.save(to: directory)
         } catch {
             cleanup(directory)
-            finish(.failed, error: "The phone manifest could not be saved: \(error.localizedDescription)")
+            finish(.failed, error: "无法保存手机清单:\(error.localizedDescription)")
             return
         }
 
@@ -800,7 +800,7 @@ final class IPhoneInstaller: ObservableObject {
         let instance = VirtualPhoneInstance(id: id,
                                             name: name,
                                             brand: .iphone,
-                                            presetName: "iPhone 3G · iPhone OS 3.1.3 (7E18)",
+                                            presetName: "iPhone 3G → iPhone OS 3.1.3(7E18)",
                                             ramMB: 128,
                                             storageGB: 2,
                                             diskImagePath: diskPath,
@@ -815,7 +815,7 @@ final class IPhoneInstaller: ObservableObject {
             try data.write(to: directory.appendingPathComponent("instance.json"), options: .atomic)
         } catch {
             cleanup(directory)
-            finish(.failed, error: "The phone could not be saved: \(error.localizedDescription)")
+            finish(.failed, error: "无法保存手机:\(error.localizedDescription)")
             return
         }
         finish(.finished, instance: instance)
@@ -880,15 +880,15 @@ final class IPhoneInstaller: ObservableObject {
 
     private static func importStageText(stage: Int32, artefact: Int32) -> String {
         switch Int(stage) {
-        case 0: return "Opening the firmware archive…"
-        case 1: return "Reading Apple's restore manifest…"
-        case 2: return "Finding the kernel, device tree and root filesystem…"
-        case 3: return "Extracting files…"
-        case 4: return "Decrypting the firmware…"
-        case 5: return "Decompressing the kernel…"
-        case 6: return artefact == Int32(S5L_IPHONE_ARTEFACT_ROOTFS) ? "Expanding the root filesystem image…" : "Expanding the firmware…"
-        case 7: return "Verifying the unpacked files…"
-        default: return "Finishing the firmware import…"
+        case 0: return "正在打开固件归档…"
+        case 1: return "正在读取 Apple 恢复清单…"
+        case 2: return "正在查找内核、设备树和根文件系统…"
+        case 3: return "正在解压文件…"
+        case 4: return "正在解密固件…"
+        case 5: return "正在解压内核…"
+        case 6: return artefact == Int32(S5L_IPHONE_ARTEFACT_ROOTFS) ? "正在展开根文件系统镜像…" : "扩展固件..."
+        case 7: return "正在校验解压后的文件…"
+        default: return "正在完成固件导入..."
         }
     }
 
@@ -918,7 +918,7 @@ final class IPhoneInstaller: ObservableObject {
             if let instance = instance {
                 self.createdInstance = instance
                 self.progress = 1
-                self.stageText = "iPhone OS is ready."
+                self.stageText = "iPhone OS准备好了."
                 self.errorMessage = nil
             }
             if let error = error {
@@ -1046,7 +1046,7 @@ private enum DownloadBox {
             .appendingPathComponent("ephone-iphone3g-\(UUID().uuidString).ipsw")
         let semaphore = DispatchSemaphore(value: 0)
         let stateLock = NSLock()
-        var outcome: Outcome = .failure("The download did not finish.")
+        var outcome: Outcome = .failure("下载未完成。")
         var savedURL: URL?
 
         let task = URLSession.shared.downloadTask(with: url) { tempURL, response, error in
@@ -1064,16 +1064,16 @@ private enum DownloadBox {
                 if (error as NSError).code == NSURLErrorCancelled {
                     outcome = .cancelled
                 } else {
-                    outcome = .failure("The download failed: \(error.localizedDescription)")
+                    outcome = .failure("下载失败:\(error.localizedDescription)")
                 }
                 return
             }
             if let http = response as? HTTPURLResponse, http.statusCode != 200 {
-                outcome = .failure("Apple's firmware server answered with error \(http.statusCode).")
+                outcome = .failure("Apple 固件服务器返回错误\(http.statusCode).")
                 return
             }
             guard let tempURL = tempURL else {
-                outcome = .failure("The firmware download produced no file.")
+                outcome = .failure("固件下载没有产生文件。")
                 return
             }
             do {
@@ -1082,7 +1082,7 @@ private enum DownloadBox {
                 savedURL = destination
                 outcome = .success(destination)
             } catch {
-                outcome = .failure("The firmware file could not be saved: \(error.localizedDescription)")
+                outcome = .failure("无法保存固件文件:\(error.localizedDescription)")
             }
         }
         cancellation.attach(task)
