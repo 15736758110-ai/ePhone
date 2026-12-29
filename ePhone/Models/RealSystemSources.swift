@@ -360,7 +360,7 @@ enum RealSystemsCatalog {
             system: "Windows 10 ARM32 在QEMU上建造了 15035",
             sourceName: "BetaWiki 安装指南",
             urlString: windowsPhoneGuide,
-            license: "微软专有性( Bring your VHD) \ 指导 CC BY- SA",
+            license: "微软专有许可（自带 VHD）；指南内容采用 CC BY-SA",
             status: .pcGuide,
             detail: "PCQEMU配方,用于特许构建15035 VHD. 它需要一个准备好的VHD,Linaro 32位的ARMUEFI15.10/15.12,一个ARM32 virtio-blk(紫色)驱动器和一个信托Zone强制的QEMU构建. Windows Phone卡片只有x86预设;由于股票ePhone核心没有为TrustZone补丁,所以应用程序中不提供32位的ARM VHD. ePhone 主机没有 Windows 文件。"
         ),

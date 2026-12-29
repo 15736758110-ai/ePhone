@@ -365,7 +365,8 @@ struct JITStatusSheet: View {
         let path = String(cString: ephone_qemu_core_path())
         let loadedName = path.isEmpty ? "无" : (path as NSString).lastPathComponent
         let build = ephone_qemu_core_available() != 1 ? "无" : (coreIsJIT ? "JIT 构建" : "解释器构建")
-        let text = """ePhone JIT 报告
+        let text = """
+        ePhone JIT 报告
         iOS：\(UIDevice.current.systemVersion)
         JIT 已开启：\(status.isActive ? "是" : "否")
         调试器已附加：\(status.isDebugged)
@@ -375,7 +376,8 @@ struct JITStatusSheet: View {
         get-task-allow：\(status.signing.getTaskAllow.label)
         描述文件：\(status.signing.profileSummary)
         核心：\(loadedName)（\(build)）
-        探测：\(status.summary)"""
+        探测：\(status.summary)
+        """
         UIPasteboard.general.string = text
         copied = true
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {

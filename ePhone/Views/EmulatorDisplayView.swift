@@ -227,27 +227,29 @@ final class FramebufferUIView: UIView {
     private var displayLink: CADisplayLink?
     private var didFailSetup = false
 
-    private static let shaderSource = """#include <metal_stdlib>
- using namespace metal;
+    private static let shaderSource = """
+    #include <metal_stdlib>
+    using namespace metal;
 
- struct VertexOut {
- float4 position [[position]];
- float2 uv;
- };
+    struct VertexOut {
+        float4 position [[position]];
+        float2 uv;
+    };
 
- vertex VertexOut ephone_vertex(uint vertexID [[vertex_id]]) {
- float2 positions[3] = { float2(-1.0, -1.0), float2(3.0, -1.0), float2(-1.0, 3.0) };
- float2 coordinates[3] = { float2(0.0, 1.0), float2(2.0, 1.0), float2(0.0, -1.0) };
- VertexOut out;
- out.position = float4(positions[vertexID], 0.0, 1.0);
- out.uv = coordinates[vertexID];
- return out;
- }
+    vertex VertexOut ephone_vertex(uint vertexID [[vertex_id]]) {
+        float2 positions[3] = { float2(-1.0, -1.0), float2(3.0, -1.0), float2(-1.0, 3.0) };
+        float2 coordinates[3] = { float2(0.0, 1.0), float2(2.0, 1.0), float2(0.0, -1.0) };
+        VertexOut out;
+        out.position = float4(positions[vertexID], 0.0, 1.0);
+        out.uv = coordinates[vertexID];
+        return out;
+    }
 
- fragment float4 ephone_fragment(VertexOut in [[stage_in]], texture2d<float> screen [[texture(0)]]) {
- constexpr sampler screenSampler(filter::linear, address::clamp_to_edge);
- return screen.sample(screenSampler, in.uv);
- }"""
+    fragment float4 ephone_fragment(VertexOut in [[stage_in]], texture2d<float> screen [[texture(0)]]) {
+        constexpr sampler screenSampler(filter::linear, address::clamp_to_edge);
+        return screen.sample(screenSampler, in.uv);
+    }
+    """
 
     override class var layerClass: AnyClass { CAMetalLayer.self }
 
