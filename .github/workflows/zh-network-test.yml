@@ -1,0 +1,25 @@
+name: zh-network-test
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test translation endpoints
+        run: |
+          python3 - <<'PY'
+          import urllib.request, urllib.parse
+          q=urllib.parse.quote('Settings')
+          urls=[
+            'https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=zh-CN&dt=t&q='+q,
+            'https://cn.bing.com/translator?from=en&to=zh-Hans',
+          ]
+          for u in urls:
+            try:
+              r=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=20)
+              b=r.read(500)
+              print(u.split('/')[2], r.status, b[:200])
+            except Exception as e:
+              print(u.split('/')[2], type(e).__name__, e)
+          PY
